@@ -1,0 +1,88 @@
+# Win's Flyers Quest – ghi chú bàn giao cho người code tiếp
+
+File này dành cho người (hoặc Claude) làm tiếp dự án. Đọc hết trước khi sửa code.
+
+## 1. Mục tiêu
+
+Gia sư tiếng Anh dạng trò chơi cho bé Win (lớp 5, khoảng 10–11 tuổi), ôn thi **Cambridge A2 Flyers**. Bé vừa chơi vừa luyện, không làm bài tập khô khan. Sau này có thể cho nhiều bé cùng dùng.
+
+- Người dùng chính: bé Win. Phụ huynh xem báo cáo.
+- Thiết bị: máy tính (Chrome) là chính, có thêm iPad (Safari).
+- Link chạy thật: https://miennguyen1909.github.io/win-flyers-quest/ (GitHub Pages, tự cập nhật khoảng 1–2 phút sau khi push lên `main`).
+- Bản cũ trên claude.ai (artifact) **đã ngừng cập nhật**. Bản trong kho này là bản chính.
+
+## 2. Ràng buộc bắt buộc
+
+1. **Không dùng đề thi thật.** Mọi câu hỏi, hội thoại, tranh và câu mẫu đều tự soạn theo *dạng bài* của Cambridge. Không bao giờ nói đây là đề thật. Không chép câu hỏi từ Sample Papers hay sách có bản quyền.
+2. **Ngôn ngữ cho bé:** tiếng Anh đơn giản, đúng phạm vi từ vựng và ngữ pháp Starters/Movers/Flyers. Giải thích và mẹo bằng tiếng Việt, ngắn gọn, qua nhân vật **Cô Dương**. Nhân vật nói tiếng Anh là **Teacher Alex**.
+3. **Mỗi lần chỉ hỏi một câu.** Mỗi buổi khoảng 15–20 phút.
+4. **Không lưu mật khẩu hay thông tin tài khoản.** Không có đăng nhập.
+5. **Không chấm phát âm** khi chưa thật sự làm được. Hiện bé tự đánh giá phần Nói, và game ghi rõ điều đó.
+6. Dữ liệu của bé (tiến độ, ghi âm) **chỉ nằm trong trình duyệt**, không gửi đi đâu. Kho đang để public nên tuyệt đối không commit dữ liệu cá nhân.
+7. Nếu thêm nhận giọng nói của Chrome (webkitSpeechRecognition): tính năng này gửi giọng của bé lên máy chủ Google, nên **phải hỏi phụ huynh trước**.
+
+## 3. Cấu trúc code
+
+Web tĩnh thuần, không có build, không có thư viện ngoài (chỉ dùng Google Fonts). Các file JS dùng chung biến toàn cục và **phải nạp đúng thứ tự** trong `index.html`:
+
+| Thứ tự | File | Nội dung |
+|---|---|---|
+| 1 | `index.html` (script trong trang) | CSS, bản đồ, 5 màn chơi (`LEVELS`), màn tiến độ, các hàm dùng chung: `$`, `el`, `shuffle`, `pick`, `say`, `sayBtn`, `addSay`, `feedback`, `award`, `show`, `save`, `persist`, giọng đọc (`VOICE`, `slow`, `canSpeak`) |
+| 2 | `speak.js` | Luyện nói Part 1–4 (`SPEAK_TESTS`), ghi âm bằng MediaRecorder, dictation (chỉ có trên claude.ai, ở đây sẽ là `null`) |
+| 3 | `words.js` | 489 từ Flyers (`WORD_DATA`), chủ đề chính thức (`OFFICIAL_TOPICS`), ôn ngắt quãng (Leitner), báo cáo phụ huynh (`reportText`), các hàm `today`, `logDay` |
+| 4 | `listen.js` | Luyện nghe Part 1–5 (`LISTEN_TESTS`), hội thoại nhiều giọng (`playScript`) |
+
+- Thêm màn hình mới: thêm `<section id="screen-xxx">`, thêm `'xxx'` vào mảng trong hàm `show()`, và thêm nút trên bản đồ.
+- `words.js` "bọc" lại hai hàm `endLevel` và `openProgress` để ghi nhật ký và thêm nút báo cáo.
+
+### Dữ liệu lưu (localStorage)
+
+- Khóa `winFlyersQuest.v1` chứa: `best` (điểm từng màn), `badges`, `speak`, `speakLog`, `words` (`{b: hộp 1–5, due, r: số lần đúng, x: số lần sai}`), `newDay`, `days` (nhật ký theo ngày: `w` từ vựng, `l` màn chơi, `li` phần nghe), `listenLog`.
+- Khóa `winFlyersQuest.v1.slow`: lựa chọn giọng chậm.
+- **Không đổi tên khóa hay xóa trường cũ**, nếu không bé sẽ mất tiến độ. Trường mới thì thêm vào, kèm giá trị mặc định.
+
+### Ôn từ ngắt quãng
+
+- Mỗi ngày tối đa 8 từ mới và 15 từ cần ôn.
+- Trả lời đúng thì từ lên hộp: hộp 2, 3, 4, 5 được hỏi lại sau 1, 3, 7, 14 ngày.
+- Trả lời sai thì về hộp 1, hỏi lại ngay trong buổi và vào ngày mai.
+- "Đã học" nghĩa là hộp ≥ 2. "Nhớ chắc" nghĩa là hộp ≥ 4.
+
+## 4. Nguồn tài liệu chính thức đã dùng
+
+- *Starters, Movers and Flyers word lists* (2025): danh sách A–Z và bảng chủ đề (trang 38–43). Đã kiểm tra: `WORD_DATA` phủ đủ 100% từ cấp Flyers, không tính 16 tên riêng.
+- *Handbook for Teachers* (2024): dạng bài Nói (trang 73–76), Nghe (trang 57–62), danh sách ngữ pháp Flyers (trang 77).
+- *A2 Flyers FAQs* và poster *Can Do statements*: đưa vào báo cáo phụ huynh.
+- Nghĩa tiếng Việt, câu ví dụ và cách xếp 4 nhóm "không thuộc chủ đề" là nội dung tự soạn, nên cần người lớn rà lại.
+
+## 5. Cách kiểm tra trước khi push
+
+```bash
+node tests/smoke.js
+```
+
+Bài kiểm tra mở game trên localhost với micro giả lập, đi qua tất cả màn hình, làm đúng 25/25 câu Nghe, rồi kiểm tra báo cáo. Mọi dòng phải là `PASS`. Khi thêm tính năng, bổ sung bước kiểm tra tương ứng vào file này.
+
+Môi trường cloud không mở được `*.github.io`, nên sau khi push hãy nhờ phụ huynh kiểm tra trên máy thật, nhất là iPad.
+
+## 6. Hạn chế đã biết
+
+- Giọng đọc là giọng máy của trình duyệt. Chất lượng phụ thuộc vào máy, và một số máy Android chỉ có giọng tiếng Việt.
+- Ghi âm: phụ huynh đã xác nhận chạy được trên GitHub Pages, nhưng chưa rõ đã thử trên iPad (Safari) chưa.
+- Mỗi máy và mỗi trình duyệt có tiến độ riêng, chưa đồng bộ.
+- Tên "Win" đang ghi cứng trong `index.html` và trong `PLAYER` (`speak.js`).
+
+## 7. Việc nên làm tiếp (theo thứ tự ưu tiên)
+
+1. **Đọc và Viết (Reading & Writing)**: 7 phần, 44 câu, 40 phút. Xem dạng bài trong Handbook (trang 63–72). Đây là phần lớn nhất còn thiếu.
+2. **Thêm Test B cho phần Nghe**: hiện chỉ có Test A. Phần Nói đã có Test A và B.
+3. **Câu hỏi ngữ pháp** theo Grammar list của Flyers (Handbook trang 77): past continuous, present perfect, tag questions, might/may…
+4. **Hồ sơ nhiều bé**: chọn tên lúc mở game, mỗi bé một khóa localStorage riêng, không mật khẩu. Cần thay chữ "Win" ghi cứng bằng tên của bé đang chơi.
+5. **Từ vựng Starters và Movers** để ôn nền (đề Flyers dùng cả từ của hai cấp này).
+6. Đồng bộ tiến độ giữa các máy: cần máy chủ. Phải hỏi phụ huynh trước, vì dữ liệu của trẻ em sẽ rời khỏi máy.
+
+## 8. Quy ước
+
+- Không dùng emoji thuộc Unicode 14 trở lên, vì máy cũ sẽ hiện ô vuông.
+- Chữ hiển thị trên giao diện luôn gán bằng `textContent`, không dùng `innerHTML`.
+- Commit message viết bằng tiếng Anh, ngắn, nói rõ thay đổi gì.
