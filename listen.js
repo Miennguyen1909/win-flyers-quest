@@ -66,7 +66,64 @@ const LISTEN_TESTS=[
    ['W','Now I’d like you to write something.'],['B','Where?'],['W','On the boat. Write the boat’s name. It’s Sam. S, A, M.'],['B','OK. I’ve done that.'],
    ['W','Next, find the two umbrellas.'],['B','The big one and the small one?'],['W','Yes. Colour the small one purple.'],
    ['W','Now look at the fish. There are two.'],['B','One is next to the boat, and one is next to the rock.'],['W','Colour the fish next to the rock green.'],
-   ['W','And last, can you see the sign on the house?'],['B','Yes. It hasn’t got any words on it.'],['W','Write “café” on it.'],['B','OK. That looks great!']]}}
+   ['W','And last, can you see the sign on the house?'],['B','Yes. It hasn’t got any words on it.'],['W','Write “café” on it.'],['B','OK. That looks great!']]}},
+{id:'B',name:'Test B',icon:'🏫',
+ p1:{title:'The school sports day',instr:'Listen and draw lines. There is one example.',
+  people:[['A','👦⚽'],['B','👧🏐'],['C','👨🎸'],['D','👩📷'],['E','👦🍦'],['F','👵🧶'],['G','👦📖']],
+  names:['Michael','Sophia','George','Helen','David','Betty','Oliver'],example:['Michael','A'],
+  answers:{Sophia:'B',Helen:'D',George:'G',David:'C',Betty:'F'},
+  script:[['W','What a lovely photo of your school sports day!'],['B','Thanks. Can you see the boy with the football? That is Michael. He is in my class.'],
+   ['W','Who is the girl playing volleyball?'],['B','That is Sophia. She is in the volleyball team. She is very good.'],
+   ['W','And the woman with the camera?'],['B','That is Helen. She is a photographer, and she is Sophia’s mum.'],
+   ['W','Is your brother Oliver in the photo?'],['B','No, he wasn’t there. He was ill. But you can see George. He is the boy who is reading a book.'],
+   ['W','Reading a book at a sports day?'],['B','Yes! He doesn’t like sport.'],
+   ['W','Who is the man playing the guitar?'],['B','That is David. He is our music teacher.'],
+   ['W','And the old woman? Is that your grandma?'],['B','No, my grandma lives in London. That is Betty. She lives next to the school, and she came to watch.']]},
+ p2:{title:'The swimming competition',instr:'Listen and write. There is one example.',example:['Day:','Friday'],
+  rows:[{label:'Starts at:',acc:['9.15','9:15','quarter past nine','915']},
+   {label:'Coach’s name: Mr',acc:['taylor'],spelled:true},
+   {label:'Number of children in the team:',acc:['12','twelve']},
+   {label:'Children must bring: a',acc:['towel']},
+   {label:'After the race, everyone eats:',acc:['pizza']}],
+  script:[['G','Dad, I am in the swimming competition next week!'],['M','That’s great! When is it?'],['G','It is on Friday.'],
+   ['M','What time does it start?'],['G','At quarter past nine. Not quarter to nine. Quarter past.'],
+   ['M','OK. Who is your coach?'],['G','Mr Taylor.'],['M','How do you spell that?'],['G','T, A, Y, L, O, R.'],
+   ['M','How many children are in your team?'],['G','There are twenty children in the swimming club, but only twelve are in the team.'],
+   ['M','Do you need to take anything?'],['G','Yes, a towel. I don’t need to take a swimsuit, because I always have one in my bag.'],
+   ['M','And is there any food?'],['G','Yes! After the race, everyone eats pizza together.']]},
+ p3:{q:'What did each child get for their birthday?',instr:'Listen and write a letter in each box. There is one example.',
+  items:[['Harry','👦','E',true],['Emma','👧','H'],['Frank','👦','D'],['Holly','👧','A'],['Richard','👦','F'],['Sarah','👧','G']],
+  places:[['A','🎻','violin'],['B','⛸️','ice skates'],['C','🪁','kite'],['D','📷','camera'],['E','🚲','bicycle'],['F','🧩','puzzle'],['G','🎒','backpack'],['H','♟️','chess']],
+  script:[['W','Did your friends have birthdays this month?'],['G','Yes, lots of them! Harry got a new bicycle. He rides it to school every day.'],
+   ['W','And Emma?'],['G','Emma wanted some ice skates, but her parents gave her a chess game. She plays it with her grandpa.'],
+   ['W','What about Frank?'],['G','Frank got a camera. He wants to be a photographer.'],
+   ['W','Did Holly get a camera too?'],['G','No. Holly got a violin. She has lessons on Saturdays.'],
+   ['W','And Richard?'],['G','His uncle gave him a kite, but it broke on the first day! His best present was a puzzle. It has got a thousand pieces!'],
+   ['W','Wow! And what did Sarah get?'],['G','A new backpack. It is purple, her favourite colour.']]},
+ p4:{instr:'Listen and tick the box.',qs:[
+  {q:'Which subject does Michael like best?',opts:[['🔬','science'],['🗺️','geography'],['➗','maths']],a:0,
+   script:[['W','Is maths your favourite subject, Michael?'],['B','No, it’s too difficult for me. I like geography.'],['W','Is that your favourite?'],['B','No, my favourite is science. We learn about planets and insects.']]},
+  {q:'How did Sophia get to school today?',opts:[['🚌','bus'],['🚕','taxi'],['🚲','bicycle']],a:1,
+   script:[['G','I usually go to school by bus, but today the bus was late.'],['M','Did you ride your bicycle?'],['G','No, it has a broken wheel. Mum took me in a taxi.']]},
+  {q:'What is Oliver going to do on Saturday?',opts:[['🏕️','camping'],['🏊','swimming'],['🏛️','museum']],a:2,
+   script:[['M','Are you going camping on Saturday, Oliver?'],['B','We wanted to, but it’s going to rain. So we’re going to visit the museum.'],['M','And on Sunday?'],['B','Maybe we’re going to go swimming.']]},
+  {q:'Where did Grandma find her glasses?',opts:[['🧊','in the fridge'],['🛁','in the bathroom'],['🚗','in the car']],a:0,
+   script:[['W','I can’t find my glasses anywhere!'],['B','Did you leave them in the car, Grandma?'],['W','No, I looked there. And they aren’t in the bathroom.'],['B','Look! They’re in the fridge, next to the milk!'],['W','Oh dear! I put them there when I got the milk.']]},
+  {q:'How much was Katy’s new umbrella?',opts:[['🏷️','£8'],['🏷️','£18'],['🏷️','£80']],a:1,
+   script:[['M','What a lovely umbrella, Katy! Was it expensive?'],['G','Not really. The red one was eight pounds, but I liked this one better.'],['M','How much was it?'],['G','It was eighteen pounds.']]}]},
+ p5:{title:'In the park',instr:'Listen and colour and write. There is one example.',bg:'linear-gradient(#bfe9fb 0%,#e6f7fd 50%,#8fd47a 51%,#5fb85a 100%)',
+  objs:[{id:'tree',e:'🌳',x:20,y:34,s:110},{id:'birdTree',e:'🐦',x:26,y:24,s:28},{id:'kite',e:'🪁',x:66,y:14,s:52,w:true,label:'the kite'},
+   {id:'boy',e:'👦',x:60,y:60,s:44},{id:'sign',e:'🪧',x:88,y:40,s:46,w:true,label:'the sign'},{id:'birdGrass',e:'🐦',x:72,y:72,s:28},
+   {id:'flowerTree',e:'🌷',x:8,y:66,s:34},{id:'dogBig',e:'🐕',x:36,y:76,s:66},{id:'ball',e:'⚽',x:52,y:86,s:30},
+   {id:'dogSmall',e:'🐕',x:84,y:84,s:32},{id:'flowerDog',e:'🌷',x:94,y:74,s:30}],
+  example:['ball','red'],targets:{birdTree:'blue',dogSmall:'brown',flowerDog:'pink'},writes:{kite:['tom'],sign:['park']},
+  names:{birdTree:'the bird in the tree',dogSmall:'the small dog',flowerDog:'the flower next to the small dog',kite:'the kite',sign:'the sign'},
+  script:[['W','Here is a picture of the park. Let’s colour it.'],['G','OK. What shall I colour first?'],['W','Can you see the ball? Colour it red.'],
+   ['W','Now look at the birds.'],['G','There’s one in the tree, and one on the grass.'],['W','Colour the bird in the tree blue.'],
+   ['W','Now, there are two dogs.'],['G','A big one and a small one.'],['W','Colour the small dog brown.'],['G','OK.'],
+   ['W','Now I’d like you to write a name.'],['G','Where?'],['W','On the kite. The boy who is flying it is called Tom. Write Tom.'],['G','T, O, M?'],['W','That’s right.'],
+   ['W','Can you see the flowers?'],['G','Yes. One is next to the tree, and one is next to the small dog.'],['W','Colour the flower next to the dog pink.'],
+   ['W','Last thing. Write “park” on the sign.'],['G','OK. Now it’s finished!']]}}
 ];
 const L_BADGE={id:'listener',icon:'🎧',name:'Super Listener',how:'Finish all 5 listening parts'};
 ALL_BADGES.push(L_BADGE);
@@ -165,7 +222,7 @@ function lPart5(card,P){
   const tl=el('span','sub');pal.appendChild(tl);
   const mark=()=>{pal.querySelectorAll('.swatch').forEach(s=>s.classList.toggle('sel',s.title===tool||(tool==='write'&&s===wb)));tl.textContent=tool==='write'?'Tap where you want to write.':'Colour: '+tool;};
   card.appendChild(el('p','sub','Tap a colour, then tap something in the picture. Tap ✏️ to write a word.'));card.appendChild(pal);
-  const sc=el('div','scene5');const nodes={};
+  const sc=el('div','scene5');const nodes={};if(P.bg)sc.style.background=P.bg;
   P.objs.forEach(o=>{const b=el('button','obj');b.type='button';b.id='o-'+o.id;b.style.left=o.x+'%';b.style.top=o.y+'%';b.style.fontSize=o.s+'px';b.setAttribute('aria-label',o.label||o.id);
     b.appendChild(el('span','oe',o.e));const w=el('span','owr');b.appendChild(w);nodes[o.id]={b,w};
     b.onclick=()=>{if(o.id===P.example[0])return;if(tool==='write'){if(!o.w){tl.textContent='You can’t write there. Try another place.';return;}openWrite(o);}else{state.col[o.id]=state.col[o.id]===tool?null:tool;draw();}};sc.appendChild(b);});

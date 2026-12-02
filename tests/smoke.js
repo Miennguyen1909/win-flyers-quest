@@ -22,22 +22,27 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1;};
   // Words
   await p.click('#btnWords');await p.click('#btnWordsGo');ok(await p.isVisible('#btnWordNext'),'word practice starts');
   await p.click('#btnWordsQuit');await p.click('#btnWordsMap');
-  // Listening: all five parts with the right answers
-  await p.click('#btnListen');await p.click('#btnLFullA');
-  for(const [n,v] of Object.entries({Harry:'B',Holly:'E',William:'F',Robert:'D',Katy:'G'}))await p.selectOption('#p1-'+n,v);
-  await p.click('#btnLCheck');ok((await p.textContent('#lresult')).includes('5 out of 5'),'listening part 1 scores 5/5');await p.click('#btnLNext');
-  for(const [i,v] of ['10.30','Parker','animals','shirt','5'].entries())await p.fill('#p2-'+i,v);
-  await p.click('#btnLCheck');ok((await p.textContent('#lresult')).includes('5 out of 5'),'listening part 2 scores 5/5');await p.click('#btnLNext');
-  for(const [n,v] of Object.entries({necklace:'G',honey:'C',dictionary:'E',violin:'H',sunglasses:'D'}))await p.selectOption('#p3-'+n,v);
-  await p.click('#btnLCheck');ok((await p.textContent('#lresult')).includes('5 out of 5'),'listening part 3 scores 5/5');await p.click('#btnLNext');
-  for(const [i,j] of [2,1,1,1,2].entries())await p.click('#p4-'+i+'-'+j);
-  await p.click('#btnLCheck');ok((await p.textContent('#lresult')).includes('5 out of 5'),'listening part 4 scores 5/5');await p.click('#btnLNext');
-  await p.click('#col-yellow');await p.click('#o-birdBoat');await p.click('#col-purple');await p.click('#o-umbSmall');await p.click('#col-green');await p.click('#o-fishRock');
-  await p.click('#col-write');await p.click('#o-boat');await p.fill('#w-boat','Sam');await p.click('#w-ok');
-  await p.click('#o-sign');await p.fill('#w-sign','cafe');await p.click('#w-ok');
-  await p.click('#btnLCheck');ok((await p.textContent('#lresult')).includes('5 out of 5'),'listening part 5 scores 5/5');await p.click('#btnLNext');
-  ok((await p.textContent('#listenBody')).includes('25 / 25'),'listening total 25/25');
-  await p.click('#btnListenMenu');await p.click('#btnListenMap');
+  // Listening: every test, all five parts, with the right answers
+  const KEYS={
+    A:{p1:{Harry:'B',Holly:'E',William:'F',Robert:'D',Katy:'G'},p2:['10.30','Parker','animals','shirt','5'],
+       p3:{necklace:'G',honey:'C',dictionary:'E',violin:'H',sunglasses:'D'},p4:[2,1,1,1,2],
+       p5:[['yellow','birdBoat'],['purple','umbSmall'],['green','fishRock']],w5:[['boat','Sam'],['sign','cafe']]},
+    B:{p1:{Sophia:'B',Helen:'D',George:'G',David:'C',Betty:'F'},p2:['quarter past nine','Taylor','12','towel','pizza'],
+       p3:{Emma:'H',Frank:'D',Holly:'A',Richard:'F',Sarah:'G'},p4:[0,1,2,0,1],
+       p5:[['blue','birdTree'],['brown','dogSmall'],['pink','flowerDog']],w5:[['kite','Tom'],['sign','park']]}};
+  for(const [id,K] of Object.entries(KEYS)){
+    await p.click('#btnListen');await p.click('#btnLFull'+id);
+    const res=async n=>{ok((await p.textContent('#lresult')).includes('5 out of 5'),'listening test '+id+' part '+n+' scores 5/5');await p.click('#btnLNext');};
+    for(const [n,v] of Object.entries(K.p1))await p.selectOption('#p1-'+n,v);await p.click('#btnLCheck');await res(1);
+    for(const [i,v] of K.p2.entries())await p.fill('#p2-'+i,v);await p.click('#btnLCheck');await res(2);
+    for(const [n,v] of Object.entries(K.p3))await p.selectOption('#p3-'+n,v);await p.click('#btnLCheck');await res(3);
+    for(const [i,j] of K.p4.entries())await p.click('#p4-'+i+'-'+j);await p.click('#btnLCheck');await res(4);
+    for(const [c,o] of K.p5){await p.click('#col-'+c);await p.click('#o-'+o);}
+    for(const [o,w] of K.w5){await p.click('#col-write');await p.click('#o-'+o);await p.fill('#w-'+o,w);await p.click('#w-ok');}
+    await p.click('#btnLCheck');await res(5);
+    ok((await p.textContent('#listenBody')).includes('25 / 25'),'listening test '+id+' total 25/25');
+    await p.click('#btnListenMenu');await p.click('#btnListenMap');
+  }
   // Report
   await p.click('#btnProgress');await p.click('#btnReport');
   const rep=await p.inputValue('#reportText');ok(rep.includes('LUYỆN NGHE')&&rep.includes('Part 5: lần gần nhất 5/5'),'parent report includes listening');

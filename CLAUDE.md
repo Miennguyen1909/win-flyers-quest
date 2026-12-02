@@ -30,7 +30,7 @@ Web tĩnh thuần, không có build, không có thư viện ngoài (chỉ dùng 
 | 1 | `index.html` (script trong trang) | CSS, bản đồ, 5 màn chơi (`LEVELS`), màn tiến độ, các hàm dùng chung: `$`, `el`, `shuffle`, `pick`, `say`, `sayBtn`, `addSay`, `feedback`, `award`, `show`, `save`, `persist`, giọng đọc (`VOICE`, `slow`, `canSpeak`) |
 | 2 | `speak.js` | Luyện nói Part 1–4 (`SPEAK_TESTS`), ghi âm bằng MediaRecorder, dictation (chỉ có trên claude.ai, ở đây sẽ là `null`) |
 | 3 | `words.js` | 489 từ Flyers (`WORD_DATA`), chủ đề chính thức (`OFFICIAL_TOPICS`), ôn ngắt quãng (Leitner), báo cáo phụ huynh (`reportText`), các hàm `today`, `logDay` |
-| 4 | `listen.js` | Luyện nghe Part 1–5 (`LISTEN_TESTS`), hội thoại nhiều giọng (`playScript`) |
+| 4 | `listen.js` | Luyện nghe Part 1–5 (`LISTEN_TESTS`: Test A, Test B), hội thoại nhiều giọng (`playScript`) |
 
 - Thêm màn hình mới: thêm `<section id="screen-xxx">`, thêm `'xxx'` vào mảng trong hàm `show()`, và thêm nút trên bản đồ.
 - `words.js` "bọc" lại hai hàm `endLevel` và `openProgress` để ghi nhật ký và thêm nút báo cáo.
@@ -61,7 +61,7 @@ Web tĩnh thuần, không có build, không có thư viện ngoài (chỉ dùng 
 node tests/smoke.js
 ```
 
-Bài kiểm tra mở game trên localhost với micro giả lập, đi qua tất cả màn hình, làm đúng 25/25 câu Nghe, rồi kiểm tra báo cáo. Mọi dòng phải là `PASS`. Khi thêm tính năng, bổ sung bước kiểm tra tương ứng vào file này.
+Bài kiểm tra mở game trên localhost với micro giả lập, đi qua tất cả màn hình, làm đúng 25/25 câu Nghe của từng bộ đề (đáp án nằm trong `KEYS`), rồi kiểm tra báo cáo. Khi thêm một bộ đề Nghe, nhớ thêm đáp án của bộ đó vào `KEYS`. Mọi dòng phải là `PASS`. Khi thêm tính năng, bổ sung bước kiểm tra tương ứng vào file này.
 
 Môi trường cloud không mở được `*.github.io`, nên sau khi push hãy nhờ phụ huynh kiểm tra trên máy thật, nhất là iPad.
 
@@ -75,10 +75,10 @@ Môi trường cloud không mở được `*.github.io`, nên sau khi push hãy 
 ## 7. Việc nên làm tiếp (theo thứ tự ưu tiên)
 
 1. **Đọc và Viết (Reading & Writing)**: 7 phần, 44 câu, 40 phút. Xem dạng bài trong Handbook (trang 63–72). Đây là phần lớn nhất còn thiếu.
-2. **Thêm Test B cho phần Nghe**: hiện chỉ có Test A. Phần Nói đã có Test A và B.
-3. **Câu hỏi ngữ pháp** theo Grammar list của Flyers (Handbook trang 77): past continuous, present perfect, tag questions, might/may…
-4. **Hồ sơ nhiều bé**: chọn tên lúc mở game, mỗi bé một khóa localStorage riêng, không mật khẩu. Cần thay chữ "Win" ghi cứng bằng tên của bé đang chơi.
-5. **Từ vựng Starters và Movers** để ôn nền (đề Flyers dùng cả từ của hai cấp này).
+2. **Câu hỏi ngữ pháp** theo Grammar list của Flyers (Handbook trang 77): past continuous, present perfect, tag questions, might/may…
+3. **Hồ sơ nhiều bé**: chọn tên lúc mở game, mỗi bé một khóa localStorage riêng, không mật khẩu. Cần thay chữ "Win" ghi cứng bằng tên của bé đang chơi.
+4. **Từ vựng Starters và Movers** để ôn nền (đề Flyers dùng cả từ của hai cấp này).
+5. **Thêm bộ đề** cho Nghe và Nói (Test C trở đi) để bé không thuộc lòng đáp án.
 6. Đồng bộ tiến độ giữa các máy: cần máy chủ. Phải hỏi phụ huynh trước, vì dữ liệu của trẻ em sẽ rời khỏi máy.
 
 ## 8. Quy ước
