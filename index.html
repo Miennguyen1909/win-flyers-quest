@@ -1,0 +1,550 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Win&#39;s Flyers Quest</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Layout: one game column. A tall adventure map climbs from the sea (level 1) up to the stars (level 5);
+   play, result and progress screens swap in place of the map. Single committed daytime look. */
+:root{
+  --ink:#1b2a52; --ink-soft:#56648c; --sky:#dff3fb; --card:#ffffff; --line:#cfe3ee;
+  --sea:#11a8b3; --sea-dark:#0b7d8c; --sun:#ffc531; --sun-dark:#d99700; --coral:#ff6457; --coral-dark:#d2443a;
+  --leaf:#35b56a; --leaf-dark:#1f8a4b; --leaf-soft:#e2f7ea; --coral-soft:#ffe9e6; --sun-soft:#fff4cf; --night:#27306b;
+  --display:"Baloo 2","Trebuchet MS","Segoe UI",sans-serif; --body:"Nunito","Segoe UI",system-ui,sans-serif;
+  --r:20px;
+}
+*{box-sizing:border-box}
+body{background:var(--sky);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 40px}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:4px solid var(--night);outline-offset:3px}
+
+/* HUD */
+.hud{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .logo{font-size:34px;line-height:1}
+.brand h1{font-size:26px;font-weight:800}
+.brand small{display:block;font-family:var(--body);font-size:13px;font-weight:700;color:var(--ink-soft)}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{border:0;border-radius:16px;padding:12px 20px;font-family:var(--display);font-weight:700;font-size:19px;background:var(--sea);color:#fff;box-shadow:0 5px 0 var(--sea-dark);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sea-dark)}
+.btn.sun{background:var(--sun);color:var(--ink);box-shadow:0 5px 0 var(--sun-dark)}
+.btn.sun:active{box-shadow:0 1px 0 var(--sun-dark)}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:0 5px 0 var(--line);border:2px solid var(--line)}
+.btn.ghost:active{box-shadow:0 1px 0 var(--line)}
+.btn.small{font-size:16px;padding:8px 14px;border-radius:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.card{background:var(--card);border-radius:var(--r);padding:20px;border:2px solid var(--line)}
+
+/* MAP */
+.hello{font-size:18px;font-weight:700}
+.map{position:relative;height:600px;border-radius:28px;overflow:hidden;border:4px solid #fff;box-shadow:0 8px 0 var(--line);
+  background:linear-gradient(to top,#12a9b5 0%,#3cc4c4 9%,#f6dc8c 15%,#f2cf74 21%,#58c276 30%,#2f9e5c 42%,#bfe6f2 52%,#eef9fd 62%,#f7a78b 72%,#8a5fb0 82%,#27306b 91%,#141a45 100%)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.deco{position:absolute;font-size:30px;transform:translate(-50%,-50%);pointer-events:none;user-select:none}
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;width:150px}
+.node .ball{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-size:34px;background:#fff;border:5px solid var(--sun);box-shadow:0 6px 0 rgba(27,42,82,.35)}
+.node .tag{background:#fff;border-radius:12px;padding:3px 10px;font-weight:800;font-size:14px;line-height:1.25;text-align:center;box-shadow:0 3px 0 rgba(27,42,82,.25)}
+.node .tag b{display:block;font-family:var(--display);font-size:16px}
+.node .tag .st{letter-spacing:1px;font-size:14px}
+.node.locked .ball{background:#e6ebf3;border-color:#b8c3d6;filter:grayscale(1)}
+.node.locked{cursor:not-allowed}
+.node.next .ball{animation:pulse 1.4s ease-in-out infinite}
+.node.done .ball{border-color:var(--leaf)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.hint{font-weight:700;color:var(--ink-soft);text-align:center}
+
+/* OVERLAY */
+.overlay{position:fixed;inset:0;background:rgba(20,26,69,.6);display:grid;place-items:center;padding:16px;z-index:20}
+.overlay .card{max-width:440px;width:100%;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.overlay .big{font-size:64px;line-height:1}
+.overlay h2{font-size:30px}
+
+/* PLAY */
+.playhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.playhead h2{font-size:22px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:22px;height:12px;border-radius:999px;background:#fff;border:2px solid var(--line)}
+.dot.now{border-color:var(--ink);background:var(--sun)}
+.dot.ok{background:var(--leaf);border-color:var(--leaf-dark)}
+.dot.no{background:var(--coral);border-color:var(--coral-dark)}
+.dot.sp{background:var(--sea);border-color:var(--sea-dark)}
+.qcard{display:flex;flex-direction:column;gap:16px}
+.kind{align-self:flex-start;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 12px;background:var(--sun-soft);color:#7a5600}
+.kind.grammar{background:#e7e9fb;color:var(--night)}
+.kind.order{background:var(--leaf-soft);color:var(--leaf-dark)}
+.kind.speak{background:#dff6f7;color:var(--sea-dark)}
+.pic{font-size:76px;line-height:1.1;text-align:center}
+.scene{border-radius:18px;padding:18px 10px;text-align:center;font-size:58px;line-height:1.2;letter-spacing:8px;background:linear-gradient(#cdeffb,#fdf3c9);border:2px solid var(--line)}
+.prompt{font-family:var(--display);font-weight:700;font-size:25px;line-height:1.25}
+.sub{color:var(--ink-soft);font-weight:700}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{background:#fff;border:3px solid var(--line);border-radius:16px;padding:14px;font-weight:800;font-size:19px;text-align:left;box-shadow:0 4px 0 var(--line);min-width:0}
+.opt:hover:not(:disabled){border-color:var(--sea)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--leaf-soft);border-color:var(--leaf);box-shadow:0 4px 0 var(--leaf)}
+.opt.wrong{background:var(--coral-soft);border-color:var(--coral);box-shadow:0 4px 0 var(--coral)}
+.line{min-height:62px;border:3px dashed var(--line);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f6fbfd}
+.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:48px}
+.word{background:#fff;border:3px solid var(--sea);border-radius:13px;padding:7px 13px;font-weight:800;font-size:18px;box-shadow:0 3px 0 var(--sea-dark)}
+textarea{width:100%;min-height:84px;border:3px solid var(--line);border-radius:16px;padding:12px;font:inherit;font-weight:700;color:var(--ink);background:#fff;resize:vertical}
+.model{background:#dff6f7;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.model b{font-family:var(--display);font-size:20px}
+.fb{border-radius:16px;padding:14px 16px;font-weight:700;display:flex;flex-direction:column;gap:4px}
+.fb strong{font-family:var(--display);font-size:22px}
+.fb.good{background:var(--leaf-soft);border:2px solid var(--leaf)}
+.fb.try{background:var(--coral-soft);border:2px solid var(--coral)}
+.fb.info{background:var(--sun-soft);border:2px solid var(--sun)}
+.pop{animation:pop .3s ease-out}
+@keyframes pop{from{transform:scale(.92);opacity:.4}to{transform:scale(1);opacity:1}}
+
+/* RESULT + PROGRESS */
+.center{text-align:center;align-items:center;display:flex;flex-direction:column;gap:14px}
+.bigstars{font-size:60px;letter-spacing:6px;line-height:1}
+.bigstars .off{filter:grayscale(1);opacity:.3}
+.score{font-family:var(--display);font-weight:800;font-size:44px;font-variant-numeric:tabular-nums}
+.review{text-align:left;width:100%;background:var(--sun-soft);border-radius:16px;padding:14px 16px}
+.review ul{margin:6px 0 0;padding-left:20px}
+.review li{margin:4px 0;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:14px;text-align:center}
+.tile .n{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile .l{font-weight:800;color:var(--ink-soft);font-size:14px}
+.lvrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:2px solid var(--line)}
+.lvrow:first-of-type{border-top:0}
+.lvrow .ic{font-size:30px}
+.lvrow .nm{flex:1;min-width:0;font-weight:800}
+.lvrow .nm small{display:block;color:var(--ink-soft);font-weight:700}
+.lvrow .pts{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.badge{border:2px solid var(--sun);background:var(--sun-soft);border-radius:18px;padding:12px 8px;text-align:center;font-weight:800;font-size:14px;line-height:1.25}
+.badge .bi{font-size:38px;display:block;line-height:1.2}
+.badge small{display:block;color:var(--ink-soft);font-weight:700}
+.badge.off{border-color:var(--line);background:#f1f5f9}
+.badge.off .bi{filter:grayscale(1);opacity:.35}
+.champ{background:linear-gradient(120deg,var(--sun),#ffdf7e);border:0;text-align:center}
+.champ h2{font-size:32px}
+.confetti{position:fixed;top:-40px;font-size:26px;pointer-events:none;z-index:30;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.speakbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.say{border:2px solid var(--sea);background:#fff;border-radius:12px;padding:6px 12px;font-weight:800;font-size:16px;color:var(--sea-dark);box-shadow:0 3px 0 var(--sea-dark)}
+.say.playing{background:#dff6f7;transform:translateY(2px);box-shadow:0 1px 0 var(--sea-dark)}
+.fb .say,.model .say{align-self:flex-start;margin-top:6px}
+.review li .say{padding:1px 8px;font-size:14px;margin-left:6px;box-shadow:none}
+button.chip{cursor:pointer}
+.speakbar.left{justify-content:flex-start;align-items:center}
+.btn.on{background:var(--coral);box-shadow:0 5px 0 var(--coral-dark);color:#fff}
+.tools{display:flex;flex-direction:column;gap:10px}
+.dictwrap{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.heard{background:#f6fbfd;border:2px dashed var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;width:100%}
+.alex{background:#e7e9fb;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.alex .who{font-weight:800;color:var(--night);font-size:14px}
+.alex .said{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.25}
+.alex .say{align-self:flex-start}
+.tipcard{background:var(--sun-soft);border:2px solid var(--sun);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-weight:700}
+.picbox,.storybox,.infocard{border-radius:18px;border:2px solid var(--line);background:linear-gradient(#cdeffb,#fdf3c9);padding:10px}
+.picbox h4,.storybox h4,.infocard h4{margin:0 0 8px;font-family:var(--display);font-size:18px;text-align:center}
+.cells{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cell{background:rgba(255,255,255,.6);border-radius:12px;min-height:78px;display:grid;place-items:center;font-size:36px;line-height:1.1;text-align:center;padding:4px}
+.cell.hl,.panel.hl{outline:4px solid var(--coral);outline-offset:-2px}
+.story{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.panel{background:rgba(255,255,255,.7);border-radius:12px;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;font-size:26px;line-height:1.15;text-align:center}
+.panel.past{opacity:.55}
+.panel .num{font-size:13px;font-weight:800;color:var(--ink-soft)}
+.infocard{background:#fff}
+.infocard.mine{background:var(--leaf-soft);border-color:var(--leaf)}
+.irow{display:flex;justify-content:space-between;gap:10px;padding:8px 6px;border-top:2px solid var(--line);font-weight:800}
+.irow:first-of-type{border-top:0}
+.irow .cue{color:var(--ink-soft)}
+.irow.now{background:var(--sun-soft);border-radius:10px}
+.pbar{height:12px;border-radius:999px;background:#fff;border:2px solid var(--line);overflow:hidden}
+.pbar span{display:block;height:100%;background:var(--sea);transition:width .3s}
+.testcard{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.wordbig{font-family:var(--display);font-weight:800;font-size:42px;line-height:1.1;text-align:center}
+.vi{font-weight:800;font-size:20px;text-align:center;color:var(--leaf-dark)}
+.qcard>.say{align-self:center}
+.ex{background:#f6fbfd;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:10px}
+.topic{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 0 var(--line)}
+.topic:hover{border-color:var(--sea)}
+.topic .ti{font-size:30px;line-height:1}
+.topic b{font-family:var(--display);font-size:17px;line-height:1.15}
+.mini{height:8px;border-radius:999px;background:#eef3f7;overflow:hidden}
+.mini span{display:block;height:100%;background:var(--leaf)}
+.bigsay{font-size:24px;padding:16px 28px;align-self:center}
+textarea.report{min-height:440px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;font-weight:500}
+@media (max-width:560px){.cell{font-size:28px;min-height:64px}.panel{font-size:18px;min-height:70px}.alex .said{font-size:20px}}
+@media (max-width:560px){
+  .opts{grid-template-columns:1fr}
+  .prompt{font-size:22px}
+  .tiles{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .tile{padding:10px 4px}.tile .n{font-size:26px}
+  .node{width:132px}.node .ball{width:60px;height:60px;font-size:30px}
+  .scene{font-size:44px;letter-spacing:4px}
+  .brand h1{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="hud">
+    <div class="brand"><span class="logo" aria-hidden="true">🧭</span><div><h1>Win's Flyers Quest</h1><small>An English adventure in 5 levels</small></div></div>
+    <div class="stats">
+      <span class="chip" id="hudPoints">💎 0</span>
+      <span class="chip" id="hudStars">⭐ 0/15</span>
+      <span class="chip" id="hudBadges">🏅 0/9</span>
+      <button class="chip" id="btnSlow" type="button" hidden>🐇 Normal voice</button>
+    </div>
+  </header>
+
+  <!-- MAP -->
+  <section id="screen-map">
+    <div class="wrap">
+      <p class="hello" id="hello"></p>
+      <div class="map" id="map">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path id="trail" d="" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14" vector-effect="non-scaling-stroke" opacity=".95"/>
+        </svg>
+      </div>
+      <p class="hint" id="mapHint"></p>
+      <div class="row" style="justify-content:center"><button class="btn" id="btnWords">📚 Word Power</button><button class="btn" id="btnSpeakLab">🎤 Speaking practice</button><button class="btn sun" id="btnProgress">🏆 My progress</button></div>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="screen-play" hidden>
+    <div class="wrap">
+      <div class="playhead">
+        <h2 id="playTitle"></h2>
+        <div class="stats"><span class="chip" id="playScore">💎 0</span><span class="chip" id="playStreak">🔥 0</span>
+        <button class="btn ghost small" id="btnQuit">🗺️ Map</button></div>
+      </div>
+      <div class="dots" id="dots"></div>
+      <div class="card qcard" id="qcard"></div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="screen-result" hidden>
+    <div class="card center" id="resultCard"></div>
+  </section>
+
+  <!-- SPEAKING PRACTICE -->
+  <section id="screen-speak" hidden>
+    <div class="wrap" id="speakBody"></div>
+  </section>
+
+  <!-- WORD POWER + PARENT REPORT -->
+  <section id="screen-words" hidden>
+    <div class="wrap" id="wordsBody"></div>
+  </section>
+  <section id="screen-report" hidden>
+    <div class="wrap" id="reportBody"></div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section id="screen-progress" hidden>
+    <div class="wrap" id="progressBody"></div>
+  </section>
+</div>
+
+<div class="overlay" id="overlay" hidden><div class="card pop" role="dialog" aria-modal="true" aria-labelledby="ovTitle" id="ovCard"></div></div>
+
+<script>
+/* ---------- GAME CONTENT (original practice questions in A2 Flyers style) ---------- */
+const LEVELS=[
+{id:1,name:'The Lost Treasure',place:'Treasure Island',icon:'🏝️',x:22,y:86,badge:{id:'l1',icon:'🗝️',name:'Treasure Hunter'},
+ story:'An old map shows gold on Treasure Island. Answer the challenges to find it!',
+ qs:[
+ {t:'mc',tag:'vocab',pic:'🔦',q:'It is dark in the cave. What do you need to see?',opts:['a torch','a comb','a stamp','a flag'],why:'A torch gives you light in dark places.'},
+ {t:'mc',tag:'vocab',pic:'🗝️',q:'What opens the treasure box?',opts:['a key','a spoon','a brush','an envelope'],why:'You open a lock with a key.'},
+ {t:'mc',tag:'vocab',pic:'👑',q:'The crown is yellow and very expensive. It is made of ___.',opts:['gold','wool','paper','glass'],why:'Gold is a yellow metal. Rings and crowns are often made of gold.'},
+ {t:'mc',tag:'grammar',pic:'📜',q:'Last night, Captain Sam ___ an old map in a bottle.',opts:['found','find','finds','finding'],why:'"Last night" is the past, so we say found (find ➜ found).'},
+ {t:'mc',tag:'grammar',pic:'🦜',q:'The parrot ___ when we arrived at the cave.',opts:['was sleeping','is sleeping','sleeps','were sleeping'],why:'Use was + -ing for one animal doing something in the past: The parrot was sleeping.'},
+ {t:'mc',tag:'grammar',pic:'🧳',q:'The treasure box was ___ than my bag.',opts:['heavier','heavy','heaviest','more heavy'],why:'To compare two things, use -er + than: heavy ➜ heavier than.'},
+ {t:'order',chunks:['We','followed','the old map','to','the dark cave'],end:'.',why:'Start with who (We), then the action (followed), then what and where.'},
+ {t:'speak',scene:'🌴🏝️🦜⛵',q:'Look at the picture. What can you see? Say two sentences.',model:'I can see an island with tall trees. There is a boat on the sea and a parrot in a tree.',keys:['island','boat','parrot','tree','sea','see','there']},
+ {t:'speak',scene:'📦🗝️✨💍',q:'You found the treasure box! What is inside? Tell me.',model:'I think there are gold rings and silver coins inside the box.',keys:['gold','silver','ring','coin','think','inside','money','treasure']}
+ ]},
+{id:2,name:'The Jungle Mystery',place:'Whisper Jungle',icon:'🌴',x:70,y:68,badge:{id:'l2',icon:'🔍',name:'Jungle Detective'},
+ story:'Something strange is hiding in Whisper Jungle. Be a detective and find out!',
+ qs:[
+ {t:'mc',tag:'vocab',pic:'🦅',q:'This big bird has strong wings and flies very high. What is it?',opts:['an eagle','a swan','a beetle','an octopus'],why:'An eagle is a large bird that flies high in the sky.'},
+ {t:'mc',tag:'vocab',pic:'🐙',q:'This sea creature has eight arms. What is it?',opts:['an octopus','a tortoise','a camel','a butterfly'],why:'An octopus has eight arms and lives in the sea.'},
+ {t:'mc',tag:'vocab',pic:'🦕',q:'Dinosaurs do not live now. They are ___.',opts:['extinct','excited','expensive','empty'],why:'Extinct means there are no more of these animals in the world.'},
+ {t:'mc',tag:'grammar',pic:'🐍',q:'Have you ever ___ a snake in the jungle?',opts:['seen','saw','see','seeing'],why:'After "Have you ever", use the third form: see ➜ saw ➜ seen.'},
+ {t:'mc',tag:'grammar',pic:'🥤',q:'I have ___ finished my water. Look, the bottle is empty!',opts:['just','yet','ever','never'],why:'Just means a very short time ago: I have just finished.'},
+ {t:'mc',tag:'grammar',pic:'🐆',q:'This is ___ animal in the jungle. No one can catch it!',opts:['the fastest','faster','fast','the most fast'],why:'For number one in a group, use the + -est: the fastest.'},
+ {t:'order',chunks:['I','have','never','seen','a pink butterfly'],end:'.',why:'Never goes between have and the action word: I have never seen.'},
+ {t:'speak',scene:'🌳🐒🍌🐍',q:'Look at the picture. What is the monkey doing?',model:'I can see a monkey in a tree. It is eating a banana. There is a snake too.',keys:['monkey','tree','eating','banana','snake','is']},
+ {t:'speak',scene:'🐍🕷️🐊🦇',q:'Which animal is the most frightening for you? Why?',model:'I think the snake is the most frightening animal because it moves very quickly.',keys:['think','most','frightening','because','snake','spider','crocodile','bat']}
+ ]},
+{id:3,name:'The Ice Castle',place:'Snowy Mountain',icon:'🏰',x:28,y:50,badge:{id:'l3',icon:'🛡️',name:'Ice Knight'},
+ story:'The queen of the Ice Castle has lost her silver ring. Climb the mountain and help her!',
+ qs:[
+ {t:'mc',tag:'vocab',pic:'🏰',q:'A king and a queen live in this big, old building. What is it?',opts:['a castle','a factory','an airport','a post office'],why:'Kings and queens lived in castles a long time ago.'},
+ {t:'mc',tag:'vocab',pic:'🛷',q:'You sit on this and go down a snowy hill. What is it?',opts:['a sledge','a drum','a suitcase','a tent'],why:'A sledge moves fast on snow.'},
+ {t:'mc',tag:'vocab',pic:'🧤',q:'These warm gloves are made of ___ from a sheep.',opts:['wool','metal','glass','plastic'],why:'Wool comes from sheep. Warm clothes are often made of wool.'},
+ {t:'mc',tag:'grammar',pic:'🧣',q:'It is snowing. You ___ wear a warm scarf.',opts:['should','shouldn\'t','are','did'],why:'Use should to give good advice: You should wear a scarf.'},
+ {t:'mc',tag:'grammar',pic:'⛄',q:'If it snows, we ___ a snowman.',opts:['make','made','making','makes'],why:'If + present, present: If it snows, we make a snowman.'},
+ {t:'mc',tag:'grammar',pic:'☁️',q:'Wow! That cloud ___ a dragon!',opts:['looks like','look like','looks','is look like'],why:'One cloud ➜ looks like. Use "looks like" + a thing.'},
+ {t:'order',chunks:['The queen','has','lost','her','silver ring'],end:'.',why:'has + lost tells us about something that happened and is important now.'},
+ {t:'speak',scene:'🏔️⛄❄️⛷️',q:'Look at the picture. What is the weather like? What can you see?',model:'It is snowing in the mountains. I can see a snowman, and someone is skiing.',keys:['snow','snowing','mountain','snowman','skiing','cold','see']},
+ {t:'speak',scene:'☕📖🧦🏠',q:'What do you like doing on cold or rainy days?',model:'On cold days, I like drinking hot chocolate and reading a book at home.',keys:['like','reading','drinking','playing','watching','home','because']}
+ ]},
+{id:4,name:'The City Festival',place:'Lantern City',icon:'🎆',x:72,y:32,badge:{id:'l4',icon:'🎭',name:'City Star'},
+ story:'Tonight is the big festival in Lantern City. Find your way and join the fun!',
+ qs:[
+ {t:'mc',tag:'vocab',pic:'📸',q:'This person takes photos for a job. Who is it?',opts:['a photographer','a pilot','a designer','a manager'],why:'A photographer takes photos with a camera.'},
+ {t:'mc',tag:'vocab',pic:'🚑',q:'It takes people to hospital very quickly. What is it?',opts:['an ambulance','a spaceship','a sledge','a tent'],why:'An ambulance carries people who are ill or hurt to hospital.'},
+ {t:'mc',tag:'vocab',pic:'🎭',q:'You go here to watch actors on a stage. Where is it?',opts:['a theatre','a chemist\'s','a bank','a fire station'],why:'Actors work in a theatre. You watch a play there.'},
+ {t:'mc',tag:'grammar',pic:'🎆',q:'The fireworks are lovely, ___?',opts:['aren\'t they','isn\'t it','don\'t they','are they'],why:'"The fireworks are" ➜ the little question is "aren\'t they?"'},
+ {t:'mc',tag:'grammar',pic:'🍜',q:'We ___ dinner when the music started.',opts:['were eating','was eating','are eating','eat'],why:'We + were + -ing for a long action in the past: We were eating.'},
+ {t:'mc',tag:'grammar',pic:'⏰',q:'Has the festival started ___?',opts:['yet','just','ago','last'],why:'Use yet at the end of a question with has or have.'},
+ {t:'order',chunks:['What time','does','the festival','start','tonight'],end:'?',why:'Question order: What time + does + thing + action.'},
+ {t:'speak',scene:'🎆🎡🎈🥁',q:'Look at the picture. What is happening at the festival?',model:'People are watching fireworks at the festival. There is a big wheel, and someone is playing the drums.',keys:['fireworks','festival','wheel','drum','balloon','people','watching','playing']},
+ {t:'speak',scene:'🎂🏖️🍕👨‍👩‍👦',q:'Tell me about your best day. Where did you go? What did you do?',model:'My best day was my birthday. I went to the beach with my family and we ate pizza.',keys:['went','was','ate','played','saw','family','friends','birthday']}
+ ]},
+{id:5,name:'The Space Mission',place:'Star Station',icon:'🚀',x:40,y:12,badge:{id:'l5',icon:'🚀',name:'Space Cadet'},
+ story:'The last stop is in the stars. Get the rocket ready and fly to Star Station!',
+ qs:[
+ {t:'mc',tag:'vocab',pic:'👩‍🚀',q:'This person travels in space. Who is it?',opts:['an astronaut','a mechanic','a waiter','a journalist'],why:'An astronaut flies in a rocket and works in space.'},
+ {t:'mc',tag:'vocab',pic:'🪐',q:'Earth is one. Mars is one too. What are they?',opts:['planets','deserts','bridges','stadiums'],why:'Earth and Mars are planets. They go round the sun.'},
+ {t:'mc',tag:'vocab',pic:'🔧',q:'The rocket is broken. Who can repair it?',opts:['an engineer','an actor','a queen','an artist'],why:'An engineer can make and repair machines.'},
+ {t:'mc',tag:'grammar',pic:'⏱️',q:'Look at the clock! The rocket ___ fly in ten seconds.',opts:['is going to','are going to','going to','goes to'],why:'One rocket ➜ is going to + action. We can see it will happen soon.'},
+ {t:'mc',tag:'grammar',pic:'🌕',q:'I think people ___ live on the moon one day.',opts:['will','are','did','was'],why:'Use will + action for what you think about the future.'},
+ {t:'mc',tag:'grammar',pic:'🧥',q:'Take a coat. It ___ be cold on the space station.',opts:['might','is going','does','mights'],why:'Might means "it is possible". We are not sure.'},
+ {t:'order',chunks:['Tomorrow','we','are going to','visit','the space station'],end:'.',why:'are going to + action tells us about a plan.'},
+ {t:'speak',scene:'🚀🌕⭐👨‍🚀',q:'Look at the picture. Where is the astronaut going?',model:'The astronaut is flying to the moon in a rocket. He can see a lot of stars.',keys:['astronaut','moon','rocket','stars','flying','going','space']},
+ {t:'speak',scene:'🌍🛰️👽🔭',q:'Would you like to go to space? Why or why not?',model:'Yes, I would. I would like to see the Earth from space because it looks beautiful.',keys:['would','like','because','space','see','earth','no','yes']}
+ ]}
+];
+const EXTRA_BADGES=[
+ {id:'streak',icon:'🔥',name:'Hot Streak',how:'5 right answers in a row'},
+ {id:'speaker',icon:'🎤',name:'Brave Speaker',how:'Finish 6 speaking challenges'},
+ {id:'perfect',icon:'💎',name:'Perfect Explorer',how:'Get 3 stars in a level'},
+ {id:'champ',icon:'🏆',name:'Flyers Champion',how:'Finish all 5 levels'}
+];
+const ALL_BADGES=[...LEVELS.map(l=>({...l.badge,how:'Finish Level '+l.id})),...EXTRA_BADGES];
+const KIND={vocab:['Word Power','vocab'],grammar:['Grammar Gate','grammar'],order:['Build the Sentence','order'],speak:['Speak Up!','speak']};
+const PRAISE=['Yes! Great job!','Brilliant!','You got it!','Super work!','Fantastic!','Well done, Win!'];
+const CHEER=['Good try!','Nearly!','Keep going!','Nice try, Win!'];
+
+/* ---------- SAVE ---------- */
+const KEY='winFlyersQuest.v1';
+let save={best:{},badges:[],speak:0};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.best)save=Object.assign(save,s);}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+
+/* ---------- HELPERS ---------- */
+const $=id=>document.getElementById(id);
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function maxScore(l){return l.qs.length*10;}
+function starsFor(score,max){const p=score/max;return p>=.85?3:p>=.6?2:1;}
+function totals(){let pts=0,st=0,done=0;LEVELS.forEach(l=>{const b=save.best[l.id];if(b){pts+=b.score;st+=b.stars;done++;}});return{pts,st,done};}
+function unlocked(l){return l.id===1||!!save.best[l.id-1];}
+function starText(n){return '⭐'.repeat(n)+'☆'.repeat(3-n);}
+function show(name){['map','play','result','progress','speak','words','report'].forEach(s=>{$('screen-'+s).hidden=s!==name;});try{window.scrollTo(0,0);}catch(e){}}
+/* ---------- VOICE (browser text-to-speech, no server) ---------- */
+const canSpeak=(()=>{try{return 'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;}catch(e){return false;}})();
+let VOICE=null,slow=false,speakingBtn=null;
+try{slow=localStorage.getItem(KEY+'.slow')==='1';}catch(e){}
+function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));if(!vs.length)return;const sc=v=>(/en[-_]GB/i.test(v.lang)?4:/en[-_]US/i.test(v.lang)?2:1)+(/google|natural|premium|enhanced|siri|daniel|serena|kate/i.test(v.name)?2:0);VOICE=vs.sort((a,b)=>sc(b)-sc(a))[0];}catch(e){}}
+if(canSpeak){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice);}catch(e){}}
+function cleanSpeech(t){return String(t).replace(/_{2,}/g,' ... ').replace(/➜/g,'. ').replace(/^Speaking:\s*/,'').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,'').replace(/\s+/g,' ').trim();}
+function say(text,btn){try{if(!canSpeak)return;speechSynthesis.cancel();if(speakingBtn)speakingBtn.classList.remove('playing');
+  const u=new SpeechSynthesisUtterance(cleanSpeech(text));if(VOICE){u.voice=VOICE;u.lang=VOICE.lang;}else u.lang='en-GB';u.rate=slow?.6:.85;
+  if(btn){speakingBtn=btn;btn.classList.add('playing');u.onend=u.onerror=()=>btn.classList.remove('playing');}
+  speechSynthesis.resume();speechSynthesis.speak(u);}catch(e){}}
+function sayBtn(text,label){const b=el('button','say',label||'🔊 Listen');b.type='button';b.setAttribute('aria-label','Listen: '+cleanSpeech(text));b.onclick=e=>{e.stopPropagation();say(text,b);};return b;}
+function addSay(parent,text,label){if(canSpeak&&parent)parent.appendChild(sayBtn(text,label));return parent;}
+function award(id){if(save.badges.includes(id))return null;save.badges.push(id);persist();return ALL_BADGES.find(b=>b.id===id);}
+
+/* ---------- HUD + MAP ---------- */
+function renderHud(){const t=totals();$('hudPoints').textContent='💎 '+t.pts;$('hudStars').textContent='⭐ '+t.st+'/15';$('hudBadges').textContent='🏅 '+save.badges.length+'/'+ALL_BADGES.length;}
+const DECO=[['⛵',62,92],['🐬',86,88],['🌴',8,78],['🦀',44,82],['🌳',88,60],['🦜',50,66],['🌿',12,62],['🏔️',10,46],['❄️',52,46],['⛄',86,50],['🏙️',50,30],['🎈',90,26],['🎡',22,28],['⭐',14,10],['🪐',78,9],['✨',62,17],['🌙',90,15]];
+function renderMap(){
+  const map=$('map');map.querySelectorAll('.node,.deco').forEach(n=>n.remove());
+  $('trail').setAttribute('d','M'+LEVELS.map(l=>l.x+' '+l.y).join(' L'));
+  DECO.forEach(d=>{const s=el('span','deco',d[0]);s.style.left=d[1]+'%';s.style.top=d[2]+'%';s.setAttribute('aria-hidden','true');map.appendChild(s);});
+  const next=LEVELS.find(l=>unlocked(l)&&!save.best[l.id]);
+  LEVELS.forEach(l=>{
+    const open=unlocked(l),b=save.best[l.id];
+    const n=el('button','node'+(open?'':' locked')+(b?' done':'')+(next&&next.id===l.id?' next':''));
+    n.id='node'+l.id;n.style.left=l.x+'%';n.style.top=l.y+'%';
+    n.setAttribute('aria-label','Level '+l.id+': '+l.name+(open?'':' (locked)'));
+    n.appendChild(el('span','ball',open?l.icon:'🔒'));
+    const tag=el('span','tag');tag.appendChild(el('b',null,'Level '+l.id));tag.appendChild(document.createTextNode(l.name));
+    const st=el('span','st',b?starText(b.stars):(open?'Play!':'Locked'));st.style.display='block';tag.appendChild(st);n.appendChild(tag);
+    n.onclick=()=>open?openLevel(l):lockedMsg(l);
+    map.appendChild(n);
+  });
+  const t=totals();
+  $('hello').textContent=t.done===0?'Hello, Win! 👋 Your adventure starts on Treasure Island.':t.done===5?'You finished every level, Win! Play again to win more stars.':'Welcome back, Win! You finished '+t.done+' of 5 levels.';
+  $('mapHint').textContent=next?'Tap the jumping circle to play Level '+next.id+'.':'Tap any level to play it again.';
+  if(!canSpeak)$('mapHint').textContent+=' (This browser cannot read aloud. Try Chrome or Safari.)';
+  renderHud();
+}
+function overlay(build){const c=$('ovCard');c.textContent='';build(c);$('overlay').hidden=false;const b=c.querySelector('.btn')||c.querySelector('button');if(b)b.focus();}
+function closeOverlay(){$('overlay').hidden=true;}
+$('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeOverlay();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOverlay();});
+function openLevel(l){overlay(c=>{
+  c.appendChild(el('div','big',l.icon));
+  const h=el('h2',null,'Level '+l.id+': '+l.name);h.id='ovTitle';c.appendChild(h);
+  c.appendChild(el('p',null,l.story));addSay(c,l.story,'🔊 Listen to the story');
+  const b=save.best[l.id];
+  c.appendChild(el('p','sub',l.qs.length+' challenges · '+(b?'Your best: '+b.score+'/'+maxScore(l)+' '+starText(b.stars):'Win up to 3 stars')));
+  const r=el('div','row');const go=el('button','btn',b?'▶ Play again':'▶ Start');go.id='btnStart';go.onclick=()=>{closeOverlay();startLevel(l);};
+  const no=el('button','btn ghost','Back');no.onclick=closeOverlay;r.append(go,no);c.appendChild(r);
+});}
+function lockedMsg(l){overlay(c=>{
+  c.appendChild(el('div','big','🔒'));const h=el('h2',null,'Not open yet');h.id='ovTitle';c.appendChild(h);
+  c.appendChild(el('p',null,'Finish Level '+(l.id-1)+' first. Then '+l.name+' will open!'));
+  const ok=el('button','btn','OK');ok.onclick=closeOverlay;c.appendChild(ok);
+});}
+
+/* ---------- PLAY ---------- */
+let G=null;
+function startLevel(l){G={level:l,i:0,score:0,streak:0,marks:[],missed:[],newBadges:[]};show('play');$('playTitle').textContent=l.icon+' Level '+l.id+': '+l.name;renderQ();}
+function gotBadge(id){const b=award(id);if(b&&G)G.newBadges.push(b);}
+function renderDots(){const d=$('dots');d.textContent='';G.level.qs.forEach((q,i)=>{d.appendChild(el('span','dot'+(i<G.marks.length?' '+G.marks[i]:i===G.i?' now':'')));});
+  $('playScore').textContent='💎 '+G.score;$('playStreak').textContent='🔥 '+G.streak;}
+function feedback(card,type,title,text){const f=el('div','fb pop '+type);f.id='feedback';f.setAttribute('role','status');f.appendChild(el('strong',null,title));if(text)f.appendChild(el('span',null,text));card.appendChild(f);return f;}
+function finishQ(card,mark,pts,right){
+  G.marks[G.i]=mark;G.score+=pts;
+  if(right===true){G.streak++;if(G.streak>=5)gotBadge('streak');}else if(right===false)G.streak=0;
+  renderDots();
+  const last=G.i===G.level.qs.length-1;
+  const nx=el('button','btn sun',last?'Finish level 🏁':'Next ➜');nx.id='btnNext';
+  nx.onclick=()=>{if(last)endLevel();else{G.i++;renderQ();}};
+  card.appendChild(nx);nx.focus();
+}
+function renderQ(){
+  const q=G.level.qs[G.i],card=$('qcard');card.textContent='';card.classList.remove('pop');void card.offsetWidth;card.classList.add('pop');
+  renderDots();
+  const k=KIND[q.t==='mc'?q.tag:q.t];card.appendChild(el('span','kind '+k[1],k[0]+' · '+(G.i+1)+' of '+G.level.qs.length));
+  if(q.t==='mc')renderMC(q,card);else if(q.t==='order')renderOrder(q,card);else renderSpeak(q,card);
+}
+function renderMC(q,card){
+  card.appendChild(el('div','pic',q.pic));card.appendChild(el('p','prompt',q.q));
+  const order=shuffle(q.opts),correct=q.opts[0];
+  const full=q.q.includes('___')?q.q.replace('___',correct):q.q+' '+correct+'.';
+  if(canSpeak){const sb=el('div','speakbar');sb.append(sayBtn(q.q,'🔊 Question'),sayBtn(order.join('. ')+'.','🔊 Choices'));card.appendChild(sb);}
+  const box=el('div','opts');
+  order.forEach(o=>{const b=el('button','opt',o);b.onclick=()=>{
+    box.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.textContent===correct)x.classList.add('right');});
+    if(o===correct){addSay(feedback(card,'good','✅ '+pick(PRAISE)+' +10',q.why),full,'🔊 Listen to the sentence');finishQ(card,'ok',10,true);}
+    else{b.classList.add('wrong');addSay(feedback(card,'try','💡 '+pick(CHEER)+' The answer is "'+correct+'".',q.why),full,'🔊 Listen to the sentence');G.missed.push(q.q.replace('___',correct)+(q.q.includes('___')?'':' ➜ '+correct));finishQ(card,'no',0,false);}
+  };box.appendChild(b);});
+  card.appendChild(box);
+}
+function renderOrder(q,card){
+  const answer=q.chunks.join(' ')+q.end;let tries=0,placed=[];
+  card.appendChild(el('p','prompt','Put the words in the right order.'));
+  card.appendChild(el('p','sub','Tap a word to add it. Tap it again to take it back.'));
+  const line=el('div','line');line.id='orderLine';const bank=el('div','bank');bank.id='orderBank';
+  const pool=shuffle(q.chunks.map((w,i)=>({w,i})));if(pool.map(p=>p.w).join(' ')===q.chunks.join(' '))pool.reverse();
+  const check=el('button','btn','Check ✔');check.id='btnCheck';check.disabled=true;
+  let locked=false;
+  function draw(){line.textContent='';bank.textContent='';
+    placed.forEach(p=>{const b=el('button','word',p.w);b.disabled=locked;b.onclick=()=>{placed=placed.filter(x=>x!==p);draw();};line.appendChild(b);});
+    pool.filter(p=>!placed.includes(p)).forEach(p=>{const b=el('button','word',p.w);b.disabled=locked;b.onclick=()=>{placed.push(p);draw();};bank.appendChild(b);});
+    check.disabled=locked||placed.length!==pool.length;}
+  check.onclick=()=>{
+    const old=$('feedback');if(old)old.remove();tries++;
+    const ok=placed.map(p=>p.w).join(' ')===q.chunks.join(' ');
+    if(ok){locked=true;draw();const pts=tries===1?10:5;addSay(feedback(card,'good','✅ '+pick(PRAISE)+' +'+pts,answer+' '+q.why),answer,'🔊 Listen to the sentence');finishQ(card,'ok',pts,true);}
+    else if(tries<2){feedback(card,'info','🤔 Not yet. Try one more time!','Tip: '+q.why);}
+    else{locked=true;draw();addSay(feedback(card,'try','💡 '+pick(CHEER)+' Here is the sentence:',answer+' '+q.why),answer,'🔊 Listen to the sentence');G.missed.push(answer);finishQ(card,'no',0,false);}
+  };
+  card.append(line,bank,check);draw();
+}
+function renderSpeak(q,card){
+  card.appendChild(el('div','scene',q.scene));card.appendChild(el('p','prompt',q.q));
+  if(canSpeak){const sb=el('div','speakbar');sb.append(sayBtn(q.q,'🔊 Question'));card.appendChild(sb);}
+  card.appendChild(el('p','sub','🎤 Say your answer out loud. You can type it too.'));
+  const ta=el('textarea');ta.id='speakInput';ta.placeholder='Type your answer here (you can leave it empty)';ta.setAttribute('aria-label','Your answer');card.appendChild(ta);
+  const showB=el('button','btn','👀 Show a model answer');showB.id='btnModel';card.appendChild(showB);
+  showB.onclick=()=>{
+    showB.remove();ta.readOnly=true;
+    const m=el('div','model pop');m.appendChild(el('span','sub','Model answer'));m.appendChild(el('b',null,q.model));
+    addSay(m,q.model,'🔊 Listen');
+    card.appendChild(m);
+    const typed=ta.value.toLowerCase();const used=q.keys.filter(k=>typed.includes(k));
+    if(typed.trim()){feedback(card,'info',used.length?'👏 Good words!':'📝 Thanks for writing!',used.length?'You used: '+used.slice(0,5).join(', ')+'. Now compare your answer with the model.':'Compare your answer with the model. Can you use one of its words?').id='';}
+    card.appendChild(el('p','prompt','How did you do?'));
+    const r=el('div','row');r.id='rateRow';
+    const a=el('button','btn','😀 I said it well!');a.id='btnSaidWell';
+    const b=el('button','btn ghost','💪 I need more practice');b.id='btnPractice';
+    const done=(pts,title,text)=>{a.disabled=b.disabled=true;save.speak++;persist();if(save.speak>=6)gotBadge('speaker');feedback(card,'good',title,text);finishQ(card,'sp',pts,null);};
+    a.onclick=()=>done(10,'🌟 Brave speaking! +10','Now say the model answer one more time. You sound great!');
+    b.onclick=()=>{G.missed.push('Speaking: '+q.model);done(5,'💪 Good effort! +5','Read the model answer out loud two times. You will get it!');};
+    r.append(a,b);card.appendChild(r);
+  };
+}
+function endLevel(){
+  const l=G.level,max=maxScore(l),stars=starsFor(G.score,max),prev=save.best[l.id];
+  if(!prev||G.score>prev.score)save.best[l.id]={score:G.score,stars};
+  persist();gotBadge(l.badge.id);if(stars===3)gotBadge('perfect');if(totals().done===5)gotBadge('champ');
+  const c=$('resultCard');c.textContent='';
+  c.appendChild(el('h2',null,stars===3?'Amazing, Win!':stars===2?'Great work, Win!':'Level finished, Win!')).style.fontSize='34px';
+  const bs=el('div','bigstars');for(let i=0;i<3;i++)bs.appendChild(el('span',i<stars?'':'off','⭐'));bs.id='resultStars';bs.setAttribute('aria-label',stars+' of 3 stars');c.appendChild(bs);
+  const sc=el('div','score',G.score+' / '+max);sc.id='resultScore';c.appendChild(sc);
+  c.appendChild(el('p','sub',prev&&G.score<=prev.score?'Your best score is still '+prev.score+'.':prev?'New best score!':'Level '+l.id+' complete: '+l.name));
+  if(G.newBadges.length){const bw=el('div','badges');bw.style.width='100%';G.newBadges.forEach(b=>{const x=el('div','badge pop');x.appendChild(el('span','bi',b.icon));x.appendChild(document.createTextNode('New badge!'));x.appendChild(el('small',null,b.name));bw.appendChild(x);});c.appendChild(bw);}
+  if(G.missed.length){const rv=el('div','review');rv.appendChild(el('b',null,'📒 Read these one more time:'));const ul=el('ul');G.missed.forEach(m=>{const li=el('li',null,m);addSay(li,m,'🔊');ul.appendChild(li);});rv.appendChild(ul);c.appendChild(rv);}
+  else c.appendChild(el('p',null,'No mistakes to review. Perfect round!'));
+  const r=el('div','row');r.style.justifyContent='center';
+  const nextL=LEVELS.find(x=>x.id===l.id+1);
+  if(nextL){const n=el('button','btn sun','Next level ➜');n.id='btnNextLevel';n.onclick=()=>{show('map');renderMap();openLevel(nextL);};r.appendChild(n);}
+  else{const f=el('button','btn sun','🏆 See my final score');f.id='btnFinal';f.onclick=openProgress;r.appendChild(f);}
+  const again=el('button','btn ghost','↻ Play again');again.id='btnAgain';again.onclick=()=>startLevel(l);
+  const mp=el('button','btn ghost','🗺️ Map');mp.id='btnToMap';mp.onclick=()=>{show('map');renderMap();};
+  r.append(again,mp);c.appendChild(r);
+  renderHud();show('result');if(stars===3)confetti();G=null;
+}
+function confetti(){try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;}catch(e){}
+  for(let i=0;i<28;i++){const s=el('span','confetti',pick(['⭐','🎉','✨','💎','🎈']));s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2+Math.random()*2)+'s';s.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),5200);}}
+
+/* ---------- PROGRESS ---------- */
+function openProgress(){
+  const p=$('progressBody');p.textContent='';const t=totals();
+  if(t.done===5){const ch=el('div','card champ');ch.appendChild(el('div','big','🏆')).style.fontSize='60px';ch.appendChild(el('h2',null,'Flyers Champion!'));ch.appendChild(el('p',null,'Win finished all 5 levels. Final score: '+t.pts+' of 450 points.')).id='finalLine';p.appendChild(ch);}
+  else p.appendChild(el('h2',null,'My progress')).style.fontSize='30px';
+  const tiles=el('div','tiles');[[t.pts,'Points (of 450)'],[t.st+'/15','Stars'],[save.badges.length+'/'+ALL_BADGES.length,'Badges']].forEach(x=>{const tl=el('div','tile');tl.appendChild(el('div','n',String(x[0])));tl.appendChild(el('div','l',x[1]));tiles.appendChild(tl);});p.appendChild(tiles);
+  const lv=el('div','card');lv.appendChild(el('h3',null,'Levels')).style.fontSize='22px';
+  LEVELS.forEach(l=>{const b=save.best[l.id];const r=el('div','lvrow');r.appendChild(el('span','ic',unlocked(l)?l.icon:'🔒'));
+    const nm=el('div','nm','Level '+l.id+': '+l.name);nm.appendChild(el('small',null,b?starText(b.stars):unlocked(l)?'Ready to play':'Locked'));r.appendChild(nm);
+    r.appendChild(el('span','pts',b?b.score+'/'+maxScore(l):'–'));lv.appendChild(r);});
+  p.appendChild(lv);
+  const bc=el('div','card');bc.appendChild(el('h3',null,'Badges')).style.fontSize='22px';const bw=el('div','badges');bw.style.marginTop='12px';
+  ALL_BADGES.forEach(b=>{const has=save.badges.includes(b.id);const x=el('div','badge'+(has?'':' off'));x.appendChild(el('span','bi',b.icon));x.appendChild(document.createTextNode(b.name));x.appendChild(el('small',null,has?'You have it!':b.how));bw.appendChild(x);});
+  bc.appendChild(bw);p.appendChild(bc);
+  const r=el('div','row');r.style.justifyContent='center';
+  const mp=el('button','btn','🗺️ Back to the map');mp.id='btnProgMap';mp.onclick=()=>{show('map');renderMap();};
+  const rs=el('button','btn ghost small','Start again from zero');rs.id='btnReset';
+  rs.onclick=()=>overlay(c=>{c.appendChild(el('div','big','🧹'));const h=el('h2',null,'Start again?');h.id='ovTitle';c.appendChild(h);c.appendChild(el('p',null,'This removes all points, stars and badges.'));
+    const rr=el('div','row');const no=el('button','btn','Keep my progress');no.onclick=closeOverlay;const yes=el('button','btn ghost','Yes, start again');yes.id='btnResetYes';
+    yes.onclick=()=>{save={best:{},badges:[],speak:0};persist();closeOverlay();renderHud();show('map');renderMap();};rr.append(no,yes);c.appendChild(rr);});
+  r.append(mp,rs);p.appendChild(r);
+  show('progress');if(t.done===5)confetti();
+}
+$('btnProgress').onclick=openProgress;
+if(canSpeak){const s=$('btnSlow');s.hidden=false;const lab=()=>{s.textContent=slow?'🐢 Slow voice':'🐇 Normal voice';s.setAttribute('aria-pressed',String(slow));};lab();
+  s.onclick=()=>{slow=!slow;try{localStorage.setItem(KEY+'.slow',slow?'1':'0');}catch(e){}lab();say(slow?'Slow voice. Listen carefully.':'Normal voice.');};}
+$('btnQuit').onclick=()=>overlay(c=>{c.appendChild(el('div','big','🗺️'));const h=el('h2',null,'Go back to the map?');h.id='ovTitle';c.appendChild(h);c.appendChild(el('p',null,'Your points in this level will not be saved.'));
+  const r=el('div','row');const stay=el('button','btn','Keep playing');stay.onclick=closeOverlay;const go=el('button','btn ghost','Go to the map');go.id='btnQuitYes';go.onclick=()=>{closeOverlay();G=null;show('map');renderMap();};r.append(stay,go);c.appendChild(r);});
+
+renderMap();
+</script>
+<script src="speak.js"></script>
+<script src="words.js"></script>
+
+</body></html>

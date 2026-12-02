@@ -1,1 +1,29 @@
-# win-flyers-quest
+# Win's Flyers Quest
+
+Trò chơi ôn thi Cambridge A2 Flyers cho trẻ lớp 5: 5 màn phiêu lưu, luyện nói Part 1–4 (có ghi âm và nghe lại), ôn 489 từ vựng chính thức theo lịch ngắt quãng, và báo cáo cho phụ huynh.
+
+## Mở game
+
+Sau khi bật GitHub Pages: `https://miennguyen1909.github.io/win-flyers-quest/`
+
+Nên dùng Chrome trên máy tính, hoặc Safari trên iPad.
+
+## Dữ liệu
+
+- Tiến độ, điểm và bản ghi âm chỉ lưu trong trình duyệt của máy đang dùng, không gửi lên GitHub hay máy chủ nào.
+- Mỗi máy và mỗi trình duyệt có tiến độ riêng.
+- Xóa dữ liệu trình duyệt sẽ làm mất tiến độ.
+
+## Nguồn nội dung
+
+- Từ vựng và chủ đề lấy từ danh sách chính thức của Cambridge (Starters, Movers and Flyers word lists, 2025).
+- Dạng bài nói theo Cambridge Handbook for Teachers (2024).
+- Nghĩa tiếng Việt, câu ví dụ, câu hỏi, tranh và câu mẫu là nội dung tự soạn để luyện tập, không phải đề thi thật.
+
+## Cấu trúc
+
+| File | Nội dung |
+|---|---|
+| `index.html` | Bản đồ, 5 màn chơi, màn tiến độ |
+| `speak.js` | Luyện nói Part 1–4 |
+| `words.js` | Ôn từ vựng ngắt quãng và báo cáo phụ huynh |
