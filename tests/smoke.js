@@ -69,10 +69,31 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1;};
   await p.click('#btnR7Done');ok((await p.textContent('#rresult')).includes('Cô Dương'),'part 7 can be finished');await p.click('#btnRPartNext');
   ok((await p.textContent('#readBody')).includes('12 / 12'),'reading parts 5-7 total 12/12');
   await p.click('#btnReadMenu');await p.click('#btnReadMap');
+  // Reading & Writing: Test B, all seven parts
+  await p.click('#btnRead');await p.click('#btnRFullB');
+  for(const w of ['a skyscraper','a factory','a desert','an octopus','a swan','scissors','geography','a timetable','a nest','an airport']){await p.click('.rbank .word[data-w="'+w+'"]');await rnext();}
+  ok((await p.textContent('#rresult')).includes('10 out of 10'),'reading B part 1 scores 10/10');await p.click('#btnRPartNext');
+  for(const l of ['D','G','A','E','H']){await p.click('#r2-'+l);await rnext();}
+  ok((await p.textContent('#rresult')).includes('5 out of 5'),'reading B part 2 scores 5/5');await p.click('#btnRPartNext');
+  for(const w of ['taxi','excited','bought','museum','photos']){await p.click('.wordbox .word[data-w="'+w+'"]');await rnext();}
+  await p.click('#r3t-B');await rnext();
+  ok((await p.textContent('#rresult')).includes('6 out of 6'),'reading B part 3 scores 6/6');await p.click('#btnRPartNext');
+  for(const w of ['to','very','have','its','colour','so','might','anything','for','most']){await p.click('.opt[data-w="'+w+'"]');await rnext();}
+  ok((await p.textContent('#rresult')).includes('10 out of 10'),'reading B part 4 scores 10/10');await p.click('#btnRPartNext');
+  ok((await p.textContent('#readBody')).includes('31 / 31'),'reading B parts 1-4 total 31/31');
+  await p.click('#btnReadMenu');await p.click('#btnRFull2B');
+  for(const t of ['a car','very hungry','his backpack','a towel','their street','Smoky','a box of chocolates'])await rin(t);
+  ok((await p.textContent('#rresult')).includes('7 out of 7'),'reading B part 5 scores 7/7');await p.click('#btnRPartNext');
+  for(const t of ['was','to','then','had','next'])await rin(t);
+  ok((await p.textContent('#rresult')).includes('5 out of 5'),'reading B part 6 scores 5/5');await p.click('#btnRPartNext');
+  await p.click('#btnR7Copy');ok((await p.inputValue('#r7msg')).includes('The cat jumps on the table'),'reading B part 7 message has the pictures');
+  await p.click('#btnR7Done');await p.click('#btnRPartNext');
+  ok((await p.textContent('#readBody')).includes('12 / 12'),'reading B parts 5-7 total 12/12');
+  await p.click('#btnReadMenu');await p.click('#btnReadMap');
   // Report
   await p.click('#btnProgress');await p.click('#btnReport');
   const rep=await p.inputValue('#reportText');ok(rep.includes('LUYỆN NGHE')&&rep.includes('Part 5: lần gần nhất 5/5'),'parent report includes listening');
-  ok(rep.includes('ĐỌC VÀ VIẾT')&&rep.includes('Part 4: lần gần nhất 10/10')&&rep.includes('Part 7 (viết truyện): 1 bài'),'parent report includes reading');
+  ok(rep.includes('ĐỌC VÀ VIẾT')&&rep.includes('Part 4: lần gần nhất 10/10')&&rep.includes('Part 7 (viết truyện): 2 bài'),'parent report includes reading');
   ok(errs.length===0,'no page errors '+JSON.stringify(errs));
   await b.close();srv.close();
 })();

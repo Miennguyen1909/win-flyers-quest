@@ -69,7 +69,7 @@ const READ_TESTS=[
    ['Grandma showed them how to catch fish with','',['a small net','a net','small net','net']],
    ['Holly caught three fish, but William didn’t','',['catch any','catch any fish','any']],
    ['When the lights went out, Grandpa found','',['a torch','torch']]]},
- p6:{instr:'Read the email and write the missing words. Write one word on each line.',
+ p6:{instr:'Read the email and write the missing words. Write one word on each line.',exSentence:'Thank you for the lovely birthday present.',
   text:['Dear Grandma,\n\nThank you ',{ex:'for'},' the lovely birthday present. I ',{a:['have','had'],why:'"I have wanted… for a long time": we use have + wanted with "for a long time".'},
    ' wanted a camera for a long time! Yesterday I took photos ',{a:['of','with'],why:'We say "take photos of" someone or something.'},' my friends in the park. Dad says I can ',
    {a:['be','become'],why:'After "can" we use a verb: I can be a photographer.'},' a photographer when I’m older. Next weekend, we are going ',{a:['to'],why:'"going to" + verb: we are going to visit.'},
@@ -78,7 +78,75 @@ const READ_TESTS=[
   pics:[['👦🐕🌳','A boy is walking his dog in the park. The dog is on a lead.'],
    ['🐕⚽💦','The dog sees a ball, runs away from the boy and jumps into a pond.'],
    ['👦🐕🏠😂','The boy and the wet, dirty dog are back at home. Mum is laughing and has a towel.']],
-  model:'Last Saturday, Tom took his dog to the park. Suddenly, the dog saw a ball and ran away. It jumped into the pond! Then they went home. The dog was very wet and dirty, so Mum laughed and got a towel.'}}
+  model:'Last Saturday, Tom took his dog to the park. Suddenly, the dog saw a ball and ran away. It jumped into the pond! Then they went home. The dog was very wet and dirty, so Mum laughed and got a towel.'}},
+{id:'B',name:'Test B',icon:'📘',
+ p1:{instr:'Look and read. Choose the correct words.',
+  bank:['a bridge','a skyscraper','a factory','a desert','an octopus','a swan','scissors','geography','a timetable','a nest','an airport','a cave','a beetle','glue','a pyramid'],
+  example:['You can walk or drive across a river on this.','a bridge'],
+  qs:[['This very tall building has lots of floors, and you find it in a big city.','a skyscraper'],
+   ['People make things like cars or toys in this building.','a factory'],
+   ['This is a hot, dry place with lots of sand and very little water.','a desert'],
+   ['This sea animal has eight long arms.','an octopus'],
+   ['This large white bird has a long neck and swims on lakes.','a swan'],
+   ['You use these to cut paper.','scissors'],
+   ['In this school subject, you learn about countries, mountains and rivers.','geography'],
+   ['This shows the times of your lessons or the times of trains.','a timetable'],
+   ['Birds build this and put their eggs in it.','a nest'],
+   ['Planes arrive at and leave from this place.','an airport']]},
+ p2:{intro:'Michael is talking to his grandpa about Grandpa’s old job. What does Grandpa say?',instr:'Read the conversation and choose the best answer.',speakers:['Michael','Grandpa'],
+  opts:[['A','Yes, lots of times. I went there twice every year.'],['B','Yes, it’s my favourite colour.'],['C','I was a pilot. I flew big planes.'],['D','Because I loved looking at the clouds.'],
+   ['E','No, I didn’t. I liked my job very much.'],['F','It’s in the cupboard in the hall.'],['G','For thirty years. I stopped when I was sixty.'],['H','Yes, I’d love to. Let’s go on Saturday.']],
+  example:['Grandpa, what was your job when you were young?','C'],
+  qs:[['Why did you want to be a pilot?','D','A "Why…?" question → an answer with "Because…".'],
+   ['How long did you do that job?','G','"How long…?" asks about time: "For thirty years."'],
+   ['Did you ever fly to Australia?','A','"Yes, lots of times" answers "Did you ever…?", and "there" means Australia.'],
+   ['Did you ever want a different job?','E','A "Did you…?" question → "No, I didn’t."'],
+   ['Can we go to the airport one day to see the planes?','H','"Yes, I’d love to" answers "Can we go…?"']]},
+ p3:{instr:'Read the story. Choose a word from the box. Then choose the best name for the story.',
+  box:['coat','taxi','excited','bought','museum','photos','empty','sold','stamps'],example:'coat',
+  text:['On Sarah’s birthday, Mum said, “Put on your ',{ex:'coat'},'. We’re going on a trip!” They took a ',
+   {a:'taxi',why:'You can take a taxi to the station.'},' to the station and got on a fast train. Sarah was very ',
+   {a:'excited',why:'After "very" we need an adjective. A surprise trip makes you excited.'},' because she didn’t know where they were going. After two hours, they arrived in a city with an old castle on a hill. Mum ',
+   {a:'bought',why:'This is a verb in the past: Mum bought (buy) two tickets to go inside.'},' two tickets, and they went inside. There was a ',
+   {a:'museum',why:'In a museum you can look at old things like gold crowns.'},' in the castle with gold crowns and beautiful necklaces. A woman who worked there said, “Who would like to wear a crown?” Sarah put up her hand, and the woman put a crown on her head. Everyone took ',
+   {a:'photos',why:'We say "take photos" of someone.'},' of her. “This is my best birthday ever!” said Sarah.'],
+  titles:[['A','Sarah’s new coat'],['B','A birthday at the castle'],['C','A day on the farm']],title:'B',titleWhy:'Sarah’s birthday trip was to a castle.'},
+ p4:{title:'Octopuses',instr:'Read the text. Choose the right words.',
+  text:['Octopuses live in all the oceans of the world. An octopus ',{ex:'has',o:['has','have','having']},' eight long arms. It can use them ',
+   {a:'to',o:['to','for','at'],why:'"use them to walk": use something + to + verb.'},' walk on the sea floor. Octopuses are ',
+   {a:'very',o:['very','much','many'],why:'Before an adjective (clever) we use "very".'},' clever animals. Some octopuses in zoos ',
+   {a:'have',o:['have','has','having'],why:'"octopuses" is plural: they have learned.'},' learned how to open bottles! An octopus has three hearts, and ',
+   {a:'its',o:['its','it','it’s'],why:'"its blood" = the blood of the octopus. "it’s" means "it is".'},' blood is blue. When an octopus is frightened, it can change ',
+   {a:'colour',o:['colour','colourful','coloured'],why:'We say "change colour" (a noun).'},' very quickly. Octopuses don’t have any bones, ',
+   {a:'so',o:['so','but','or'],why:'"so" tells us the result: no bones, so they can go through small holes.'},' they can go through very small holes. If a fish wants to eat an octopus, the octopus ',
+   {a:'might',o:['might','mights','to might'],why:'After "the octopus" we use "might" + verb. "might" never has -s.'},' shoot black ink into the water. Then the fish can’t see ',
+   {a:'anything',o:['anything','nothing','no-one'],why:'After "can’t" we use "anything", not "nothing".'},'. Most octopuses only live ',
+   {a:'for',o:['for','since','ago'],why:'"for one or two years" tells us how long.'},' one or two years. They are one of the ',
+   {a:'most',o:['most','more','much'],why:'"one of the most interesting" – the + most.'},' interesting animals in the sea.']},
+ p5:{instr:'Read the story. Write some words to complete the sentences about the story. You can use 1, 2, 3 or 4 words.',scene:'👦👧🌧️🚗🐱',
+  story:['Last Saturday, Frank was walking to the library with his little sister Betty. It was raining, so they were wearing their coats and boots. Suddenly, Betty heard a strange noise under a car. “Listen! What’s that?” she said. Frank looked under the car and saw a small grey kitten. It was wet and very hungry.',
+   'Frank put the kitten in his backpack, and they ran home. Their mum gave the kitten some warm milk and dried it with a towel. “Whose kitten is it?” asked Betty. Mum didn’t know, so Frank made some posters with a photo of the kitten and put them on the trees in their street.',
+   'Two days later, an old man phoned. “That’s my kitten! Her name is Smoky,” he said. He came to their house to get her. He was so happy that he gave Frank and Betty a big box of chocolates. Now the children visit Smoky every week.'],
+  example:['Frank and Betty were walking to','the library'],
+  qs:[['Betty heard a strange noise under','',['a car','the car','car']],
+   ['The kitten was wet and','',['very hungry','hungry']],
+   ['Frank carried the kitten home in','',['his backpack','a backpack','the backpack','backpack']],
+   ['Mum gave the kitten some warm milk and dried it with','',['a towel','towel']],
+   ['Frank put the posters on the trees in','',['their street','the street','his street']],
+   ['The kitten’s name was','',['Smoky']],
+   ['The old man gave the children','',['a box of chocolates','box of chocolates','chocolates']]]},
+ p6:{instr:'Read the diary and write the missing words. Write one word on each line.',exSentence:'In the morning, I went to the sports centre with Dad.',
+  text:['Saturday\n\nToday was a great day! In the morning, I went ',{ex:'to'},' the sports centre with Dad. I had my first tennis lesson. The teacher ',
+   {a:['was','is'],why:'The diary is about today, in the past: The teacher was very kind.'},' very kind and funny. She showed me how ',
+   {a:['to'],why:'"how to" + verb: how to hold the racket.'},' hold the racket. At first I couldn’t hit the ball, but ',
+   {a:['then','later','soon'],why:'"then" or "later" tells us what happened next.'},' I got better. After the lesson, we ',
+   {a:['had','ate'],why:'"had pizza" or "ate pizza" – a verb in the past.'},' pizza at a café. I’m going to play again ',
+   {a:['next','on','this'],why:'"next Saturday" = the Saturday after this one.'},' Saturday!']},
+ p7:{instr:'Look at the three pictures. Write about this story. Write 20 or more words.',
+  pics:[['👧🎂🍳','A girl is making a birthday cake for her mum in the kitchen.'],
+   ['🐈🎂😱','The girl goes out of the kitchen. The cat jumps on the table and walks in the cake.'],
+   ['👩👧🍕😂','Mum comes home. Mum and the girl are laughing and eating pizza. There is a birthday card on the table.']],
+  model:'Yesterday was Mum’s birthday, so Emma made a big chocolate cake. Then she went to get a card, but the cat jumped on the table and walked in the cake! When Mum came home, she laughed. They ate pizza for her birthday instead.'}}
 ];
 const R_BADGE={id:'reader',icon:'📖',name:'Super Reader',how:'Finish Reading & Writing Parts 1–7'};
 ALL_BADGES.push(R_BADGE);
@@ -111,16 +179,16 @@ function rPart2(card,P,done){
   const chat=el('div','chat');card.appendChild(chat);
   const bubble=(who,t,cls)=>{const b=el('div','bub '+cls);b.appendChild(el('b',null,who+': '));b.appendChild(el('span',null,t));chat.appendChild(b);return b;};
   const optText=l=>P.opts.find(o=>o[0]===l)[1];
-  bubble('Harry',P.example[0],'q');bubble('Sophia',optText(P.example[1])+' ('+P.example[1]+', example)','a');
+  const [Q,A]=P.speakers||['Harry','Sophia'];bubble(Q,P.example[0],'q');bubble(A,optText(P.example[1])+' ('+P.example[1]+', example)','a');
   let i=0,score=0;const marks=[],wrong=[];const used=new Set([P.example[1]]);
   const draw=()=>{card.querySelectorAll('.rq').forEach(x=>x.remove());const box=el('div','rq');card.appendChild(box);
     rDots(box,P.qs.length,i,marks);const [q,ans,why]=P.qs[i];
-    box.appendChild(el('p','prompt',(i+1)+'. Harry: '+q));box.appendChild(el('p','sub','What does Sophia say?'));
+    box.appendChild(el('p','prompt',(i+1)+'. '+Q+': '+q));box.appendChild(el('p','sub','What does '+A+' say?'));
     const list=el('div','olist');
     P.opts.forEach(([l,t])=>{const b=el('button','oitem');b.type='button';b.id='r2-'+l;b.appendChild(el('span','plet',l));b.appendChild(el('span',null,t));if(used.has(l)){b.disabled=true;b.classList.add('usedw');}
-      b.onclick=()=>{list.querySelectorAll('button').forEach(x=>x.disabled=true);const ok=l===ans;$('r2-'+ans).classList.add('right');if(!ok){b.classList.add('wrong');wrong.push('Harry: '+q+' → '+ans+': '+optText(ans));}else score++;
+      b.onclick=()=>{list.querySelectorAll('button').forEach(x=>x.disabled=true);const ok=l===ans;$('r2-'+ans).classList.add('right');if(!ok){b.classList.add('wrong');wrong.push(Q+': '+q+' → '+ans+': '+optText(ans));}else score++;
         used.add(ans);marks.push(ok?'ok':'no');rFeedback(box,ok,ans+': '+optText(ans),why);
-        const last=i===P.qs.length-1;rNext(box,last,()=>{bubble('Harry',q,'q');bubble('Sophia',optText(ans),'a');if(last)done(score,P.qs.length,wrong);else{i++;draw();}});};
+        const last=i===P.qs.length-1;rNext(box,last,()=>{bubble(Q,q,'q');bubble(A,optText(ans),'a');if(last)done(score,P.qs.length,wrong);else{i++;draw();}});};
       list.appendChild(b);});
     box.appendChild(list);};
   draw();
@@ -193,7 +261,7 @@ function rPart6(card,P,done){
   const draw=()=>{st.textContent='';let g=0;P.text.forEach(x=>{if(typeof x==='string'){st.appendChild(document.createTextNode(x));return;}
     if(x.ex){st.appendChild(el('span','gap exg',x.ex));return;}const k=g++;st.appendChild(el('span','gap'+(k===i?' cur':'')+(k in filled?(filled[k].ok?' okg':' nog'):''),(k in filled)?filled[k].w:'('+(k+1)+') ______'));});};
   const step=()=>{card.querySelectorAll('.rq').forEach(x=>x.remove());const box=el('div','rq');card.appendChild(box);draw();rDots(box,gaps.length,i,marks);
-    if(i===0)box.appendChild(el('p','sub','Example: Thank you for the lovely birthday present.'));
+    if(i===0)box.appendChild(el('p','sub','Example: '+P.exSentence));
     const g=gaps[i];box.appendChild(el('p','prompt','Write one word for gap ('+(i+1)+').'));
     rInputQ(box,null,(v,inp)=>{const w=norm(v);const ok=w.split(' ').length===1&&g.a.includes(w);if(ok)score++;else wrong.push('('+(i+1)+') '+g.a[0]+' – '+g.why);
       filled[i]={ok,w:ok?w:g.a[0]};inp.classList.add(ok?'okc':'noc');marks.push(ok?'ok':'no');draw();
