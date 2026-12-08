@@ -1,13 +1,16 @@
 /* ---------- READING & WRITING PRACTICE: follows the A2 Flyers Reading and Writing format in the Cambridge Handbook
-   for Teachers (2024), pages 63-72. Batch 1 = Parts 1-4. One question at a time, with feedback after each answer.
+   for Teachers (2024), pages 63-72. Parts 1-7. One question at a time, with feedback after each answer.
    All texts and questions are our own practice items, not a real test. ---------- */
 const R_PARTS={1:'Words and meanings',2:'Finish the conversation',3:'Story with gaps',4:'Choose the right word',5:'Story questions',6:'Write the missing words',7:'Write a story'};
-const R_READY=[1,2,3,4];
+const R_READY=[1,2,3,4,5,6,7];
 const R_TIPS={
  1:'Phần 1 – Đọc câu mô tả rồi chọn từ đúng. Có 15 từ nhưng chỉ dùng 10, nên đọc hết các từ trước. Khi thi phải chép lại từ, nhớ chép cả "a" hoặc "an" và viết đúng chính tả.',
  2:'Phần 2 – Chọn câu trả lời hợp với câu hỏi. Có 2 câu thừa. Mẹo: câu hỏi Yes/No ("Does he...?") thường được trả lời bằng "Yes, he does" hoặc "No, he doesn\'t". Nhìn các từ như "him", "there", "it" trong câu trả lời để biết nó nói về cái gì.',
  3:'Phần 3 – Điền từ vào truyện. Đọc cả câu trước và sau chỗ trống. Đoán xem chỗ trống cần loại từ gì: danh từ (đồ vật), tính từ (tả tính chất) hay động từ (hành động, có thể ở thì quá khứ). Cuối bài chọn tiêu đề hợp với cả câu chuyện.',
- 4:'Phần 4 – Chọn từ đúng ngữ pháp. Ba lựa chọn thường giống nhau, chỉ khác dạng: is/are, more/most, their/they. Nhìn chủ ngữ (số ít hay số nhiều) và các từ xung quanh như "than", "of", "without".'
+ 4:'Phần 4 – Chọn từ đúng ngữ pháp. Ba lựa chọn thường giống nhau, chỉ khác dạng: is/are, more/most, their/they. Nhìn chủ ngữ (số ít hay số nhiều) và các từ xung quanh như "than", "of", "without".',
+ 5:'Phần 5 – Đọc truyện rồi hoàn thành câu bằng 1, 2, 3 hoặc 4 từ. Từ cần điền nằm sẵn trong truyện: tìm đúng chỗ rồi chép lại, chép đúng chính tả. Câu hỏi có thể nói khác truyện một chút (ví dụ "he" thay cho "William"), con đọc kỹ để tìm ý giống nhau.',
+ 6:'Phần 6 – Mỗi chỗ trống điền MỘT từ, không có gợi ý. Đọc cả bài trước. Từ cần điền hay là: to, of, for, at, some, have, be, the… Nhìn cả câu, có khi phải đọc câu sau mới biết điền gì.',
+ 7:'Phần 7 – Viết truyện theo 3 tranh, ít nhất 20 từ. Mỗi tranh viết 1–2 câu. Nối các câu bằng and, then, but, because. Viết thì quá khứ (went, saw) hoặc hiện tại tiếp diễn (is running) đều được. Viết ít mà đúng tốt hơn viết nhiều mà sai. Viết chữ rõ ràng!'
 };
 const READ_TESTS=[
 {id:'A',name:'Test A',icon:'📗',
@@ -52,9 +55,32 @@ const READ_TESTS=[
    {a:'uses',o:['uses','using','use'],why:'"the camel" is one animal, so the verb has -s: uses.'},' this fat to stay alive. Camels can close their noses ',
    {a:'when',o:['when','what','who'],why:'"when" tells us the time: when the wind is very strong.'},' the wind is very strong. For thousands of years, people ',
    {a:'have',o:['have','has','having'],why:'"people" is plural: people have used camels.'},' used camels to carry things across the desert. A camel is ',
-   {a:'an',o:['an','a','the'],why:'"animal" starts with a vowel sound, so we say "an animal".'},' animal that many people love to ride on holiday.']}}
+   {a:'an',o:['an','a','the'],why:'"animal" starts with a vowel sound, so we say "an animal".'},' animal that many people love to ride on holiday.']},
+ p5:{instr:'Read the story. Write some words to complete the sentences about the story. You can use 1, 2, 3 or 4 words.',scene:'👧👦👴🐔🥚🌳🏡',
+  story:['Last summer, Holly and her cousin William stayed with their grandparents on a farm near a big forest. Every morning, Grandpa got up at six o’clock to feed the animals.',
+   'On their first day, Holly and William helped him. They gave food to the chickens and collected eggs. William dropped two eggs, but Grandpa only laughed.',
+   'In the afternoon, Grandma took the children to the river. She showed them how to catch fish with a small net. Holly caught three fish, but William didn’t catch any. “Never mind,” said Grandma. “You can try again tomorrow.”',
+   'That evening, there was a terrible storm. The wind was very strong, and the lights went out. Grandpa found a torch, and everyone sat in the kitchen. Grandma told them stories about when she was a little girl. Holly thought it was the best night of the holiday.'],
+  example:['Holly and William stayed on a farm','near a big forest'],
+  qs:[['Every morning, Grandpa got up at','',['six o’clock','six','6 o’clock','6']],
+   ['On their first day, the children gave food to the chickens and collected','',['eggs']],
+   ['When William dropped two eggs, Grandpa','',['laughed','only laughed']],
+   ['In the afternoon, Grandma took the children to','',['the river','river']],
+   ['Grandma showed them how to catch fish with','',['a small net','a net','small net','net']],
+   ['Holly caught three fish, but William didn’t','',['catch any','catch any fish','any']],
+   ['When the lights went out, Grandpa found','',['a torch','torch']]]},
+ p6:{instr:'Read the email and write the missing words. Write one word on each line.',
+  text:['Dear Grandma,\n\nThank you ',{ex:'for'},' the lovely birthday present. I ',{a:['have','had'],why:'"I have wanted… for a long time": we use have + wanted with "for a long time".'},
+   ' wanted a camera for a long time! Yesterday I took photos ',{a:['of','with'],why:'We say "take photos of" someone or something.'},' my friends in the park. Dad says I can ',
+   {a:['be','become'],why:'After "can" we use a verb: I can be a photographer.'},' a photographer when I’m older. Next weekend, we are going ',{a:['to'],why:'"going to" + verb: we are going to visit.'},
+   ' visit Aunt Helen in London. I will send you ',{a:['some','more','the','my','many'],why:'Before "photos" we can say "some photos".'},' photos from there.\n\nLove,\nEmma']},
+ p7:{instr:'Look at the three pictures. Write about this story. Write 20 or more words.',
+  pics:[['👦🐕🌳','A boy is walking his dog in the park. The dog is on a lead.'],
+   ['🐕⚽💦','The dog sees a ball, runs away from the boy and jumps into a pond.'],
+   ['👦🐕🏠😂','The boy and the wet, dirty dog are back at home. Mum is laughing and has a towel.']],
+  model:'Last Saturday, Tom took his dog to the park. Suddenly, the dog saw a ball and ran away. It jumped into the pond! Then they went home. The dog was very wet and dirty, so Mum laughed and got a towel.'}}
 ];
-const R_BADGE={id:'reader',icon:'📖',name:'Super Reader',how:'Finish Reading Parts 1–4'};
+const R_BADGE={id:'reader',icon:'📖',name:'Super Reader',how:'Finish Reading & Writing Parts 1–7'};
 ALL_BADGES.push(R_BADGE);
 
 /* --- shared --- */
@@ -139,7 +165,69 @@ function rPart4(card,P,done){
     box.appendChild(o);};
   step();
 }
-const R_BUILD={1:rPart1,2:rPart2,3:rPart3,4:rPart4};
+/* --- Part 5: story, then sentences completed with 1-4 words copied from the story --- */
+function rWords(v){return norm(v).split(' ').filter(Boolean).length;}
+function rInputQ(box,after,onAnswer){
+  const row=el('div','frow');const inp=el('input','fin');inp.id='rin';inp.autocomplete='off';inp.setAttribute('autocapitalize','off');inp.setAttribute('aria-label','Your answer');row.appendChild(inp);
+  if(after)row.appendChild(el('span','flab',after));box.appendChild(row);
+  const b=el('button','btn','Check ✔');b.id='btnRCheck';box.appendChild(b);
+  const go=()=>{if(!inp.value.trim()){inp.focus();return;}inp.disabled=true;b.remove();onAnswer(inp.value,inp);};b.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go();};inp.focus();
+}
+function rPart5(card,P,done){
+  card.appendChild(el('div','scene',P.scene));
+  const st=el('div','story3');P.story.forEach(t=>st.appendChild(el('p',null,t)));card.appendChild(st);
+  let i=0,score=0;const marks=[],wrong=[];
+  const step=()=>{card.querySelectorAll('.rq').forEach(x=>x.remove());const box=el('div','rq');card.appendChild(box);rDots(box,P.qs.length,i,marks);
+    if(i===0)box.appendChild(el('p','sub','Example: '+P.example[0]+' '+P.example[1]+'.'));
+    const [pre,post,acc]=P.qs[i];box.appendChild(el('p','prompt',(i+1)+'. '+pre+' ______'+(post?' '+post:'')+'.'));
+    rInputQ(box,post,(v,inp)=>{const n=rWords(v);const ok=n<=4&&acc.some(a=>norm(a)===norm(v));if(ok)score++;else wrong.push(pre+' '+acc[0]+'.');
+      inp.classList.add(ok?'okc':'noc');marks.push(ok?'ok':'no');
+      rFeedback(box,ok,acc[0],n>4?'Use 4 words or fewer.':(acc.length>1?'Good answers: '+acc.slice(0,3).join(' / ')+'. Copy the words from the story.':'Copy the words from the story.'));
+      const last=i===P.qs.length-1;rNext(box,last,()=>{if(last)done(score,P.qs.length,wrong);else{i++;step();}});});};
+  step();
+}
+/* --- Part 6: email with one-word gaps, no options --- */
+function rPart6(card,P,done){
+  const gaps=P.text.filter(x=>typeof x==='object'&&x.a);const filled={};let i=0,score=0;const marks=[],wrong=[];
+  const st=el('div','story3 letter');card.appendChild(st);
+  const draw=()=>{st.textContent='';let g=0;P.text.forEach(x=>{if(typeof x==='string'){st.appendChild(document.createTextNode(x));return;}
+    if(x.ex){st.appendChild(el('span','gap exg',x.ex));return;}const k=g++;st.appendChild(el('span','gap'+(k===i?' cur':'')+(k in filled?(filled[k].ok?' okg':' nog'):''),(k in filled)?filled[k].w:'('+(k+1)+') ______'));});};
+  const step=()=>{card.querySelectorAll('.rq').forEach(x=>x.remove());const box=el('div','rq');card.appendChild(box);draw();rDots(box,gaps.length,i,marks);
+    if(i===0)box.appendChild(el('p','sub','Example: Thank you for the lovely birthday present.'));
+    const g=gaps[i];box.appendChild(el('p','prompt','Write one word for gap ('+(i+1)+').'));
+    rInputQ(box,null,(v,inp)=>{const w=norm(v);const ok=w.split(' ').length===1&&g.a.includes(w);if(ok)score++;else wrong.push('('+(i+1)+') '+g.a[0]+' – '+g.why);
+      filled[i]={ok,w:ok?w:g.a[0]};inp.classList.add(ok?'okc':'noc');marks.push(ok?'ok':'no');draw();
+      rFeedback(box,ok,g.a[0],g.why+(g.a.length>1?' (Also OK: '+g.a.slice(1).join(', ')+')':''));
+      const last=i===gaps.length-1;rNext(box,last,()=>{if(last)done(score,gaps.length,wrong);else{i++;step();}});});};
+  step();
+}
+/* --- Part 7: write a story on paper, then send it to Cô Dương (a Claude Project) for kind corrections.
+   The game never sends anything itself: it only copies a message the family pastes into their own Claude app. --- */
+function rMessage(P,typed){
+  return ['Cô Dương ơi, con là '+PLAYER+'. Con nhờ cô chữa bài viết A2 Flyers Reading & Writing Part 7 (bài luyện tập, không phải đề thật).','',
+    'Đề bài: '+P.instr].concat(P.pics.map((x,i)=>'Tranh '+(i+1)+': '+x[1])).concat(['',
+    typed&&typed.trim()?'Bài của con:\n'+typed.trim():'Bài của con: con gửi ảnh chụp bài viết tay ở dưới.']).join('\n');
+}
+function rPart7(card,P,done){
+  const g=el('div','story7');P.pics.forEach(([e],i)=>{const c=el('div','panel');c.appendChild(el('span','num',String(i+1)));c.appendChild(el('span','em',e));g.appendChild(c);});card.appendChild(g);
+  const how=el('div','tipcard');how.appendChild(el('b',null,'✏️ How to do it'));
+  ['1. Look at the three pictures first.','2. Write your story on paper. Write 20 or more words. Write clearly!','3. Check: Did you write about all three pictures? Did you use and / then / because?','4. Take a photo and send it to Cô Dương. She will help you with your mistakes.'].forEach(t=>how.appendChild(el('span',null,t)));
+  const pa=el('p','sub');pa.appendChild(document.createTextNode('Phụ huynh: cách tạo Project "Cô Dương" trong ứng dụng Claude ở '));
+  const lk=el('a',null,'trang hướng dẫn này');lk.href='https://github.com/Miennguyen1909/win-flyers-quest/blob/main/docs/co-duong-project.md';lk.target='_blank';lk.rel='noopener';pa.appendChild(lk);pa.appendChild(document.createTextNode('.'));how.appendChild(pa);
+  card.appendChild(how);
+  const ta=el('textarea');ta.id='r7text';ta.placeholder='You can also type your story here (not needed if you write on paper).';ta.setAttribute('aria-label','Your story');card.appendChild(ta);
+  const wc=el('p','sub','0 words');card.appendChild(wc);ta.oninput=()=>{const n=rWords(ta.value);wc.textContent=n+' words'+(n>=20?' ✅':' (write 20 or more)');};
+  const msg=el('p','sub');msg.setAttribute('role','status');
+  const cp=el('button','btn sun','📋 Copy the message for Cô Dương');cp.id='btnR7Copy';
+  const box=el('textarea','report');box.id='r7msg';box.readOnly=true;box.hidden=true;box.style.minHeight='180px';
+  cp.onclick=()=>{box.value=rMessage(P,ta.value);box.hidden=false;const ok=()=>{msg.textContent='✅ Copied! Now open the "Cô Dương" project in the Claude app, paste the message, add the photo of your story, and send.';};
+    const fb=()=>{try{box.select();if(document.execCommand('copy'))ok();else msg.textContent='Select the text in the box and copy it (Ctrl+C or Cmd+C).';}catch(e){msg.textContent='Select the text in the box and copy it (Ctrl+C or Cmd+C).';}};
+    try{navigator.clipboard.writeText(box.value).then(ok,fb);}catch(e){fb();}};
+  card.append(cp,msg,box);
+  const mod=el('details','script');mod.appendChild(el('summary',null,'👀 Show a model story (after you finish yours)'));mod.appendChild(el('p',null,P.model));addSay(mod,P.model,'🔊 Listen');card.appendChild(mod);
+  const fin=el('button','btn','✅ I wrote my story');fin.id='btnR7Done';fin.onclick=()=>{fin.remove();done(null,0,[]);};card.appendChild(fin);
+}
+const R_BUILD={1:rPart1,2:rPart2,3:rPart3,4:rPart4,5:rPart5,6:rPart6,7:rPart7};
 
 /* --- screens --- */
 function openRead(){
@@ -148,11 +236,12 @@ function openRead(){
   p.appendChild(el('h2',null,'📖 Reading & Writing')).style.fontSize='30px';
   p.appendChild(el('p','sub','Practise the A2 Flyers Reading and Writing test, one question at a time. These are practice questions, not a real Cambridge test.'));
   const tip=el('div','tipcard');tip.appendChild(el('b',null,'👩‍🏫 Cô Dương:'));
-  tip.appendChild(el('span',null,'Bài thi Đọc và Viết có 7 phần, làm trong 40 phút. Ở đây con làm từng câu một và biết đúng sai ngay. Hiện đã có Part 1–4, Part 5–7 sẽ có sau. Đọc kỹ cả câu trước khi chọn nhé.'));p.appendChild(tip);
+  tip.appendChild(el('span',null,'Bài thi Đọc và Viết có 7 phần, làm trong 40 phút. Ở đây con làm từng câu một và biết đúng sai ngay. Con có thể làm Part 1–4 hôm nay, Part 5–7 hôm khác, mỗi buổi khoảng 20 phút. Part 7 con viết ra giấy rồi gửi ảnh cho Cô Dương chữa nhé.'));p.appendChild(tip);
   READ_TESTS.forEach(T=>{const c=el('div','card testcard');c.appendChild(el('h3',null,T.icon+' '+T.name)).style.fontSize='24px';
-    const full=el('button','btn sun','▶ Parts 1–4 (about 20 minutes)');full.id='btnRFull'+T.id;full.onclick=()=>startRead(T,R_READY.slice());c.appendChild(full);
+    const fr=el('div','row');const f1=el('button','btn sun','▶ Parts 1–4 (about 20 minutes)');f1.id='btnRFull'+T.id;f1.onclick=()=>startRead(T,[1,2,3,4]);
+    const f2=el('button','btn sun','▶ Parts 5–7 (about 20 minutes)');f2.id='btnRFull2'+T.id;f2.onclick=()=>startRead(T,[5,6,7]);fr.append(f1,f2);c.appendChild(fr);
     const r=el('div','row');[1,2,3,4,5,6,7].forEach(n=>{const ready=R_READY.includes(n)&&T['p'+n];const b=el('button','btn ghost small','Part '+n+': '+R_PARTS[n]+(ready?'':' (soon)'));b.id='btnRPart'+T.id+n;b.disabled=!ready;if(ready)b.onclick=()=>startRead(T,[n]);r.appendChild(b);});c.appendChild(r);
-    const last=(save.readLog||[]).filter(x=>x.test===T.id).slice(-5).reverse();if(last.length)c.appendChild(el('p','sub','Last results: '+last.map(x=>'Part '+x.part+' '+x.score+'/'+x.max).join(' · ')));
+    const last=(save.readLog||[]).filter(x=>x.test===T.id).slice(-5).reverse();if(last.length)c.appendChild(el('p','sub','Last results: '+last.map(x=>'Part '+x.part+' '+(x.max?x.score+'/'+x.max:'✍️')).join(' · ')));
     p.appendChild(c);});
   const r=el('div','row');r.style.justifyContent='center';const mb=el('button','btn','🗺️ Back to the map');mb.id='btnReadMap';mb.onclick=()=>{show('map');renderMap();};r.appendChild(mb);p.appendChild(r);
   show('read');
@@ -172,10 +261,10 @@ function renderRPart(){
 }
 function partDone(card,n,score,max,wrong){
   card.querySelectorAll('.rq').forEach(x=>x.remove());
-  RS.total+=score;RS.max+=max;RS.res.push([n,score,max]);
+  if(max){RS.total+=score;RS.max+=max;}RS.res.push([n,score,max]);
   save.readLog=save.readLog||[];save.readLog.push({d:today(),test:RS.T.id,part:n,score,max});if(save.readLog.length>100)save.readLog=save.readLog.slice(-100);
   logDay('r');persist();
-  const good=score/max;const f=feedback(card,good>=.8?'good':good>=.5?'info':'try',(good>=.8?'🌟 ':good>=.5?'👍 ':'💪 ')+'Part '+n+': you got '+score+' out of '+max+'!',null);f.id='rresult';
+  const good=max?score/max:1;const f=max?feedback(card,good>=.8?'good':good>=.5?'info':'try',(good>=.8?'🌟 ':good>=.5?'👍 ':'💪 ')+'Part '+n+': you got '+score+' out of '+max+'!',null):feedback(card,'good','✍️ Great writing, '+PLAYER+'! Don’t forget to send it to Cô Dương.',null);f.id='rresult';
   if(wrong.length){const rv=el('div','review');rv.appendChild(el('b',null,'📒 Read these again:'));const ul=el('ul');wrong.forEach(w=>ul.appendChild(el('li',null,w)));rv.appendChild(ul);card.appendChild(rv);}
   const done=new Set((save.readLog||[]).map(x=>x.part));if(R_READY.every(k=>done.has(k))){const b=award('reader');if(b){renderHud();feedback(card,'good','📖 New badge: '+b.name+'!',null);}}
   const nx=el('button','btn sun',RS.i<RS.parts.length-1?'Next part ➜':'Finish 🏁');nx.id='btnRPartNext';nx.onclick=()=>{RS.i++;if(RS.i<RS.parts.length)renderRPart();else endRead();};card.appendChild(nx);nx.focus();
@@ -183,9 +272,9 @@ function partDone(card,n,score,max,wrong){
 function endRead(){
   const p=$('readBody');p.textContent='';const c=el('div','card center');p.appendChild(c);
   c.appendChild(el('div','big','📖')).style.fontSize='60px';c.appendChild(el('h2',null,'Well done, '+PLAYER+'!')).style.fontSize='34px';
-  c.appendChild(el('div','score',RS.total+' / '+RS.max));
-  if(RS.res.length>1){const ul=el('ul','lres');RS.res.forEach(([n,s,m])=>ul.appendChild(el('li',null,'Part '+n+' · '+R_PARTS[n]+': '+s+'/'+m)));c.appendChild(ul);}
-  const weak=RS.res.filter(x=>x[1]/x[2]<.6).map(x=>x[0]);
+  if(RS.max)c.appendChild(el('div','score',RS.total+' / '+RS.max));
+  if(RS.res.length>1){const ul=el('ul','lres');RS.res.forEach(([n,s,m])=>ul.appendChild(el('li',null,'Part '+n+' · '+R_PARTS[n]+': '+(m?s+'/'+m:'written ✍️'))));c.appendChild(ul);}
+  const weak=RS.res.filter(x=>x[2]&&x[1]/x[2]<.6).map(x=>x[0]);
   const tip=el('div','tipcard');tip.style.textAlign='left';tip.appendChild(el('b',null,'👩‍🏫 Cô Dương:'));
   tip.appendChild(el('span',null,weak.length?'Con nên làm lại Part '+weak.join(', ')+'. Đọc lại phần "Read these again" và để ý lời giải thích sau mỗi câu sai.':'Con đọc rất tốt! Lần sau thử làm nhanh hơn một chút, vì khi thi cả 7 phần chỉ có 40 phút.'));c.appendChild(tip);
   const r=el('div','row');r.style.justifyContent='center';const T=RS.T,parts=RS.parts;

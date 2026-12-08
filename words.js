@@ -717,10 +717,11 @@ function reportText(){
     [1,2,3,4,5].forEach(k=>{const xs=ll.filter(x=>x.part===k);if(xs.length){const b=Math.max(...xs.map(x=>x.score));const la=xs[xs.length-1];L.push('   Part '+k+': lần gần nhất '+la.score+'/5, tốt nhất '+b+'/5 ('+xs.length+' lần)');}else L.push('   Part '+k+': chưa làm');});
   }else L.push('- Chưa làm bài nghe nào.');
   L.push('');
-  L.push('4) ĐỌC VÀ VIẾT (máy chấm tự động; hiện có Part 1–4)');
+  L.push('4) ĐỌC VÀ VIẾT (Part 1–6 máy chấm tự động; Part 7 bé viết tay, gửi Cô Dương chữa)');
   const rl=save.readLog||[];
   if(rl.length){L.push('- Số lần làm bài: '+rl.length+' · Gần nhất: '+vnDate(rl[rl.length-1].d));
-    [1,2,3,4].forEach(k=>{const xs=rl.filter(x=>x.part===k);if(xs.length){const la=xs[xs.length-1];const b=Math.max(...xs.map(x=>x.score));L.push('   Part '+k+': lần gần nhất '+la.score+'/'+la.max+', tốt nhất '+b+'/'+la.max+' ('+xs.length+' lần)');}else L.push('   Part '+k+': chưa làm');});
+    [1,2,3,4,5,6].forEach(k=>{const xs=rl.filter(x=>x.part===k);if(xs.length){const la=xs[xs.length-1];const b=Math.max(...xs.map(x=>x.score));L.push('   Part '+k+': lần gần nhất '+la.score+'/'+la.max+', tốt nhất '+b+'/'+la.max+' ('+xs.length+' lần)');}else L.push('   Part '+k+': chưa làm');});
+    const w7=rl.filter(x=>x.part===7);L.push('   Part 7 (viết truyện): '+(w7.length?w7.length+' bài, gần nhất '+vnDate(w7[w7.length-1].d):'chưa viết'));
   }else L.push('- Chưa làm bài đọc nào.');
   L.push('');
   L.push('5) GAME 5 MÀN');
@@ -742,9 +743,9 @@ function reportText(){
    ['Kể ngắn về việc mình đã làm','Speaking Part 4'],
    ['Hiểu đoạn văn ngắn dù không biết hết từ','Reading Part 3–4'],
    ['Hiểu đoạn mô tả viết đơn giản','Reading Part 1'],
-   ['Viết câu mô tả đồ vật, con người','chưa có'],
+   ['Viết câu mô tả đồ vật, con người','một phần: Reading Part 6–7'],
    ['Nối câu bằng and, because, then','một phần: câu sắp xếp từ trong 5 màn chơi'],
-   ['Viết truyện ngắn theo tranh','chưa có'],
+   ['Viết truyện ngắn theo tranh','Reading Part 7 (Cô Dương chữa bài)'],
    ['Kể chuyện theo tranh hoặc ý của mình','Speaking Part 3']].forEach((x,i)=>L.push('   '+(i+1)+'. '+x[0]+' → '+x[1]));
   L.push('');
   L.push('8) THÔNG TIN KỲ THI A2 FLYERS (theo tài liệu Cambridge)');

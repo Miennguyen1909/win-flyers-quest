@@ -31,7 +31,7 @@ Web tĩnh thuần, không có build, không có thư viện ngoài (chỉ dùng 
 | 2 | `speak.js` | Luyện nói Part 1–4 (`SPEAK_TESTS`), ghi âm bằng MediaRecorder, dictation (chỉ có trên claude.ai, ở đây sẽ là `null`) |
 | 3 | `words.js` | 489 từ Flyers (`WORD_DATA`), chủ đề chính thức (`OFFICIAL_TOPICS`), ôn ngắt quãng (Leitner), báo cáo phụ huynh (`reportText`), các hàm `today`, `logDay` |
 | 4 | `listen.js` | Luyện nghe Part 1–5 (`LISTEN_TESTS`: Test A, Test B), hội thoại nhiều giọng (`playScript`). Chữ cái và thứ tự đáp án được xáo lại mỗi lần làm (`relabel`), nên `data-orig` giữ chữ cái gốc cho bài kiểm tra |
-| 5 | `read.js` | Đọc và Viết (`READ_TESTS`). Đã có Part 1–4 của Test A (`R_READY`). Làm từng câu một, báo đúng sai và giải thích ngay |
+| 5 | `read.js` | Đọc và Viết (`READ_TESTS`), đủ Part 1–7 của Test A. Làm từng câu một, báo đúng sai và giải thích ngay. Part 7 bé viết tay, game chỉ chép sẵn lời nhắn (đề bài và mô tả tranh) để bé dán vào Project "Cô Dương" trong ứng dụng Claude; game không gửi gì đi. Hướng dẫn tạo Project: `docs/co-duong-project.md` |
 
 - Thêm màn hình mới: thêm `<section id="screen-xxx">`, thêm `'xxx'` vào mảng trong hàm `show()`, và thêm nút trên bản đồ.
 - `words.js` "bọc" lại hai hàm `endLevel` và `openProgress` để ghi nhật ký và thêm nút báo cáo.
@@ -62,7 +62,7 @@ Web tĩnh thuần, không có build, không có thư viện ngoài (chỉ dùng 
 node tests/smoke.js
 ```
 
-Bài kiểm tra mở game trên localhost với micro giả lập, đi qua tất cả màn hình, làm đúng 25/25 câu Nghe của từng bộ đề (đáp án nằm trong `KEYS`), làm đúng 31/31 câu Đọc Part 1–4, rồi kiểm tra báo cáo. Khi thêm một bộ đề Nghe, nhớ thêm đáp án của bộ đó vào `KEYS`. Mọi dòng phải là `PASS`. Khi thêm tính năng, bổ sung bước kiểm tra tương ứng vào file này.
+Bài kiểm tra mở game trên localhost với micro giả lập, đi qua tất cả màn hình, làm đúng 25/25 câu Nghe của từng bộ đề (đáp án nằm trong `KEYS`), làm đúng 31/31 câu Đọc Part 1–4 và 12/12 câu Part 5–6, thử nút chép lời nhắn Part 7, rồi kiểm tra báo cáo. Khi thêm một bộ đề Nghe, nhớ thêm đáp án của bộ đó vào `KEYS`. Mọi dòng phải là `PASS`. Khi thêm tính năng, bổ sung bước kiểm tra tương ứng vào file này.
 
 Môi trường cloud không mở được `*.github.io`, nên sau khi push hãy nhờ phụ huynh kiểm tra trên máy thật, nhất là iPad.
 
@@ -72,16 +72,16 @@ Môi trường cloud không mở được `*.github.io`, nên sau khi push hãy 
 - Ghi âm: phụ huynh đã xác nhận chạy được trên GitHub Pages, nhưng chưa rõ đã thử trên iPad (Safari) chưa.
 - Mỗi máy và mỗi trình duyệt có tiến độ riêng, chưa đồng bộ.
 - Tên "Win" đang ghi cứng trong `index.html` và trong `PLAYER` (`speak.js`).
+- Part 7 (viết truyện) do AI trong ứng dụng Claude chữa, có thể đọc nhầm chữ viết tay. Phụ huynh nên xem cùng bé. Hướng dẫn cho AI nằm trong `docs/co-duong-project.md`: nếu sửa cách chữa bài, sửa file đó và nhắc phụ huynh dán lại vào Project.
 
 ## 7. Việc nên làm tiếp (theo thứ tự ưu tiên)
 
-1. **Đọc và Viết đợt 2: Part 5–7** (trang 69–72 của Handbook). Part 5: đọc truyện, hoàn thành câu bằng 1–4 từ. Part 6: điền từ tự nghĩ vào thư hoặc nhật ký (không có lựa chọn). Part 7: viết truyện hơn 20 từ theo 3 tranh, nên chấm theo kiểu bé tự kiểm tra (có thể dùng danh sách tự kiểm tra) vì máy chưa chấm được bài viết. Khi thêm, đưa số phần vào `R_READY`.
-2. **Test B cho Đọc và Viết**, để bé không thuộc lòng Test A.
-3. **Câu hỏi ngữ pháp** theo Grammar list của Flyers (Handbook trang 77): past continuous, present perfect, tag questions, might/may…
-4. **Hồ sơ nhiều bé**: chọn tên lúc mở game, mỗi bé một khóa localStorage riêng, không mật khẩu. Cần thay chữ "Win" ghi cứng bằng tên của bé đang chơi.
-5. **Từ vựng Starters và Movers** để ôn nền (đề Flyers dùng cả từ của hai cấp này).
-6. **Thêm bộ đề** cho Nghe và Nói (Test C trở đi) để bé không thuộc lòng đáp án.
-7. Đồng bộ tiến độ giữa các máy: cần máy chủ. Phải hỏi phụ huynh trước, vì dữ liệu của trẻ em sẽ rời khỏi máy.
+1. **Test B cho Đọc và Viết**, để bé không thuộc lòng Test A.
+2. **Câu hỏi ngữ pháp** theo Grammar list của Flyers (Handbook trang 77): past continuous, present perfect, tag questions, might/may…
+3. **Hồ sơ nhiều bé**: chọn tên lúc mở game, mỗi bé một khóa localStorage riêng, không mật khẩu. Cần thay chữ "Win" ghi cứng bằng tên của bé đang chơi.
+4. **Từ vựng Starters và Movers** để ôn nền (đề Flyers dùng cả từ của hai cấp này).
+5. **Thêm bộ đề** cho Nghe và Nói (Test C trở đi) để bé không thuộc lòng đáp án.
+6. Đồng bộ tiến độ giữa các máy: cần máy chủ. Phải hỏi phụ huynh trước, vì dữ liệu của trẻ em sẽ rời khỏi máy.
 
 ## 8. Quy ước
 
