@@ -174,14 +174,18 @@ function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[
   for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n];}
 
 /* --- the five parts: each returns {check():{score,max,lines:[[ok,text]]}, script} --- */
+/* Letters and option order are shuffled on every attempt, so the child must listen rather than remember "the answer is G".
+   data-orig keeps the letter from the data, for the smoke test. */
+function relabel(items){const map={};const out=shuffle(items).map((it,i)=>{const d=String.fromCharCode(65+i);map[it[0]]=d;return {d,orig:it[0],rest:it.slice(1)};});return {out,map};}
 function lPart1(card,P){
-  const g=el('div','people');P.people.forEach(([id,e])=>{const c=el('div','pcard');c.appendChild(el('span','plet',id));c.appendChild(el('span','pem',e));g.appendChild(c);});card.appendChild(g);
-  const list=el('div','lrows');const letters=P.people.map(p=>p[0]);const sels={};
-  P.names.forEach(n=>{const r=el('div','lrow');r.appendChild(el('b',null,n));
-    if(n===P.example[0]){const ex=el('span','exans',P.example[1]+' (example)');r.appendChild(ex);}else{const s=letterSelect(letters,'p1-'+n,'—');sels[n]=s;r.appendChild(s);}
+  const R=relabel(P.people);
+  const g=el('div','people');R.out.forEach(x=>{const c=el('div','pcard');c.dataset.orig=x.orig;c.appendChild(el('span','plet',x.d));c.appendChild(el('span','pem',x.rest[0]));g.appendChild(c);});card.appendChild(g);
+  const list=el('div','lrows');const letters=R.out.map(x=>x.d);const sels={};
+  [P.example[0]].concat(shuffle(P.names.filter(n=>n!==P.example[0]))).forEach(n=>{const r=el('div','lrow');r.appendChild(el('b',null,n));
+    if(n===P.example[0]){const ex=el('span','exans',R.map[P.example[1]]+' (example)');r.appendChild(ex);}else{const s=letterSelect(letters,'p1-'+n,'—');sels[n]=s;r.appendChild(s);}
     list.appendChild(r);});
   card.appendChild(el('p','sub','Choose the letter of each person. One name has no person.'));card.appendChild(list);
-  return {check(){const lines=[];let sc=0;Object.keys(P.answers).forEach(n=>{const ok=sels[n].value===P.answers[n];if(ok)sc++;lines.push([ok,n+' → '+P.answers[n]+(ok?'':' (you chose '+(sels[n].value||'nothing')+')')]);});
+  return {check(){const lines=[];let sc=0;Object.keys(P.answers).forEach(n=>{const a=R.map[P.answers[n]];const ok=sels[n].value===a;if(ok)sc++;lines.push([ok,n+' → '+a+(ok?'':' (you chose '+(sels[n].value||'nothing')+')')]);});
     const extra=P.names.find(n=>!(n in P.answers)&&n!==P.example[0]);if(extra&&sels[extra].value)lines.push([false,extra+' is not in the picture. Leave it with no letter.']);
     Object.values(sels).forEach(s=>s.disabled=true);return {score:sc,max:5,lines};}};
 }
@@ -195,24 +199,27 @@ function lPart2(card,P){
 }
 function lPart3(card,P){
   card.appendChild(el('p','prompt',P.q));
-  const g=el('div','places');P.places.forEach(([id,e,w])=>{const c=el('div','pcard');c.appendChild(el('span','plet',id));c.appendChild(el('span','pem',e));c.appendChild(el('small',null,w));g.appendChild(c);});card.appendChild(g);
-  const list=el('div','lrows');const letters=P.places.map(p=>p[0]);const sels={};
-  P.items.forEach(([w,e,a,isEx])=>{const r=el('div','lrow');r.appendChild(el('span','iem',e));r.appendChild(el('b',null,w));
-    if(isEx)r.appendChild(el('span','exans',a+' (example)'));else{const s=letterSelect(letters,'p3-'+w);sels[w]=s;r.appendChild(s);}list.appendChild(r);});
+  const R=relabel(P.places);
+  const g=el('div','places');R.out.forEach(x=>{const c=el('div','pcard');c.dataset.orig=x.orig;c.appendChild(el('span','plet',x.d));c.appendChild(el('span','pem',x.rest[0]));c.appendChild(el('small',null,x.rest[1]));g.appendChild(c);});card.appendChild(g);
+  const list=el('div','lrows');const letters=R.out.map(x=>x.d);const sels={};
+  P.items.filter(x=>x[3]).concat(shuffle(P.items.filter(x=>!x[3]))).forEach(([w,e,a,isEx])=>{const r=el('div','lrow');r.appendChild(el('span','iem',e));r.appendChild(el('b',null,w));
+    if(isEx)r.appendChild(el('span','exans',R.map[a]+' (example)'));else{const s=letterSelect(letters,'p3-'+w);sels[w]=s;r.appendChild(s);}list.appendChild(r);});
   card.appendChild(list);
-  return {check(){const lines=[];let sc=0;P.items.filter(x=>!x[3]).forEach(([w,,a])=>{const ok=sels[w].value===a;if(ok)sc++;sels[w].disabled=true;
-    const pl=P.places.find(p=>p[0]===a);lines.push([ok,w+' → '+a+' ('+pl[2]+')'+(ok?'':' (you chose '+(sels[w].value||'nothing')+')')]);});return {score:sc,max:5,lines};}};
+  return {check(){const lines=[];let sc=0;P.items.filter(x=>!x[3]).forEach(([w,,a])=>{const d=R.map[a];const ok=sels[w].value===d;if(ok)sc++;sels[w].disabled=true;
+    const pl=P.places.find(p=>p[0]===a);lines.push([ok,w+' → '+d+' ('+pl[2]+')'+(ok?'':' (you chose '+(sels[w].value||'nothing')+')')]);});return {score:sc,max:5,lines};}};
 }
 function lPart4(card,P){
-  const picks=[];
+  const picks=[],orders=[];
   P.qs.forEach((q,i)=>{const b=el('div','q4');b.appendChild(el('p','prompt',(i+1)+'. '+q.q));audioBox(b,q.script);
-    const o=el('div','opts3');picks[i]=-1;q.opts.forEach(([e,l],j)=>{const x=el('button','opt3');x.type='button';x.id='p4-'+i+'-'+j;x.appendChild(el('span','plet','ABC'[j]));x.appendChild(el('span','pem',e));x.appendChild(el('small',null,l));
-      x.onclick=()=>{picks[i]=j;o.querySelectorAll('.opt3').forEach(y=>y.classList.toggle('sel',y===x));};o.appendChild(x);});
+    const order=shuffle([0,1,2]);orders[i]=order;
+    const o=el('div','opts3');picks[i]=-1;order.forEach((k,j)=>{const [e,l]=q.opts[k];const x=el('button','opt3');x.type='button';x.id='p4-'+i+'-'+j;x.dataset.q=i;x.dataset.orig=k;
+      x.appendChild(el('span','plet','ABC'[j]));x.appendChild(el('span','pem',e));x.appendChild(el('small',null,l));
+      x.onclick=()=>{picks[i]=k;o.querySelectorAll('.opt3').forEach(y=>y.classList.toggle('sel',y===x));};o.appendChild(x);});
     b.appendChild(o);b.appendChild(scriptView(q.script)).hidden=true;card.appendChild(b);});
   return {perQuestionAudio:true,check(){const lines=[];let sc=0;P.qs.forEach((q,i)=>{const ok=picks[i]===q.a;if(ok)sc++;
-    card.querySelectorAll('.q4')[i].querySelectorAll('.opt3').forEach((y,j)=>{y.disabled=true;if(j===q.a)y.classList.add('right');else if(j===picks[i])y.classList.add('wrong');});
+    card.querySelectorAll('.q4')[i].querySelectorAll('.opt3').forEach(y=>{y.disabled=true;const k=+y.dataset.orig;if(k===q.a)y.classList.add('right');else if(k===picks[i])y.classList.add('wrong');});
     card.querySelectorAll('.q4')[i].querySelector('.script').hidden=false;
-    lines.push([ok,(i+1)+'. '+q.q+' → '+'ABC'[q.a]+' ('+q.opts[q.a][1]+')']);});return {score:sc,max:5,lines};}};
+    lines.push([ok,(i+1)+'. '+q.q+' → '+'ABC'[orders[i].indexOf(q.a)]+' ('+q.opts[q.a][1]+')']);});return {score:sc,max:5,lines};}};
 }
 function lPart5(card,P){
   const state={col:{},wr:{}};state.col[P.example[0]]=P.example[1];let tool='red';

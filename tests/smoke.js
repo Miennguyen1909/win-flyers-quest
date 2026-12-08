@@ -33,10 +33,10 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1;};
   for(const [id,K] of Object.entries(KEYS)){
     await p.click('#btnListen');await p.click('#btnLFull'+id);
     const res=async n=>{ok((await p.textContent('#lresult')).includes('5 out of 5'),'listening test '+id+' part '+n+' scores 5/5');await p.click('#btnLNext');};
-    for(const [n,v] of Object.entries(K.p1))await p.selectOption('#p1-'+n,v);await p.click('#btnLCheck');await res(1);
+    for(const [n,v] of Object.entries(K.p1))await p.selectOption('#p1-'+n,await p.$eval('.people .pcard[data-orig="'+v+'"] .plet',e=>e.textContent));await p.click('#btnLCheck');await res(1);
     for(const [i,v] of K.p2.entries())await p.fill('#p2-'+i,v);await p.click('#btnLCheck');await res(2);
-    for(const [n,v] of Object.entries(K.p3))await p.selectOption('#p3-'+n,v);await p.click('#btnLCheck');await res(3);
-    for(const [i,j] of K.p4.entries())await p.click('#p4-'+i+'-'+j);await p.click('#btnLCheck');await res(4);
+    for(const [n,v] of Object.entries(K.p3))await p.selectOption('#p3-'+n,await p.$eval('.places .pcard[data-orig="'+v+'"] .plet',e=>e.textContent));await p.click('#btnLCheck');await res(3);
+    for(const [i,j] of K.p4.entries())await p.click('.opt3[data-q="'+i+'"][data-orig="'+j+'"]');await p.click('#btnLCheck');await res(4);
     for(const [c,o] of K.p5){await p.click('#col-'+c);await p.click('#o-'+o);}
     for(const [o,w] of K.w5){await p.click('#col-write');await p.click('#o-'+o);await p.fill('#w-'+o,w);await p.click('#w-ok');}
     await p.click('#btnLCheck');await res(5);
