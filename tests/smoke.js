@@ -108,6 +108,16 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1;};
   const rep=await p.inputValue('#reportText');ok(rep.includes('LUYỆN NGHE')&&rep.includes('Part 5: lần gần nhất 5/5'),'parent report includes listening');
   ok(rep.includes('ĐỌC VÀ VIẾT')&&rep.includes('Part 4: lần gần nhất 10/10')&&rep.includes('Part 7 (viết truyện): 2 bài'),'parent report includes reading');
   ok(rep.includes('NGỮ PHÁP')&&rep.includes('Made of…: tốt nhất 6/6'),'parent report includes grammar');
+  // Profiles: add a second child, check her progress starts empty, then switch back and check Win's progress is still there
+  const winBefore=await p.evaluate(()=>JSON.stringify(save));
+  await p.click('#btnProfile');await p.fill('#newName','Mai');await p.click('#btnAddProfile');await p.waitForLoadState('load');
+  ok((await p.textContent('.brand h1'))==="Mai's Flyers Quest",'new profile shows her name');
+  ok(await p.evaluate(()=>!save.listenLog&&Object.keys(save.best).length===0),'new profile starts with empty progress');
+  await p.click('#btnProfile');await p.click('#prof-win');await p.waitForLoadState('load');
+  ok((await p.textContent('.brand h1'))==="Win's Flyers Quest"&&(await p.evaluate(()=>JSON.stringify(save)))===winBefore,'switching back keeps Win\'s progress');
+  await p.click('#btnProfile');const mid=await p.evaluate(()=>PROFILES.list.find(x=>x.name==='Mai').id);
+  await p.click('#profdel-'+mid);await p.click('#btnRemoveYes');
+  ok(await p.evaluate(m=>!PROFILES.list.some(x=>x.id===m)&&localStorage.getItem('winFlyersQuest.v1.p.'+m)===null,mid),'a profile can be removed');
   ok(errs.length===0,'no page errors '+JSON.stringify(errs));
   await b.close();srv.close();
 })();

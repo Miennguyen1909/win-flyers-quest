@@ -1,6 +1,6 @@
 /* ---------- SPEAKING PRACTICE: follows the A2 Flyers Speaking format in the Cambridge Handbook for Teachers (2024).
    All pictures, questions and answers are our own practice items, not a real test. ---------- */
-const PLAYER='Win';
+/* PLAYER (the current child's name) is defined in index.html by the profile switcher. */
 const PART_NAMES={1:'Find the differences',2:'Ask and answer',3:'Tell the story',4:'About you'};
 const TIPS={
  1:'Phần 1 – Tìm 6 điểm khác. Đầu tiên thầy hỏi tên, họ và tuổi của con. Sau đó thầy nói về tranh của thầy, con nhìn tranh của con và nói chỗ khác, bắt đầu bằng "In my picture...". Điểm khác thường là về số lượng, màu sắc, vị trí (on/under), hình dáng, kích thước hoặc hành động.',

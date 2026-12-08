@@ -164,6 +164,10 @@ button.chip{cursor:pointer}
 .pbar{height:12px;border-radius:999px;background:#fff;border:2px solid var(--line);overflow:hidden}
 .pbar span{display:block;height:100%;background:var(--sea);transition:width .3s}
 .testcard{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.plist{display:flex;flex-direction:column;gap:8px;width:100%}
+.prow{display:flex;gap:8px}.prow .btn:first-child{flex:1}
+.padd{display:flex;flex-direction:column;gap:8px;width:100%;align-items:center}
+.avs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.avs .swatch{font-size:22px;background:#fff}
 .exbox{background:#f6fbfd;border:2px dashed var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
 .rbank .word{border-color:var(--leaf);box-shadow:0 3px 0 var(--leaf-dark)}
 .word.usedw{opacity:.35;text-decoration:line-through}
@@ -260,6 +264,7 @@ textarea.report{min-height:440px;font:14px/1.5 ui-monospace,Menlo,Consolas,monos
     <div class="stats">
       <span class="chip" id="hudPoints">💎 0</span>
       <span class="chip" id="hudStars">⭐ 0/15</span>
+      <button class="chip" id="btnProfile" type="button" aria-label="Change player"></button>
       <span class="chip" id="hudBadges">🏅 0/9</span>
       <button class="chip" id="btnSlow" type="button" hidden>🐇 Normal voice</button>
     </div>
@@ -410,11 +415,20 @@ const EXTRA_BADGES=[
 ];
 const ALL_BADGES=[...LEVELS.map(l=>({...l.badge,how:'Finish Level '+l.id})),...EXTRA_BADGES];
 const KIND={vocab:['Word Power','vocab'],grammar:['Grammar Gate','grammar'],order:['Build the Sentence','order'],speak:['Speak Up!','speak']};
-const PRAISE=['Yes! Great job!','Brilliant!','You got it!','Super work!','Fantastic!','Well done, Win!'];
-const CHEER=['Good try!','Nearly!','Keep going!','Nice try, Win!'];
+/* ---------- PROFILES: several children on one device, no passwords, no accounts.
+   Win's original progress keeps its original key (winFlyersQuest.v1); other children get winFlyersQuest.v1.p.<id>. ---------- */
+const PROFILE_KEY='winFlyersQuest.profiles';
+const AVATARS=['🦊','🐼','🐯','🐸','🦄','🐙','🦁','🐧'];
+let PROFILES={list:[{id:'win',name:'Win',av:'🦊'}],current:'win'};
+try{const ps=JSON.parse(localStorage.getItem(PROFILE_KEY));if(ps&&Array.isArray(ps.list)&&ps.list.length)PROFILES=ps;}catch(e){}
+const ME=PROFILES.list.find(x=>x.id===PROFILES.current)||PROFILES.list[0];
+const PLAYER=ME.name;
+function saveProfiles(){try{localStorage.setItem(PROFILE_KEY,JSON.stringify(PROFILES));}catch(e){}}
+const PRAISE=['Yes! Great job!','Brilliant!','You got it!','Super work!','Fantastic!','Well done, '+PLAYER+'!'];
+const CHEER=['Good try!','Nearly!','Keep going!','Nice try, '+PLAYER+'!'];
 
 /* ---------- SAVE ---------- */
-const KEY='winFlyersQuest.v1';
+const KEY=ME.id==='win'?'winFlyersQuest.v1':'winFlyersQuest.v1.p.'+ME.id;
 let save={best:{},badges:[],speak:0};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.best)save=Object.assign(save,s);}catch(e){}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
@@ -465,7 +479,7 @@ function renderMap(){
     map.appendChild(n);
   });
   const t=totals();
-  $('hello').textContent=t.done===0?'Hello, Win! 👋 Your adventure starts on Treasure Island.':t.done===5?'You finished every level, Win! Play again to win more stars.':'Welcome back, Win! You finished '+t.done+' of 5 levels.';
+  $('hello').textContent=t.done===0?'Hello, '+PLAYER+'! 👋 Your adventure starts on Treasure Island.':t.done===5?'You finished every level, '+PLAYER+'! Play again to win more stars.':'Welcome back, '+PLAYER+'! You finished '+t.done+' of 5 levels.';
   $('mapHint').textContent=next?'Tap the jumping circle to play Level '+next.id+'.':'Tap any level to play it again.';
   if(!canSpeak)$('mapHint').textContent+=' (This browser cannot read aloud. Try Chrome or Safari.)';
   renderHud();
@@ -573,7 +587,7 @@ function endLevel(){
   if(!prev||G.score>prev.score)save.best[l.id]={score:G.score,stars};
   persist();gotBadge(l.badge.id);if(stars===3)gotBadge('perfect');if(totals().done===5)gotBadge('champ');
   const c=$('resultCard');c.textContent='';
-  c.appendChild(el('h2',null,stars===3?'Amazing, Win!':stars===2?'Great work, Win!':'Level finished, Win!')).style.fontSize='34px';
+  c.appendChild(el('h2',null,stars===3?'Amazing, '+PLAYER+'!':stars===2?'Great work, '+PLAYER+'!':'Level finished, '+PLAYER+'!')).style.fontSize='34px';
   const bs=el('div','bigstars');for(let i=0;i<3;i++)bs.appendChild(el('span',i<stars?'':'off','⭐'));bs.id='resultStars';bs.setAttribute('aria-label',stars+' of 3 stars');c.appendChild(bs);
   const sc=el('div','score',G.score+' / '+max);sc.id='resultScore';c.appendChild(sc);
   c.appendChild(el('p','sub',prev&&G.score<=prev.score?'Your best score is still '+prev.score+'.':prev?'New best score!':'Level '+l.id+' complete: '+l.name));
@@ -595,7 +609,7 @@ function confetti(){try{if(matchMedia('(prefers-reduced-motion:reduce)').matches
 /* ---------- PROGRESS ---------- */
 function openProgress(){
   const p=$('progressBody');p.textContent='';const t=totals();
-  if(t.done===5){const ch=el('div','card champ');ch.appendChild(el('div','big','🏆')).style.fontSize='60px';ch.appendChild(el('h2',null,'Flyers Champion!'));ch.appendChild(el('p',null,'Win finished all 5 levels. Final score: '+t.pts+' of 450 points.')).id='finalLine';p.appendChild(ch);}
+  if(t.done===5){const ch=el('div','card champ');ch.appendChild(el('div','big','🏆')).style.fontSize='60px';ch.appendChild(el('h2',null,'Flyers Champion!'));ch.appendChild(el('p',null,PLAYER+' finished all 5 levels. Final score: '+t.pts+' of 450 points.')).id='finalLine';p.appendChild(ch);}
   else p.appendChild(el('h2',null,'My progress')).style.fontSize='30px';
   const tiles=el('div','tiles');[[t.pts,'Points (of 450)'],[t.st+'/15','Stars'],[save.badges.length+'/'+ALL_BADGES.length,'Badges']].forEach(x=>{const tl=el('div','tile');tl.appendChild(el('div','n',String(x[0])));tl.appendChild(el('div','l',x[1]));tiles.appendChild(tl);});p.appendChild(tiles);
   const lv=el('div','card');lv.appendChild(el('h3',null,'Levels')).style.fontSize='22px';
@@ -620,6 +634,37 @@ if(canSpeak){const s=$('btnSlow');s.hidden=false;const lab=()=>{s.textContent=sl
   s.onclick=()=>{slow=!slow;try{localStorage.setItem(KEY+'.slow',slow?'1':'0');}catch(e){}lab();say(slow?'Slow voice. Listen carefully.':'Normal voice.');};}
 $('btnQuit').onclick=()=>overlay(c=>{c.appendChild(el('div','big','🗺️'));const h=el('h2',null,'Go back to the map?');h.id='ovTitle';c.appendChild(h);c.appendChild(el('p',null,'Your points in this level will not be saved.'));
   const r=el('div','row');const stay=el('button','btn','Keep playing');stay.onclick=closeOverlay;const go=el('button','btn ghost','Go to the map');go.id='btnQuitYes';go.onclick=()=>{closeOverlay();G=null;show('map');renderMap();};r.append(stay,go);c.appendChild(r);});
+
+/* ---------- PROFILE SWITCHER ---------- */
+document.title=PLAYER+"'s Flyers Quest";document.querySelector('.brand h1').textContent=PLAYER+"'s Flyers Quest";
+$('btnProfile').textContent=ME.av+' '+PLAYER;
+function openProfiles(){overlay(c=>{
+  c.appendChild(el('div','big','👋'));const h=el('h2',null,'Who is playing?');h.id='ovTitle';c.appendChild(h);
+  const list=el('div','plist');
+  PROFILES.list.forEach(x=>{const r=el('div','prow');const b=el('button','btn'+(x.id===ME.id?' sun':' ghost'),x.av+' '+x.name+(x.id===ME.id?' ✓':''));b.id='prof-'+x.id;
+    b.onclick=()=>{if(x.id===ME.id){closeOverlay();return;}PROFILES.current=x.id;saveProfiles();location.reload();};r.appendChild(b);
+    if(x.id!==ME.id&&x.id!=='win'){const d=el('button','btn ghost small','🗑');d.id='profdel-'+x.id;d.setAttribute('aria-label','Remove '+x.name);d.onclick=()=>confirmRemoveProfile(x);r.appendChild(d);}
+    list.appendChild(r);});
+  c.appendChild(list);
+  if(PROFILES.list.length<8){
+    c.appendChild(el('p','sub','Add a new player. Use a first name or a nickname only. There is no password.'));
+    const add=el('div','padd');const inp=el('input','fin');inp.id='newName';inp.maxLength=20;inp.placeholder='Name';inp.setAttribute('aria-label','Name of the new player');
+    let av=AVATARS.find(a=>!PROFILES.list.some(x=>x.av===a))||AVATARS[0];const avs=el('div','avs');
+    AVATARS.forEach(a=>{const b=el('button','swatch',a);b.type='button';b.setAttribute('aria-label','Choose '+a);b.classList.toggle('sel',a===av);b.onclick=()=>{av=a;avs.querySelectorAll('button').forEach(y=>y.classList.toggle('sel',y===b));};avs.appendChild(b);});
+    const ok=el('button','btn','➕ Add player');ok.id='btnAddProfile';
+    ok.onclick=()=>{const n=inp.value.trim().replace(/\s+/g,' ').slice(0,20);if(!n){inp.focus();return;}
+      const id='p'+Date.now().toString(36);PROFILES.list.push({id,name:n,av});PROFILES.current=id;saveProfiles();location.reload();};
+    add.append(inp,avs,ok);c.appendChild(add);}
+  const cl=el('button','btn ghost','Close');cl.onclick=closeOverlay;c.appendChild(cl);
+});}
+function confirmRemoveProfile(x){overlay(c=>{
+  c.appendChild(el('div','big','🗑'));const h=el('h2',null,'Remove '+x.name+'?');h.id='ovTitle';c.appendChild(h);
+  c.appendChild(el('p',null,'All of '+x.name+'’s points, stars, words and results on this device will be deleted.'));
+  const r=el('div','row');const keep=el('button','btn','Keep');keep.onclick=openProfiles;const del=el('button','btn ghost','Yes, remove');del.id='btnRemoveYes';
+  del.onclick=()=>{try{localStorage.removeItem('winFlyersQuest.v1.p.'+x.id);localStorage.removeItem('winFlyersQuest.v1.p.'+x.id+'.slow');}catch(e){}
+    PROFILES.list=PROFILES.list.filter(y=>y.id!==x.id);saveProfiles();openProfiles();};
+  r.append(keep,del);c.appendChild(r);});}
+$('btnProfile').onclick=openProfiles;
 
 renderMap();
 </script>

@@ -27,7 +27,7 @@ Web tĩnh thuần, không có build, không có thư viện ngoài (chỉ dùng 
 
 | Thứ tự | File | Nội dung |
 |---|---|---|
-| 1 | `index.html` (script trong trang) | CSS, bản đồ, 5 màn chơi (`LEVELS`), màn tiến độ, các hàm dùng chung: `$`, `el`, `shuffle`, `pick`, `say`, `sayBtn`, `addSay`, `feedback`, `award`, `show`, `save`, `persist`, giọng đọc (`VOICE`, `slow`, `canSpeak`) |
+| 1 | `index.html` (script trong trang) | CSS, hồ sơ người chơi (`PROFILES`, `ME`, `PLAYER`), bản đồ, 5 màn chơi (`LEVELS`), màn tiến độ, các hàm dùng chung: `$`, `el`, `shuffle`, `pick`, `say`, `sayBtn`, `addSay`, `feedback`, `award`, `show`, `save`, `persist`, giọng đọc (`VOICE`, `slow`, `canSpeak`) |
 | 2 | `speak.js` | Luyện nói Part 1–4 (`SPEAK_TESTS`), ghi âm bằng MediaRecorder, dictation (chỉ có trên claude.ai, ở đây sẽ là `null`) |
 | 3 | `words.js` | 489 từ Flyers (`WORD_DATA`), chủ đề chính thức (`OFFICIAL_TOPICS`), ôn ngắt quãng (Leitner), báo cáo phụ huynh (`reportText`), các hàm `today`, `logDay` |
 | 4 | `listen.js` | Luyện nghe Part 1–5 (`LISTEN_TESTS`: Test A, Test B), hội thoại nhiều giọng (`playScript`). Chữ cái và thứ tự đáp án được xáo lại mỗi lần làm (`relabel`), nên `data-orig` giữ chữ cái gốc cho bài kiểm tra |
@@ -39,8 +39,10 @@ Web tĩnh thuần, không có build, không có thư viện ngoài (chỉ dùng 
 
 ### Dữ liệu lưu (localStorage)
 
-- Khóa `winFlyersQuest.v1` chứa: `best` (điểm từng màn), `badges`, `speak`, `speakLog`, `words` (`{b: hộp 1–5, due, r: số lần đúng, x: số lần sai}`), `newDay`, `days` (nhật ký theo ngày: `w` từ vựng, `l` màn chơi, `li` phần nghe, `r` phần đọc, `g` ngữ pháp), `listenLog`, `readLog`, `grammarLog`.
-- Khóa `winFlyersQuest.v1.slow`: lựa chọn giọng chậm.
+- Khóa `winFlyersQuest.profiles`: danh sách bé `{list:[{id,name,av}], current}`. Nếu chưa có, mặc định chỉ có Win (`id: 'win'`).
+- Tiến độ của **Win** nằm ở khóa gốc `winFlyersQuest.v1`. Bé khác dùng khóa `winFlyersQuest.v1.p.<id>`. Đổi bé thì trang tải lại. Hồ sơ Win không xóa được. Khóa của mỗi bé chứa: `best` (điểm từng màn), `badges`, `speak`, `speakLog`, `words` (`{b: hộp 1–5, due, r: số lần đúng, x: số lần sai}`), `newDay`, `days` (nhật ký theo ngày: `w` từ vựng, `l` màn chơi, `li` phần nghe, `r` phần đọc, `g` ngữ pháp), `listenLog`, `readLog`, `grammarLog`.
+- Khóa `<khóa của bé>.slow`: lựa chọn giọng chậm.
+- Luôn dùng `PLAYER` khi cần tên bé, không ghi cứng "Win".
 - **Không đổi tên khóa hay xóa trường cũ**, nếu không bé sẽ mất tiến độ. Trường mới thì thêm vào, kèm giá trị mặc định.
 
 ### Ôn từ ngắt quãng
@@ -63,7 +65,7 @@ Web tĩnh thuần, không có build, không có thư viện ngoài (chỉ dùng 
 node tests/smoke.js
 ```
 
-Bài kiểm tra mở game trên localhost với micro giả lập, đi qua tất cả màn hình, làm đúng 25/25 câu Nghe của từng bộ đề (đáp án nằm trong `KEYS`), làm đúng toàn bộ câu Đọc Part 1–6 của Test A và Test B, thử nút chép lời nhắn Part 7, làm đúng cả 60 câu ngữ pháp, rồi kiểm tra báo cáo. Khi thêm một bộ đề Nghe, nhớ thêm đáp án của bộ đó vào `KEYS`. Khi thêm một bộ đề Đọc, thêm một khối kiểm tra giống khối "Test B". Mọi dòng phải là `PASS`. Khi thêm tính năng, bổ sung bước kiểm tra tương ứng vào file này.
+Bài kiểm tra mở game trên localhost với micro giả lập, đi qua tất cả màn hình, làm đúng 25/25 câu Nghe của từng bộ đề (đáp án nằm trong `KEYS`), làm đúng toàn bộ câu Đọc Part 1–6 của Test A và Test B, thử nút chép lời nhắn Part 7, làm đúng cả 60 câu ngữ pháp, kiểm tra báo cáo, rồi thêm, chuyển và xóa một hồ sơ bé khác để chắc chắn tiến độ của Win không đổi. Khi thêm một bộ đề Nghe, nhớ thêm đáp án của bộ đó vào `KEYS`. Khi thêm một bộ đề Đọc, thêm một khối kiểm tra giống khối "Test B". Mọi dòng phải là `PASS`. Khi thêm tính năng, bổ sung bước kiểm tra tương ứng vào file này.
 
 Môi trường cloud không mở được `*.github.io`, nên sau khi push hãy nhờ phụ huynh kiểm tra trên máy thật, nhất là iPad.
 
@@ -72,15 +74,13 @@ Môi trường cloud không mở được `*.github.io`, nên sau khi push hãy 
 - Giọng đọc là giọng máy của trình duyệt. Chất lượng phụ thuộc vào máy, và một số máy Android chỉ có giọng tiếng Việt.
 - Ghi âm: phụ huynh đã xác nhận chạy được trên GitHub Pages, nhưng chưa rõ đã thử trên iPad (Safari) chưa.
 - Mỗi máy và mỗi trình duyệt có tiến độ riêng, chưa đồng bộ.
-- Tên "Win" đang ghi cứng trong `index.html` và trong `PLAYER` (`speak.js`).
 - Part 7 (viết truyện) do AI trong ứng dụng Claude chữa, có thể đọc nhầm chữ viết tay. Phụ huynh nên xem cùng bé. Hướng dẫn cho AI nằm trong `docs/co-duong-project.md`: nếu sửa cách chữa bài, sửa file đó và nhắc phụ huynh dán lại vào Project.
 
 ## 7. Việc nên làm tiếp (theo thứ tự ưu tiên)
 
-1. **Hồ sơ nhiều bé**: chọn tên lúc mở game, mỗi bé một khóa localStorage riêng, không mật khẩu. Cần thay chữ "Win" ghi cứng bằng tên của bé đang chơi.
-2. **Từ vựng Starters và Movers** để ôn nền (đề Flyers dùng cả từ của hai cấp này).
-3. **Thêm bộ đề** cho Nghe, Nói, Đọc và Viết (Test C trở đi) để bé không thuộc lòng đáp án.
-4. Đồng bộ tiến độ giữa các máy: cần máy chủ. Phải hỏi phụ huynh trước, vì dữ liệu của trẻ em sẽ rời khỏi máy.
+1. **Từ vựng Starters và Movers** để ôn nền (đề Flyers dùng cả từ của hai cấp này).
+2. **Thêm bộ đề** cho Nghe, Nói, Đọc và Viết (Test C trở đi) để bé không thuộc lòng đáp án.
+3. Đồng bộ tiến độ giữa các máy: cần máy chủ. Phải hỏi phụ huynh trước, vì dữ liệu của trẻ em sẽ rời khỏi máy.
 
 ## 8. Quy ước
 
