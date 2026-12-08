@@ -1,6 +1,6 @@
 # Win's Flyers Quest
 
-Trò chơi ôn thi Cambridge A2 Flyers cho trẻ lớp 5: 5 màn phiêu lưu, luyện nghe Part 1–5, luyện đọc và viết Part 1–7 (Part 7 viết tay, gửi Cô Dương chữa), luyện nói Part 1–4 (có ghi âm và nghe lại), ôn 489 từ vựng chính thức theo lịch ngắt quãng, và báo cáo cho phụ huynh.
+Trò chơi ôn thi Cambridge A2 Flyers cho trẻ lớp 5: 5 màn phiêu lưu, luyện nghe Part 1–5, luyện đọc và viết Part 1–7 (Part 7 viết tay, gửi Cô Dương chữa), 10 chủ đề ngữ pháp Flyers, luyện nói Part 1–4 (có ghi âm và nghe lại), ôn 489 từ vựng chính thức theo lịch ngắt quãng, và báo cáo cho phụ huynh.
 
 ## Mở game
 
@@ -29,6 +29,7 @@ Nên dùng Chrome trên máy tính, hoặc Safari trên iPad.
 | `words.js` | Ôn từ vựng ngắt quãng và báo cáo phụ huynh |
 | `listen.js` | Luyện nghe Part 1–5 |
 | `read.js` | Luyện đọc và viết Part 1–7 |
+| `grammar.js` | 10 chủ đề ngữ pháp Flyers |
 | `docs/co-duong-project.md` | Cách tạo Project "Cô Dương" trong ứng dụng Claude để chữa bài viết |
 | `tests/smoke.js` | Kiểm tra tự động: `node tests/smoke.js` |
 | `CLAUDE.md` | Ghi chú bàn giao cho người code tiếp |

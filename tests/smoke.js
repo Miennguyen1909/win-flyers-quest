@@ -90,10 +90,24 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1;};
   await p.click('#btnR7Done');await p.click('#btnRPartNext');
   ok((await p.textContent('#readBody')).includes('12 / 12'),'reading B parts 5-7 total 12/12');
   await p.click('#btnReadMenu');await p.click('#btnReadMap');
+  // Grammar: answer every question of every topic correctly (checks that all 60 questions are answerable)
+  await p.click('#btnGrammar');
+  const topics=await p.evaluate(()=>GRAMMAR.map(t=>({id:t.id,qs:t.qs.map(q=>({t:q.t,n:q.c?q.c.length:0}))})));
+  for(const T of topics){
+    await p.click('#gtopic-'+T.id);await p.click('#btnGStart');
+    for(const q of T.qs){
+      if(q.t==='order'){for(let i=0;i<q.n;i++)await p.click('.bank .word[data-i="'+i+'"]');await p.click('#btnGCheck');}
+      else await p.click('[data-ok="1"]');
+      await p.click('#btnGNext');
+    }
+    ok((await p.textContent('#gscore')).includes('6 / 6'),'grammar '+T.id+' scores 6/6');await p.click('#btnGMenu');
+  }
+  await p.click('#btnGrammarMap');
   // Report
   await p.click('#btnProgress');await p.click('#btnReport');
   const rep=await p.inputValue('#reportText');ok(rep.includes('LUYỆN NGHE')&&rep.includes('Part 5: lần gần nhất 5/5'),'parent report includes listening');
   ok(rep.includes('ĐỌC VÀ VIẾT')&&rep.includes('Part 4: lần gần nhất 10/10')&&rep.includes('Part 7 (viết truyện): 2 bài'),'parent report includes reading');
+  ok(rep.includes('NGỮ PHÁP')&&rep.includes('Made of…: tốt nhất 6/6'),'parent report includes grammar');
   ok(errs.length===0,'no page errors '+JSON.stringify(errs));
   await b.close();srv.close();
 })();
