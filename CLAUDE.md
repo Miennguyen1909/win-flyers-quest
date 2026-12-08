@@ -30,14 +30,15 @@ Web tĩnh thuần, không có build, không có thư viện ngoài (chỉ dùng 
 | 1 | `index.html` (script trong trang) | CSS, bản đồ, 5 màn chơi (`LEVELS`), màn tiến độ, các hàm dùng chung: `$`, `el`, `shuffle`, `pick`, `say`, `sayBtn`, `addSay`, `feedback`, `award`, `show`, `save`, `persist`, giọng đọc (`VOICE`, `slow`, `canSpeak`) |
 | 2 | `speak.js` | Luyện nói Part 1–4 (`SPEAK_TESTS`), ghi âm bằng MediaRecorder, dictation (chỉ có trên claude.ai, ở đây sẽ là `null`) |
 | 3 | `words.js` | 489 từ Flyers (`WORD_DATA`), chủ đề chính thức (`OFFICIAL_TOPICS`), ôn ngắt quãng (Leitner), báo cáo phụ huynh (`reportText`), các hàm `today`, `logDay` |
-| 4 | `listen.js` | Luyện nghe Part 1–5 (`LISTEN_TESTS`: Test A, Test B), hội thoại nhiều giọng (`playScript`) |
+| 4 | `listen.js` | Luyện nghe Part 1–5 (`LISTEN_TESTS`: Test A, Test B), hội thoại nhiều giọng (`playScript`). Chữ cái và thứ tự đáp án được xáo lại mỗi lần làm (`relabel`), nên `data-orig` giữ chữ cái gốc cho bài kiểm tra |
+| 5 | `read.js` | Đọc và Viết (`READ_TESTS`). Đã có Part 1–4 của Test A (`R_READY`). Làm từng câu một, báo đúng sai và giải thích ngay |
 
 - Thêm màn hình mới: thêm `<section id="screen-xxx">`, thêm `'xxx'` vào mảng trong hàm `show()`, và thêm nút trên bản đồ.
 - `words.js` "bọc" lại hai hàm `endLevel` và `openProgress` để ghi nhật ký và thêm nút báo cáo.
 
 ### Dữ liệu lưu (localStorage)
 
-- Khóa `winFlyersQuest.v1` chứa: `best` (điểm từng màn), `badges`, `speak`, `speakLog`, `words` (`{b: hộp 1–5, due, r: số lần đúng, x: số lần sai}`), `newDay`, `days` (nhật ký theo ngày: `w` từ vựng, `l` màn chơi, `li` phần nghe), `listenLog`.
+- Khóa `winFlyersQuest.v1` chứa: `best` (điểm từng màn), `badges`, `speak`, `speakLog`, `words` (`{b: hộp 1–5, due, r: số lần đúng, x: số lần sai}`), `newDay`, `days` (nhật ký theo ngày: `w` từ vựng, `l` màn chơi, `li` phần nghe, `r` phần đọc), `listenLog`, `readLog`.
 - Khóa `winFlyersQuest.v1.slow`: lựa chọn giọng chậm.
 - **Không đổi tên khóa hay xóa trường cũ**, nếu không bé sẽ mất tiến độ. Trường mới thì thêm vào, kèm giá trị mặc định.
 
@@ -51,7 +52,7 @@ Web tĩnh thuần, không có build, không có thư viện ngoài (chỉ dùng 
 ## 4. Nguồn tài liệu chính thức đã dùng
 
 - *Starters, Movers and Flyers word lists* (2025): danh sách A–Z và bảng chủ đề (trang 38–43). Đã kiểm tra: `WORD_DATA` phủ đủ 100% từ cấp Flyers, không tính 16 tên riêng.
-- *Handbook for Teachers* (2024): dạng bài Nói (trang 73–76), Nghe (trang 57–62), danh sách ngữ pháp Flyers (trang 77).
+- *Handbook for Teachers* (2024): dạng bài Nói (trang 73–76), Nghe (trang 57–62), Đọc và Viết (trang 63–72), danh sách ngữ pháp Flyers (trang 77).
 - *A2 Flyers FAQs* và poster *Can Do statements*: đưa vào báo cáo phụ huynh.
 - Nghĩa tiếng Việt, câu ví dụ và cách xếp 4 nhóm "không thuộc chủ đề" là nội dung tự soạn, nên cần người lớn rà lại.
 
@@ -61,7 +62,7 @@ Web tĩnh thuần, không có build, không có thư viện ngoài (chỉ dùng 
 node tests/smoke.js
 ```
 
-Bài kiểm tra mở game trên localhost với micro giả lập, đi qua tất cả màn hình, làm đúng 25/25 câu Nghe của từng bộ đề (đáp án nằm trong `KEYS`), rồi kiểm tra báo cáo. Khi thêm một bộ đề Nghe, nhớ thêm đáp án của bộ đó vào `KEYS`. Mọi dòng phải là `PASS`. Khi thêm tính năng, bổ sung bước kiểm tra tương ứng vào file này.
+Bài kiểm tra mở game trên localhost với micro giả lập, đi qua tất cả màn hình, làm đúng 25/25 câu Nghe của từng bộ đề (đáp án nằm trong `KEYS`), làm đúng 31/31 câu Đọc Part 1–4, rồi kiểm tra báo cáo. Khi thêm một bộ đề Nghe, nhớ thêm đáp án của bộ đó vào `KEYS`. Mọi dòng phải là `PASS`. Khi thêm tính năng, bổ sung bước kiểm tra tương ứng vào file này.
 
 Môi trường cloud không mở được `*.github.io`, nên sau khi push hãy nhờ phụ huynh kiểm tra trên máy thật, nhất là iPad.
 
@@ -74,12 +75,13 @@ Môi trường cloud không mở được `*.github.io`, nên sau khi push hãy 
 
 ## 7. Việc nên làm tiếp (theo thứ tự ưu tiên)
 
-1. **Đọc và Viết (Reading & Writing)**: 7 phần, 44 câu, 40 phút. Xem dạng bài trong Handbook (trang 63–72). Đây là phần lớn nhất còn thiếu.
-2. **Câu hỏi ngữ pháp** theo Grammar list của Flyers (Handbook trang 77): past continuous, present perfect, tag questions, might/may…
-3. **Hồ sơ nhiều bé**: chọn tên lúc mở game, mỗi bé một khóa localStorage riêng, không mật khẩu. Cần thay chữ "Win" ghi cứng bằng tên của bé đang chơi.
-4. **Từ vựng Starters và Movers** để ôn nền (đề Flyers dùng cả từ của hai cấp này).
-5. **Thêm bộ đề** cho Nghe và Nói (Test C trở đi) để bé không thuộc lòng đáp án.
-6. Đồng bộ tiến độ giữa các máy: cần máy chủ. Phải hỏi phụ huynh trước, vì dữ liệu của trẻ em sẽ rời khỏi máy.
+1. **Đọc và Viết đợt 2: Part 5–7** (trang 69–72 của Handbook). Part 5: đọc truyện, hoàn thành câu bằng 1–4 từ. Part 6: điền từ tự nghĩ vào thư hoặc nhật ký (không có lựa chọn). Part 7: viết truyện hơn 20 từ theo 3 tranh, nên chấm theo kiểu bé tự kiểm tra (có thể dùng danh sách tự kiểm tra) vì máy chưa chấm được bài viết. Khi thêm, đưa số phần vào `R_READY`.
+2. **Test B cho Đọc và Viết**, để bé không thuộc lòng Test A.
+3. **Câu hỏi ngữ pháp** theo Grammar list của Flyers (Handbook trang 77): past continuous, present perfect, tag questions, might/may…
+4. **Hồ sơ nhiều bé**: chọn tên lúc mở game, mỗi bé một khóa localStorage riêng, không mật khẩu. Cần thay chữ "Win" ghi cứng bằng tên của bé đang chơi.
+5. **Từ vựng Starters và Movers** để ôn nền (đề Flyers dùng cả từ của hai cấp này).
+6. **Thêm bộ đề** cho Nghe và Nói (Test C trở đi) để bé không thuộc lòng đáp án.
+7. Đồng bộ tiến độ giữa các máy: cần máy chủ. Phải hỏi phụ huynh trước, vì dữ liệu của trẻ em sẽ rời khỏi máy.
 
 ## 8. Quy ước
 

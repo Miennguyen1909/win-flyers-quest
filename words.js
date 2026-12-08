@@ -717,31 +717,37 @@ function reportText(){
     [1,2,3,4,5].forEach(k=>{const xs=ll.filter(x=>x.part===k);if(xs.length){const b=Math.max(...xs.map(x=>x.score));const la=xs[xs.length-1];L.push('   Part '+k+': lần gần nhất '+la.score+'/5, tốt nhất '+b+'/5 ('+xs.length+' lần)');}else L.push('   Part '+k+': chưa làm');});
   }else L.push('- Chưa làm bài nghe nào.');
   L.push('');
-  L.push('4) GAME 5 MÀN');
+  L.push('4) ĐỌC VÀ VIẾT (máy chấm tự động; hiện có Part 1–4)');
+  const rl=save.readLog||[];
+  if(rl.length){L.push('- Số lần làm bài: '+rl.length+' · Gần nhất: '+vnDate(rl[rl.length-1].d));
+    [1,2,3,4].forEach(k=>{const xs=rl.filter(x=>x.part===k);if(xs.length){const la=xs[xs.length-1];const b=Math.max(...xs.map(x=>x.score));L.push('   Part '+k+': lần gần nhất '+la.score+'/'+la.max+', tốt nhất '+b+'/'+la.max+' ('+xs.length+' lần)');}else L.push('   Part '+k+': chưa làm');});
+  }else L.push('- Chưa làm bài đọc nào.');
+  L.push('');
+  L.push('5) GAME 5 MÀN');
   L.push('- Hoàn thành: '+t.done+'/5 màn · Điểm: '+t.pts+'/450 · Sao: '+t.st+'/15 · Huy hiệu: '+save.badges.length+'/'+ALL_BADGES.length);
   LEVELS.forEach(l=>{const b=save.best[l.id];L.push('   Màn '+l.id+' ('+l.name+'): '+(b?b.score+'/'+maxScore(l)+' điểm, '+b.stars+' sao':'chưa chơi'));});
   L.push('');
-  L.push('5) HOẠT ĐỘNG 7 NGÀY QUA');
+  L.push('6) HOẠT ĐỘNG 7 NGÀY QUA');
   let active=0;
   for(let i=6;i>=0;i--){const d=addDays(td,-i);const x=save.days[d]||{};const sp=sl.filter(s=>s.d===d).length;const parts=[];
-    if(x.w)parts.push(x.w+' câu từ vựng');if(x.li)parts.push(x.li+' phần nghe');if(sp)parts.push(sp+' buổi luyện nói');if(x.l)parts.push(x.l+' màn chơi');
+    if(x.w)parts.push(x.w+' câu từ vựng');if(x.li)parts.push(x.li+' phần nghe');if(x.r)parts.push(x.r+' phần đọc');if(sp)parts.push(sp+' buổi luyện nói');if(x.l)parts.push(x.l+' màn chơi');
     if(parts.length)active++;L.push('   '+vnDate(d)+': '+(parts.length?parts.join(', '):'—'));}
   L.push('- Số ngày có học: '+active+'/7');
   L.push('');
   L.push('');
-  L.push('6) MỤC TIÊU A2 FLYERS (theo bảng "Can Do" của Cambridge) VÀ GAME ĐANG LUYỆN GÌ');
+  L.push('7) MỤC TIÊU A2 FLYERS (theo bảng "Can Do" của Cambridge) VÀ GAME ĐANG LUYỆN GÌ');
   [['Hiểu hướng dẫn dài hơn một câu','Listening Part 5 (tô màu theo hướng dẫn), Speaking'],
    ['Hiểu hội thoại đơn giản về chủ đề hằng ngày','Listening Part 1–5'],
    ['Đặt câu hỏi cơ bản về chủ đề hằng ngày','Speaking Part 2'],
    ['Kể ngắn về việc mình đã làm','Speaking Part 4'],
-   ['Hiểu đoạn văn ngắn dù không biết hết từ','chưa có'],
-   ['Hiểu đoạn mô tả viết đơn giản','chưa có'],
+   ['Hiểu đoạn văn ngắn dù không biết hết từ','Reading Part 3–4'],
+   ['Hiểu đoạn mô tả viết đơn giản','Reading Part 1'],
    ['Viết câu mô tả đồ vật, con người','chưa có'],
    ['Nối câu bằng and, because, then','một phần: câu sắp xếp từ trong 5 màn chơi'],
    ['Viết truyện ngắn theo tranh','chưa có'],
    ['Kể chuyện theo tranh hoặc ý của mình','Speaking Part 3']].forEach((x,i)=>L.push('   '+(i+1)+'. '+x[0]+' → '+x[1]));
   L.push('');
-  L.push('7) THÔNG TIN KỲ THI A2 FLYERS (theo tài liệu Cambridge)');
+  L.push('8) THÔNG TIN KỲ THI A2 FLYERS (theo tài liệu Cambridge)');
   L.push('- Nghe: khoảng 25 phút, 5 phần, 25 câu. Đọc và Viết: 40 phút, 7 phần, 44 câu. Nói: 7–9 phút, 4 phần.');
   L.push('- Không có đậu hay rớt. Mỗi kỹ năng (Nghe, Đọc và Viết, Nói) được tối đa 5 khiên trên chứng chỉ.');
   L.push('- Đi thi Nghe cần mang bút chì màu (đỏ, xanh dương, xanh lá, vàng, cam, hồng, tím, đen, nâu, xám) và bút thường.');

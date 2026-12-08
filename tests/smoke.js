@@ -43,9 +43,24 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1;};
     ok((await p.textContent('#listenBody')).includes('25 / 25'),'listening test '+id+' total 25/25');
     await p.click('#btnListenMenu');await p.click('#btnListenMap');
   }
+  // Reading & Writing: Test A, Parts 1-4, all answers right
+  await p.click('#btnRead');await p.click('#btnRFullA');
+  const rnext=async()=>p.click('#btnRNext');
+  for(const w of ['a tent','a mechanic','a suitcase','a torch','honey','a passenger','a calendar','an ambulance','flour','a dictionary']){await p.click('.rbank .word[data-w="'+w+'"]');await rnext();}
+  ok((await p.textContent('#rresult')).includes('10 out of 10'),'reading part 1 scores 10/10');await p.click('#btnRPartNext');
+  for(const l of ['B','G','A','H','D']){await p.click('#r2-'+l);await rnext();}
+  ok((await p.textContent('#rresult')).includes('5 out of 5'),'reading part 2 scores 5/5');await p.click('#btnRPartNext');
+  for(const w of ['gloves','stones','whispered','heavy','biscuits']){await p.click('.wordbox .word[data-w="'+w+'"]');await rnext();}
+  await p.click('#r3t-B');await rnext();
+  ok((await p.textContent('#rresult')).includes('6 out of 6'),'reading part 3 scores 6/6');await p.click('#btnRPartNext');
+  for(const w of ['can','more','their','without','isn’t','of','uses','when','have','an']){await p.click('.opt[data-w="'+w+'"]');await rnext();}
+  ok((await p.textContent('#rresult')).includes('10 out of 10'),'reading part 4 scores 10/10');await p.click('#btnRPartNext');
+  ok((await p.textContent('#readBody')).includes('31 / 31'),'reading total 31/31');
+  await p.click('#btnReadMenu');await p.click('#btnReadMap');
   // Report
   await p.click('#btnProgress');await p.click('#btnReport');
   const rep=await p.inputValue('#reportText');ok(rep.includes('LUYỆN NGHE')&&rep.includes('Part 5: lần gần nhất 5/5'),'parent report includes listening');
+  ok(rep.includes('ĐỌC VÀ VIẾT')&&rep.includes('Part 4: lần gần nhất 10/10'),'parent report includes reading');
   ok(errs.length===0,'no page errors '+JSON.stringify(errs));
   await b.close();srv.close();
 })();
