@@ -15,7 +15,7 @@ Tên các nút có thể khác một chút tùy phiên bản ứng dụng. Nếu
 ## Mỗi lần chữa bài
 
 1. Bé viết truyện ra giấy, ít nhất 20 từ. **Không viết họ tên đầy đủ lên giấy.**
-2. Trong game (Reading → Part 7), bấm **📋 Copy the message for Cô Dương**.
+2. Trong game (Reading & Writing → Part 7), bấm **📋 Copy the message for Cô Dương**.
 3. Mở Project "Cô Dương" trong ứng dụng Claude, bắt đầu một cuộc trò chuyện mới, **dán** lời nhắn vừa chép.
 4. Bấm biểu tượng đính kèm, **chụp ảnh** bài viết, rồi gửi.
 5. Đọc phần chữa bài cùng bé, nhất là vài lần đầu, vì AI có thể đọc nhầm chữ viết tay.

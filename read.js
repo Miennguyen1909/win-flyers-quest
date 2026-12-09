@@ -347,7 +347,7 @@ function endRead(){
   tip.appendChild(el('span',null,weak.length?'Con nên làm lại Part '+weak.join(', ')+'. Đọc lại phần "Read these again" và để ý lời giải thích sau mỗi câu sai.':'Con đọc rất tốt! Lần sau thử làm nhanh hơn một chút, vì khi thi cả 7 phần chỉ có 40 phút.'));c.appendChild(tip);
   const r=el('div','row');r.style.justifyContent='center';const T=RS.T,parts=RS.parts;
   const again=el('button','btn sun','↻ Try again');again.onclick=()=>startRead(T,parts);
-  const menu=el('button','btn ghost','📖 Reading menu');menu.id='btnReadMenu';menu.onclick=openRead;
+  const menu=el('button','btn ghost','📖 Reading & Writing menu');menu.id='btnReadMenu';menu.onclick=openRead;
   const mp=el('button','btn ghost','🗺️ Map');mp.onclick=()=>{show('map');renderMap();};r.append(again,menu,mp);c.appendChild(r);RS=null;
 }
 $('btnRead').onclick=openRead;
