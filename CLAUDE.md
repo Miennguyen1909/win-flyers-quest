@@ -82,7 +82,9 @@ Môi trường cloud không mở được `*.github.io`, nên sau khi push hãy 
 
 1. **Từ vựng Starters và Movers** để ôn nền (đề Flyers dùng cả từ của hai cấp này).
 2. **Thêm bộ đề** cho Nghe, Nói, Đọc và Viết (Test C trở đi) để bé không thuộc lòng đáp án.
-3. Đồng bộ tiến độ giữa các máy: cần máy chủ. Phải hỏi phụ huynh trước, vì dữ liệu của trẻ em sẽ rời khỏi máy.
+3. **(Để sau, phụ huynh đã đồng ý hướng đi) Giọng AI thu sẵn:** làm bản thử khoảng 10 câu bằng Gemini TTS và Azure để phụ huynh nghe so sánh, rồi tạo file âm thanh cho toàn bộ nội dung. Khóa API nhập qua ô bảo mật, không bao giờ để trong game hay trong kho. Game phát file có sẵn, câu chưa có file thì dùng giọng trình duyệt.
+4. **(Để sau) Chấm phát âm mức 2** bằng Azure Pronunciation Assessment, cần máy chủ nhỏ giữ khóa API và cần hỏi lại phụ huynh (xem ràng buộc 7).
+5. Đồng bộ tiến độ giữa các máy: cần máy chủ. Phải hỏi phụ huynh trước, vì dữ liệu của trẻ em sẽ rời khỏi máy.
 
 ## 8. Quy ước
 
