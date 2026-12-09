@@ -19,7 +19,7 @@ Gia sư tiếng Anh dạng trò chơi cho bé Win (lớp 5, khoảng 10–11 tu�
 4. **Không lưu mật khẩu hay thông tin tài khoản.** Không có đăng nhập.
 5. **Không chấm phát âm** khi chưa thật sự làm được. Hiện bé tự đánh giá phần Nói, và game ghi rõ điều đó.
 6. Dữ liệu của bé (tiến độ, ghi âm) **chỉ nằm trong trình duyệt**, không gửi đi đâu. Kho đang để public nên tuyệt đối không commit dữ liệu cá nhân.
-7. Nếu thêm nhận giọng nói của Chrome (webkitSpeechRecognition): tính năng này gửi giọng của bé lên máy chủ Google, nên **phải hỏi phụ huynh trước**.
+7. Kiểm tra phát âm dùng nhận giọng nói của trình duyệt, nên giọng bé được gửi tới Google, Microsoft hoặc Apple. Phụ huynh **đã đồng ý** (ngày 09/12/2026), với điều kiện tính năng **tắt sẵn** và chỉ bật bằng công tắc trong 🗣️ Voice (khóa `winFlyersQuest.pron`). Không được tự bật hay lưu bản ghi giọng. Mọi dịch vụ mới gửi giọng hoặc dữ liệu của bé ra ngoài (ví dụ Azure Pronunciation Assessment) đều phải hỏi lại phụ huynh.
 
 ## 3. Cấu trúc code
 
@@ -32,6 +32,7 @@ Web tĩnh thuần, không có build, không có thư viện ngoài (chỉ dùng 
 | 3 | `words.js` | 489 từ Flyers (`WORD_DATA`), chủ đề chính thức (`OFFICIAL_TOPICS`), ôn ngắt quãng (Leitner), báo cáo phụ huynh (`reportText`), các hàm `today`, `logDay` |
 | 4 | `listen.js` | Luyện nghe Part 1–5 (`LISTEN_TESTS`: Test A, Test B), hội thoại nhiều giọng (`playScript`). Chữ cái và thứ tự đáp án được xáo lại mỗi lần làm (`relabel`), nên `data-orig` giữ chữ cái gốc cho bài kiểm tra |
 | 5 | `read.js` | Đọc và Viết (`READ_TESTS`: Test A, Test B), mỗi bộ đủ Part 1–7. Làm từng câu một, báo đúng sai và giải thích ngay. Part 7 bé viết tay, game chỉ chép sẵn lời nhắn (đề bài và mô tả tranh) để bé dán vào Project "Cô Dương" trong ứng dụng Claude; game không gửi gì đi. Hướng dẫn tạo Project: `docs/co-duong-project.md` |
+| 7 | `voice.js` | Bảng chọn giọng (giọng tốt nhất được chấm bằng `vScore`, giọng đã chọn lưu ở `winFlyersQuest.voice`, dùng chung cho cả máy) và kiểm tra phát âm mức 1 (`pronCheck`, `pronScore`). `pronCheck` được gọi dưới câu mẫu ở phần Nói, các màn chơi và thẻ từ mới |
 | 6 | `grammar.js` | Ngữ pháp (`GRAMMAR`): 10 chủ đề gom từ danh sách ngữ pháp Flyers, mỗi chủ đề có lời giải thích, ví dụ và 6 câu. Dùng lại `rDots`, `rFeedback` của `read.js`, nên phải nạp sau `read.js` |
 
 - Thêm màn hình mới: thêm `<section id="screen-xxx">`, thêm `'xxx'` vào mảng trong hàm `show()`, và thêm nút trên bản đồ.
@@ -40,7 +41,7 @@ Web tĩnh thuần, không có build, không có thư viện ngoài (chỉ dùng 
 ### Dữ liệu lưu (localStorage)
 
 - Khóa `winFlyersQuest.profiles`: danh sách bé `{list:[{id,name,av}], current}`. Nếu chưa có, mặc định chỉ có Win (`id: 'win'`).
-- Tiến độ của **Win** nằm ở khóa gốc `winFlyersQuest.v1`. Bé khác dùng khóa `winFlyersQuest.v1.p.<id>`. Đổi bé thì trang tải lại. Hồ sơ Win không xóa được. Khóa của mỗi bé chứa: `best` (điểm từng màn), `badges`, `speak`, `speakLog`, `words` (`{b: hộp 1–5, due, r: số lần đúng, x: số lần sai}`), `newDay`, `days` (nhật ký theo ngày: `w` từ vựng, `l` màn chơi, `li` phần nghe, `r` phần đọc, `g` ngữ pháp), `listenLog`, `readLog`, `grammarLog`.
+- Tiến độ của **Win** nằm ở khóa gốc `winFlyersQuest.v1`. Bé khác dùng khóa `winFlyersQuest.v1.p.<id>`. Đổi bé thì trang tải lại. Hồ sơ Win không xóa được. Khóa của mỗi bé chứa: `best` (điểm từng màn), `badges`, `speak`, `speakLog`, `words` (`{b: hộp 1–5, due, r: số lần đúng, x: số lần sai}`), `newDay`, `days` (nhật ký theo ngày: `w` từ vựng, `l` màn chơi, `li` phần nghe, `r` phần đọc, `g` ngữ pháp, `p` kiểm tra phát âm), `listenLog`, `readLog`, `grammarLog`, `pronLog`, `pronMiss` (từ máy hay nghe chưa rõ).
 - Khóa `<khóa của bé>.slow`: lựa chọn giọng chậm.
 - Luôn dùng `PLAYER` khi cần tên bé, không ghi cứng "Win".
 - **Không đổi tên khóa hay xóa trường cũ**, nếu không bé sẽ mất tiến độ. Trường mới thì thêm vào, kèm giá trị mặc định.
@@ -71,7 +72,8 @@ Môi trường cloud không mở được `*.github.io`, nên sau khi push hãy 
 
 ## 6. Hạn chế đã biết
 
-- Giọng đọc là giọng máy của trình duyệt. Chất lượng phụ thuộc vào máy, và một số máy Android chỉ có giọng tiếng Việt.
+- Giọng đọc là giọng có sẵn của trình duyệt. Hay nhất là giọng "Natural" trong Microsoft Edge hoặc giọng "Google UK English" trong Chrome. Phụ huynh đang cân nhắc thu sẵn file âm thanh bằng giọng AI Anh-Anh (khoảng 36.000 ký tự cho toàn bộ nội dung hiện tại).
+- Kiểm tra phát âm mức 1 chỉ cho biết máy có nhận ra từng từ không, chưa chấm từng âm. Mức 2 (Azure Pronunciation Assessment) cần máy chủ nhỏ để giữ khóa API, chưa làm.
 - Ghi âm: phụ huynh đã xác nhận chạy được trên GitHub Pages, nhưng chưa rõ đã thử trên iPad (Safari) chưa.
 - Mỗi máy và mỗi trình duyệt có tiến độ riêng, chưa đồng bộ.
 - Part 7 (viết truyện) do AI trong ứng dụng Claude chữa, có thể đọc nhầm chữ viết tay. Phụ huynh nên xem cùng bé. Hướng dẫn cho AI nằm trong `docs/co-duong-project.md`: nếu sửa cách chữa bài, sửa file đó và nhắc phụ huynh dán lại vào Project.

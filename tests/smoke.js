@@ -103,6 +103,17 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1;};
     ok((await p.textContent('#gscore')).includes('6 / 6'),'grammar '+T.id+' scores 6/6');await p.click('#btnGMenu');
   }
   await p.click('#btnGrammarMap');
+  // Voice settings and the pronunciation check (level 1)
+  await p.click('#btnVoice');ok(await p.isVisible('#btnVoiceClose'),'voice settings open');
+  const hasSR=await p.evaluate(()=>!!SRC);
+  if(hasSR){await p.check('#pronSwitch');ok(await p.evaluate(()=>localStorage.getItem('winFlyersQuest.pron')==='1'),'parent can turn the pronunciation check on');}
+  await p.click('#btnVoiceClose');
+  const s1=await p.evaluate(()=>pronScore("I'm ten years old.",['I am 10 years old']));
+  ok(s1.ok===4&&s1.max===4,'pronunciation match handles contractions and numbers');
+  const s2=await p.evaluate(()=>pronScore('The kite is in a tall tree.',['the kite is in a tree','the kite is in the tree']));
+  ok(s2.ok===6&&s2.max===7&&s2.items.find(x=>!x.ok).text==='tall','pronunciation match finds the missing word');
+  if(hasSR){await p.click('#btnSpeakLab');await p.click('#btnPartA4');await p.click('#btnSpeakNext');await p.click('#btnSpeakModel');
+    ok(await p.isVisible('#btnPron'),'speaking model shows the pronunciation check');await p.click('#btnSpeakQuit');await p.click('#btnSpeakMap');}
   // Report
   await p.click('#btnProgress');await p.click('#btnReport');
   const rep=await p.inputValue('#reportText');ok(rep.includes('LUYỆN NGHE')&&rep.includes('Part 5: lần gần nhất 5/5'),'parent report includes listening');

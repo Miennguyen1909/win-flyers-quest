@@ -638,6 +638,7 @@ function renderW(){
     const wb=el('div','wordbig',disp(o));card.appendChild(wb);addSay(card,disp(o),'🔊 Listen');
     card.appendChild(el('p','vi','🇻🇳 '+o.vi));
     if(o.ex){const ex=el('div','ex');ex.appendChild(el('span',null,o.ex));addSay(ex,o.ex,'🔊');card.appendChild(ex);}
+    if(typeof pronCheck==='function')pronCheck(card,disp(o));
     say(disp(o));next("I've got it ➜");return;
   }
   const kinds={pic:'Which word?',meaning:'What does it mean?',listen:'Listen and choose',gap:'Fill the gap'};
@@ -710,6 +711,10 @@ function reportText(){
     L.push('- Tổng số câu bé thấy "nói tốt": '+g+' · "cần luyện thêm": '+m);
     sl.slice(-5).reverse().forEach(x=>L.push('   '+vnDate(x.d)+': Test '+x.test+', '+(x.parts.length===4?'cả bài':'Part '+x.parts.join(', '))+' – tốt '+x.good+', cần luyện '+x.more));
   }else L.push('- Chưa có buổi luyện nói nào.');
+  const pl=save.pronLog||[];
+  if(pl.length){let a=0,b=0;pl.forEach(x=>{a+=x.ok;b+=x.max;});const pm=Object.entries(save.pronMiss||{}).sort((x,y)=>y[1]-x[1]).slice(0,10);
+    L.push('- Kiểm tra phát âm (máy nhận dạng từ, chưa phải chấm từng âm): '+pl.length+' lần, máy nghe rõ '+Math.round(a/b*100)+'% số từ');
+    L.push('- Từ máy hay nghe chưa rõ: '+(pm.length?pm.map(x=>x[0]+' ('+x[1]+' lần)').join(', '):'không có'));}
   L.push('');
   L.push('3) LUYỆN NGHE (máy chấm tự động)');
   const ll=save.listenLog||[];
@@ -738,7 +743,7 @@ function reportText(){
   L.push('7) HOẠT ĐỘNG 7 NGÀY QUA');
   let active=0;
   for(let i=6;i>=0;i--){const d=addDays(td,-i);const x=save.days[d]||{};const sp=sl.filter(s=>s.d===d).length;const parts=[];
-    if(x.w)parts.push(x.w+' câu từ vựng');if(x.li)parts.push(x.li+' phần nghe');if(x.r)parts.push(x.r+' phần đọc');if(x.g)parts.push(x.g+' chủ đề ngữ pháp');if(sp)parts.push(sp+' buổi luyện nói');if(x.l)parts.push(x.l+' màn chơi');
+    if(x.w)parts.push(x.w+' câu từ vựng');if(x.li)parts.push(x.li+' phần nghe');if(x.r)parts.push(x.r+' phần đọc');if(x.g)parts.push(x.g+' chủ đề ngữ pháp');if(x.p)parts.push(x.p+' lần kiểm tra phát âm');if(sp)parts.push(sp+' buổi luyện nói');if(x.l)parts.push(x.l+' màn chơi');
     if(parts.length)active++;L.push('   '+vnDate(d)+': '+(parts.length?parts.join(', '):'—'));}
   L.push('- Số ngày có học: '+active+'/7');
   L.push('');

@@ -228,7 +228,7 @@ function renderStep(){
     const modelBtn=el('button','btn','👀 Show a model answer');modelBtn.id='btnSpeakModel';row.appendChild(modelBtn);card.appendChild(row);
     modelBtn.onclick=()=>{
       row.remove();
-      const m=el('div','model pop');m.appendChild(el('span','sub',s.reply!=null?'A good question':'A model answer'));m.appendChild(el('b',null,s.model));addSay(m,s.model,'🔊 Listen');card.appendChild(m);
+      const m=el('div','model pop');m.appendChild(el('span','sub',s.reply!=null?'A good question':'A model answer'));m.appendChild(el('b',null,s.model));addSay(m,s.model,'🔊 Listen');if(typeof pronCheck==='function')pronCheck(m,s.model);card.appendChild(m);
       const heard=(store.text||'').toLowerCase();
       if(heard){const used=s.keys.filter(k=>heard.includes(k));
         const f=feedback(card,'info',used.length?'👏 Good words!':'🤔 Compare with the model',used.length?'The computer heard: '+used.join(', ')+'. The computer can make mistakes, so listen to yourself too.':'The computer did not hear the key words. Maybe it made a mistake. Say the model answer one more time.');f.id='';}

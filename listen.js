@@ -134,7 +134,9 @@ function lPick(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(
   const male=/daniel|arthur|\bmale|fred|\balex\b|\btom\b|oliver|george|rishi|aaron|james|david|mark|guy|ryan|thomas/i,female=/female|serena|kate|samantha|karen|moira|martha|tessa|susan|zira|hazel|libby|sonia|victoria|allison|\bava\b|fiona|emma|amy|catherine/i;
   const pref=v=>(/en[-_]GB/i.test(v.lang)?2:0)+(/google|natural|enhanced|premium/i.test(v.name)?1:0);const best=a=>a.sort((x,y)=>pref(y)-pref(x))[0]||null;
   LV.woman=best(vs.filter(v=>female.test(v.name)))||VOICE||vs[0];
-  LV.man=best(vs.filter(v=>male.test(v.name)&&!/female/i.test(v.name)))||vs.find(v=>v!==LV.woman)||LV.woman;LV.ready=true;}catch(e){}}
+  LV.man=best(vs.filter(v=>male.test(v.name)&&!/female/i.test(v.name)))||vs.find(v=>v!==LV.woman)||LV.woman;
+  if(typeof VSET!=='undefined'){const m=vs.find(v=>v.name===VSET.main),s2=vs.find(v=>v.name===VSET.second);if(m)LV.woman=m;if(s2)LV.man=s2;}
+  LV.ready=true;}catch(e){}}
 if(canSpeak){lPick();try{speechSynthesis.addEventListener('voiceschanged',lPick);}catch(e){}}
 function lSpeaker(s){const two=LV.man&&LV.woman&&LV.man!==LV.woman;
   return {M:{v:LV.man,p:two?0.95:0.7},W:{v:LV.woman,p:1},G:{v:LV.woman,p:two?1.35:1.4,r:1.05},B:{v:two?LV.man:LV.woman,p:two?1.45:1.2,r:1.05}}[s]||{v:LV.woman,p:1};}

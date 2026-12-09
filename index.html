@@ -164,6 +164,12 @@ button.chip{cursor:pointer}
 .pbar{height:12px;border-radius:999px;background:#fff;border:2px solid var(--line);overflow:hidden}
 .pbar span{display:block;height:100%;background:var(--sea);transition:width .3s}
 .testcard{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.pron{display:flex;flex-direction:column;gap:8px;align-items:flex-start;margin-top:4px}
+.pronout{display:flex;flex-direction:column;gap:6px;width:100%}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.pchip{border-radius:10px;padding:4px 10px;font-weight:800;border:2px solid;background:#fff}
+.pchip.ok{background:var(--leaf-soft);border-color:var(--leaf)}.pchip.no{background:var(--coral-soft);border-color:var(--coral)}
+.vrow{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left}.vchk{flex-direction:row;align-items:center;gap:8px;margin-top:6px}.vchk input{width:22px;height:22px}.vsel{width:100%;font-size:15px}
 .plist{display:flex;flex-direction:column;gap:8px;width:100%}
 .prow{display:flex;gap:8px}.prow .btn:first-child{flex:1}
 .padd{display:flex;flex-direction:column;gap:8px;width:100%;align-items:center}
@@ -266,6 +272,7 @@ textarea.report{min-height:440px;font:14px/1.5 ui-monospace,Menlo,Consolas,monos
       <span class="chip" id="hudStars">⭐ 0/15</span>
       <button class="chip" id="btnProfile" type="button" aria-label="Change player"></button>
       <span class="chip" id="hudBadges">🏅 0/9</span>
+      <button class="chip" id="btnVoice" type="button">🗣️ Voice</button>
       <button class="chip" id="btnSlow" type="button" hidden>🐇 Normal voice</button>
     </div>
   </header>
@@ -448,7 +455,10 @@ function show(name){['map','play','result','progress','speak','words','report','
 const canSpeak=(()=>{try{return 'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;}catch(e){return false;}})();
 let VOICE=null,slow=false,speakingBtn=null;
 try{slow=localStorage.getItem(KEY+'.slow')==='1';}catch(e){}
-function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));if(!vs.length)return;const sc=v=>(/en[-_]GB/i.test(v.lang)?4:/en[-_]US/i.test(v.lang)?2:1)+(/google|natural|premium|enhanced|siri|daniel|serena|kate/i.test(v.name)?2:0);VOICE=vs.sort((a,b)=>sc(b)-sc(a))[0];}catch(e){}}
+const VKEY='winFlyersQuest.voice';let VSET={};try{VSET=JSON.parse(localStorage.getItem(VKEY))||{};}catch(e){}
+function vScore(v){return(/en[-_]GB/i.test(v.lang)?10:/en[-_](AU|IE|NZ)/i.test(v.lang)?3:/en[-_]US/i.test(v.lang)?2:0)+(/natural|neural/i.test(v.name)?6:0)+(/online/i.test(v.name)?1:0)+(/premium|enhanced/i.test(v.name)?5:0)+(/google/i.test(v.name)?4:0);}
+function enVoices(){try{return speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>vScore(b)-vScore(a));}catch(e){return [];}}
+function pickVoice(){const vs=enVoices();if(!vs.length)return;VOICE=vs.find(v=>v.name===VSET.main)||vs[0];}
 if(canSpeak){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice);}catch(e){}}
 function cleanSpeech(t){return String(t).replace(/_{2,}/g,' ... ').replace(/➜/g,'. ').replace(/^Speaking:\s*/,'').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,'').replace(/\s+/g,' ').trim();}
 function say(text,btn){try{if(!canSpeak)return;speechSynthesis.cancel();if(speakingBtn)speakingBtn.classList.remove('playing');
@@ -568,7 +578,7 @@ function renderSpeak(q,card){
   showB.onclick=()=>{
     showB.remove();ta.readOnly=true;
     const m=el('div','model pop');m.appendChild(el('span','sub','Model answer'));m.appendChild(el('b',null,q.model));
-    addSay(m,q.model,'🔊 Listen');
+    addSay(m,q.model,'🔊 Listen');if(typeof pronCheck==='function')pronCheck(m,q.model);
     card.appendChild(m);
     const typed=ta.value.toLowerCase();const used=q.keys.filter(k=>typed.includes(k));
     if(typed.trim()){feedback(card,'info',used.length?'👏 Good words!':'📝 Thanks for writing!',used.length?'You used: '+used.slice(0,5).join(', ')+'. Now compare your answer with the model.':'Compare your answer with the model. Can you use one of its words?').id='';}
@@ -673,5 +683,6 @@ renderMap();
 <script src="listen.js"></script>
 <script src="read.js"></script>
 <script src="grammar.js"></script>
+<script src="voice.js"></script>
 
 </body></html>
