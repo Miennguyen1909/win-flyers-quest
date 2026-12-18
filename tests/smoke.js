@@ -22,6 +22,12 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1;};
   // Words
   await p.click('#btnWords');await p.click('#btnWordsGo');ok(await p.isVisible('#btnWordNext'),'word practice starts');
   await p.click('#btnWordsQuit');await p.click('#btnWordsMap');
+  // Listening controls: pause keeps the place, continue does not restart, back is shown while listening
+  await p.click('#btnListen');await p.click('#btnLPartA2');
+  await p.click('.lplay');ok((await p.textContent('.lplay')).includes('Pause')&&await p.isVisible('.lback'),'listening shows pause and back while playing');
+  await p.evaluate(()=>{});await p.click('.lplay');ok((await p.textContent('.lplay')).includes('Continue')&&(await p.textContent('.lwhere')).includes('paused'),'pause keeps the place');
+  await p.click('.lplay');ok((await p.textContent('.lplay')).includes('Pause'),'continue plays again from the same place');
+  await p.click('.lplay');await p.click('#btnListenQuit');await p.click('#btnListenMap');
   // Listening: every test, all five parts, with the right answers
   const KEYS={
     A:{p1:{Harry:'B',Holly:'E',William:'F',Robert:'D',Katy:'G'},p2:['10.30','Parker','animals','shirt','5'],

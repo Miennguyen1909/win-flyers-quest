@@ -142,27 +142,43 @@ function lSpeaker(s){const two=LV.man&&LV.woman&&LV.man!==LV.woman;
   return {M:{v:LV.man,p:two?0.95:0.7},W:{v:LV.woman,p:1},G:{v:LV.woman,p:two?1.35:1.4,r:1.05},B:{v:two?LV.man:LV.woman,p:two?1.45:1.2,r:1.05}}[s]||{v:LV.woman,p:1};}
 let lToken=null;
 function lStop(){lToken=null;try{if(canSpeak)speechSynthesis.cancel();}catch(e){}}
-function playScript(lines,onDone){
+/* Plays the lines in order, starting at line `from`. onLine(i) fires as each line starts; onDone when the last line ends.
+   Lines are queued one by one, so pause = stop and remember the line; continue = start again at that line. This works the
+   same on every browser (speechSynthesis.pause() does not work with some online voices). */
+function playScript(lines,onDone,from,onLine){
   if(!canSpeak){if(onDone)onDone(false);return;}
-  lStop();if(!LV.ready)lPick();const token={};lToken=token;
-  lines.forEach(([s,t],i)=>{const u=new SpeechSynthesisUtterance(cleanSpeech(t));const c=lSpeaker(s);
+  lStop();if(!LV.ready)lPick();const token={};lToken=token;from=from||0;
+  lines.forEach(([s,t],i)=>{if(i<from)return;const u=new SpeechSynthesisUtterance(cleanSpeech(t));const c=lSpeaker(s);
     if(c.v){u.voice=c.v;u.lang=c.v.lang;}else u.lang='en-GB';u.pitch=c.p;u.rate=(slow?0.7:0.9)*(c.r||1);
+    u.onstart=()=>{if(lToken===token&&onLine)onLine(i);};
     if(i===lines.length-1)u.onend=()=>{if(lToken===token){lToken=null;if(onDone)onDone(true);}};
     speechSynthesis.speak(u);});
 }
 const L_WHO={M:'Man',W:'Woman',G:'Girl',B:'Boy'};
 
 /* --- shared pieces --- */
+let lActive=null;
 function audioBox(parent,lines){
-  const st={plays:0};const box=el('div','abox');
+  const st={plays:0,pos:0,state:'idle'};const box=el('div','abox');
   if(!canSpeak){box.appendChild(el('p','sub','This browser cannot read aloud. Read the conversation instead:'));box.appendChild(scriptView(lines,true));parent.appendChild(box);return st;}
-  const b=el('button','btn','▶ Listen');b.classList.add('lplay');const info=el('span','sub');
-  const upd=()=>{b.textContent=st.plays===0?'▶ Listen':st.plays===1?'▶ Listen again':'🔁 One more time (practice)';
-    info.textContent=st.plays>=2?'In the test you hear it two times. Now answer!':'You will hear it two times. ('+st.plays+'/2)';};
-  b.onclick=()=>{if(b.classList.contains('on')){lStop();b.classList.remove('on');upd();return;}
-    document.querySelectorAll('.lplay.on').forEach(x=>{x.classList.remove('on');});
-    b.classList.add('on');b.textContent='⏹ Stop';playScript(lines,()=>{st.plays++;b.classList.remove('on');upd();});};
-  upd();box.append(b,info);parent.appendChild(box);return st;
+  const main=el('button','btn lplay');main.type='button';
+  const back=el('button','btn ghost small','⏮ Back');back.type='button';back.classList.add('lback');
+  const again=el('button','btn ghost small','↺ From the start');again.type='button';again.classList.add('lagain');
+  const where=el('span','sub lwhere');const info=el('span','sub');
+  const ctl={pauseUI(){if(st.state==='playing'){st.state='paused';upd();}}};
+  const upd=()=>{
+    main.textContent=st.state==='playing'?'⏸ Pause':st.state==='paused'?'▶ Continue':st.plays===0?'▶ Listen':st.plays===1?'▶ Listen again':'🔁 One more time (practice)';
+    main.classList.toggle('on',st.state==='playing');
+    back.hidden=again.hidden=st.state==='idle';
+    where.textContent=st.state==='idle'?'':'Sentence '+(st.pos+1)+' of '+lines.length+(st.state==='paused'?' · paused':'');
+    info.textContent=st.state==='paused'?'Choose your answer, then press Continue. (In the real test the recording does not stop.)':st.plays>=2?'In the test you hear it two times. Now answer!':'You will hear it two times. ('+st.plays+'/2)';
+  };
+  const play=from=>{if(lActive&&lActive!==ctl)lActive.pauseUI();lActive=ctl;st.state='playing';st.pos=from;upd();
+    playScript(lines,ok=>{st.state='idle';st.pos=0;if(ok)st.plays++;upd();},from,i=>{st.pos=i;upd();});};
+  main.onclick=()=>{if(st.state==='playing'){lStop();st.state='paused';upd();}else if(st.state==='paused')play(st.pos);else play(0);};
+  back.onclick=()=>play(Math.max(0,st.pos-1));
+  again.onclick=()=>play(0);
+  upd();const row=el('div','abtns');row.append(main,back,again);box.append(row,where,info);parent.appendChild(box);return st;
 }
 function scriptView(lines,open){
   const d=el('details','script');if(open)d.open=true;d.appendChild(el('summary',null,'📜 Read what they said'));
