@@ -746,6 +746,7 @@ function reportText(){
     if(x.w)parts.push(x.w+' câu từ vựng');if(x.li)parts.push(x.li+' phần nghe');if(x.r)parts.push(x.r+' phần đọc');if(x.g)parts.push(x.g+' chủ đề ngữ pháp');if(x.p)parts.push(x.p+' lần kiểm tra phát âm');if(sp)parts.push(sp+' buổi luyện nói');if(x.l)parts.push(x.l+' màn chơi');
     if(parts.length)active++;L.push('   '+vnDate(d)+': '+(parts.length?parts.join(', '):'—'));}
   L.push('- Số ngày có học: '+active+'/7');
+  if(typeof missionStreak==='function')L.push('- Nhiệm vụ hằng ngày hoàn thành: '+Object.keys(save.missionDays||{}).length+' ngày · Chuỗi ngày hiện tại: '+missionStreak()+' ngày');
   L.push('');
   L.push('');
   L.push('8) MỤC TIÊU A2 FLYERS (theo bảng "Can Do" của Cambridge) VÀ GAME ĐANG LUYỆN GÌ');

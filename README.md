@@ -30,6 +30,8 @@ Nên dùng Chrome trên máy tính, hoặc Safari trên iPad.
 | `listen.js` | Luyện nghe Part 1–5 |
 | `read.js` | Luyện đọc và viết Part 1–7 |
 | `grammar.js` | 10 chủ đề ngữ pháp Flyers |
+| `voice.js` | Chọn giọng đọc và kiểm tra phát âm |
+| `mission.js` | Nhiệm vụ hôm nay và chuỗi ngày học |
 | `docs/co-duong-project.md` | Cách tạo Project "Cô Dương" trong ứng dụng Claude để chữa bài viết |
 | `tests/smoke.js` | Kiểm tra tự động: `node tests/smoke.js` |
 | `CLAUDE.md` | Ghi chú bàn giao cho người code tiếp |

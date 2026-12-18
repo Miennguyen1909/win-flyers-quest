@@ -157,6 +157,18 @@ function rDots(parent,n,cur,marks){const d=el('div','dots');for(let i=0;i<n;i++)
 function rFeedback(card,ok,right,why){const f=feedback(card,ok?'good':'try',ok?'✅ '+pick(PRAISE):'💡 '+pick(CHEER)+' The answer is "'+right+'".',why||null);f.id='rfb';return f;}
 function rNext(card,last,go){const nx=el('button','btn sun',last?'See my score 🏁':'Next ➜');nx.id='btnRNext';nx.onclick=go;card.appendChild(nx);nx.focus();}
 
+/* --- typing mode (Part 1 and Part 3): the child types the word, like in the real test. On by default (save.readType). --- */
+function rTyped(){return save.readType!==false;}
+function rTypeCheck(v,ans){
+  const a=norm(ans),w=norm(v).replace(/[’]/g,"'");
+  if(w===a)return {ok:true};
+  const bare=a.replace(/^(a|an|the) /,''),wb=w.replace(/^(a|an|the) /,'');
+  if(bare!==a&&w===bare)return {ok:false,msg:'Almost! Remember to copy "'+a.split(' ')[0]+'" too: '+ans+'.'};
+  if(bare===a&&wb===a)return {ok:false,msg:'Almost! There is no "a" or "an" here. Just write: '+ans+'.'};
+  if(wb!==bare&&lev(wb,bare)<=2)return {ok:false,msg:'Check your spelling. Look at the word in the box: '+ans+'.'};
+  return {ok:false,msg:null};
+}
+function rWordRef(words,example,used){const bank=el('div','bank rbank');words.forEach(w=>{const s=el('span','word',w);if(w===example||used(w))s.classList.add('usedw');bank.appendChild(s);});return bank;}
 /* --- Part 1: definitions, one at a time --- */
 function rPart1(card,P,done){
   let i=0,score=0;const marks=[],wrong=[];const used=new Set();
@@ -164,6 +176,10 @@ function rPart1(card,P,done){
     rDots(box,P.qs.length,i,marks);
     if(i===0){const ex=el('div','exbox');ex.appendChild(el('span','sub','Example'));ex.appendChild(el('p',null,P.example[0]));ex.appendChild(el('b',null,'→ '+P.example[1]));box.appendChild(ex);}
     const [def,ans]=P.qs[i];box.appendChild(el('p','prompt',(i+1)+'. '+def));
+    if(rTyped()){box.appendChild(rWordRef(P.bank,P.example[1],w=>used.has(w)));box.appendChild(el('p','sub','Copy the right words from the box. Don’t forget "a" or "an"!'));
+      rInputQ(box,null,(v,inp)=>{const r=rTypeCheck(v,ans);if(r.ok)score++;else wrong.push(def+' → '+ans);inp.classList.add(r.ok?'okc':'noc');
+        used.add(ans);marks.push(r.ok?'ok':'no');rFeedback(box,r.ok,ans,r.msg);const last=i===P.qs.length-1;rNext(box,last,()=>{if(last)done(score,P.qs.length,wrong);else{i++;draw();}});});
+      return;}
     const bank=el('div','bank rbank');
     P.bank.forEach(w=>{const b=el('button','word',w);b.type='button';b.dataset.w=w;if(w===P.example[1]||used.has(w)){b.disabled=true;b.classList.add('usedw');}
       b.onclick=()=>{bank.querySelectorAll('button').forEach(x=>x.disabled=true);const ok=w===ans;
@@ -208,6 +224,11 @@ function rPart3(card,P,done){
     marks.push(ok?'ok':'no');drawStory();rFeedback(box,ok,g.a,g.why);const last=false;rNext(box,last,()=>{i++;step();});};
   const step=()=>{card.querySelectorAll('.rq').forEach(x=>x.remove());box=el('div','rq');card.appendChild(box);drawStory();drawBox();
     rDots(box,gaps.length+1,i,marks);
+    if(i<gaps.length&&rTyped()){boxW.querySelectorAll('button').forEach(x=>x.disabled=true);
+      box.appendChild(el('p','prompt','Write the word for gap ('+(i+1)+').'));box.appendChild(el('p','sub','Choose a word from the box above and copy it carefully.'));
+      rInputQ(box,null,(v,inp)=>{const g=gaps[i];const r=rTypeCheck(v,g.a);filled[i]=r.ok;if(r.ok)score++;else wrong.push('('+(i+1)+') '+g.a);inp.classList.add(r.ok?'okc':'noc');
+        marks.push(r.ok?'ok':'no');drawStory();rFeedback(box,r.ok,g.a,(r.msg?r.msg+' ':'')+g.why);rNext(box,false,()=>{i++;step();});});
+      return;}
     if(i<gaps.length){box.appendChild(el('p','prompt','Choose a word for gap ('+(i+1)+').'));box.appendChild(el('p','sub','Tap a word in the box above.'));return;}
     boxW.querySelectorAll('button').forEach(x=>x.disabled=true);
     box.appendChild(el('p','prompt',(gaps.length+1)+'. Choose the best name for the story.'));const list=el('div','olist');
@@ -305,6 +326,8 @@ function openRead(){
   p.appendChild(el('p','sub','Practise the A2 Flyers Reading and Writing test, one question at a time. These are practice questions, not a real Cambridge test.'));
   const tip=el('div','tipcard');tip.appendChild(el('b',null,'👩‍🏫 Cô Dương:'));
   tip.appendChild(el('span',null,'Bài thi Đọc và Viết có 7 phần, làm trong 40 phút. Ở đây con làm từng câu một và biết đúng sai ngay. Con có thể làm Part 1–4 hôm nay, Part 5–7 hôm khác, mỗi buổi khoảng 20 phút. Part 7 con viết ra giấy rồi gửi ảnh cho Cô Dương chữa nhé.'));p.appendChild(tip);
+  const tw=el('label','vrow vchk typesw');const tcb=el('input');tcb.type='checkbox';tcb.id='readTypeSwitch';tcb.checked=rTyped();
+  tcb.onchange=()=>{save.readType=tcb.checked;persist();};tw.appendChild(tcb);tw.appendChild(el('span',null,'✍️ Type the answers in Part 1 and Part 3, like in the real test (untick to tap the words instead)'));p.appendChild(tw);
   READ_TESTS.forEach(T=>{const c=el('div','card testcard');c.appendChild(el('h3',null,T.icon+' '+T.name)).style.fontSize='24px';
     const fr=el('div','row');const f1=el('button','btn sun','▶ Parts 1–4 (about 20 minutes)');f1.id='btnRFull'+T.id;f1.onclick=()=>startRead(T,[1,2,3,4]);
     const f2=el('button','btn sun','▶ Parts 5–7 (about 20 minutes)');f2.id='btnRFull2'+T.id;f2.onclick=()=>startRead(T,[5,6,7]);fr.append(f1,f2);c.appendChild(fr);

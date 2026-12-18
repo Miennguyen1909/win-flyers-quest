@@ -43,6 +43,13 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1;};
     ok((await p.textContent('#listenBody')).includes('25 / 25'),'listening test '+id+' total 25/25');
     await p.click('#btnListenMenu');await p.click('#btnListenMap');
   }
+  // Reading typing mode: on by default; check the article and spelling hints, then switch it off for the tap tests below
+  await p.click('#btnRead');ok(await p.isChecked('#readTypeSwitch'),'reading typing mode is on by default');
+  await p.click('#btnRPartA1');
+  await p.fill('#rin','tent');await p.click('#btnRCheck');ok((await p.textContent('#rfb')).includes('Remember to copy "a"'),'typing mode explains a missing article');await p.click('#btnRNext');
+  await p.fill('#rin','a mechanik');await p.click('#btnRCheck');ok((await p.textContent('#rfb')).includes('Check your spelling'),'typing mode spots a spelling mistake');await p.click('#btnRNext');
+  await p.fill('#rin','A Suitcase');await p.click('#btnRCheck');ok((await p.textContent('#rfb')).includes('✅'),'typing mode accepts the right answer');
+  await p.click('#btnReadQuit');await p.uncheck('#readTypeSwitch');await p.click('#btnReadMap');
   // Reading & Writing: Test A, Parts 1-4, all answers right
   await p.click('#btnRead');await p.click('#btnRFullA');
   const rnext=async()=>p.click('#btnRNext');
@@ -114,6 +121,17 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1;};
   ok(s2.ok===6&&s2.max===7&&s2.items.find(x=>!x.ok).text==='tall','pronunciation match finds the missing word');
   if(hasSR){await p.click('#btnSpeakLab');await p.click('#btnPartA4');await p.click('#btnSpeakNext');await p.click('#btnSpeakModel');
     ok(await p.isVisible('#btnPron'),'speaking model shows the pronunciation check');await p.click('#btnSpeakQuit');await p.click('#btnSpeakMap');}
+  // Today's mission: three tasks, the grammar task opens the right topic, finishing all three starts a streak
+  await p.click('#btnMission');const mtasks=await p.evaluate(()=>planMission().tasks);
+  ok(mtasks.length===3&&mtasks[0].k==='words'&&mtasks[1].k==='grammar','mission has three tasks');
+  const allDone=await p.evaluate(()=>{const td=today();const m=planMission();
+    save.days[td]=Object.assign(save.days[td]||{},{w:12});
+    (save.grammarLog=save.grammarLog||[]).push({d:td,topic:m.tasks[1].id,score:6,max:6});
+    const t=m.tasks[2];const log={read:'readLog',listen:'listenLog'}[t.k];
+    if(log)(save[log]=save[log]||[]).push({d:td,test:'A',part:t.part,score:5,max:5});else (save.speakLog=save.speakLog||[]).push({d:td,test:'A',parts:[t.part],good:1,more:0});
+    persist();return m.tasks.every(taskDone);});
+  ok(allDone,'mission tasks are detected as done');
+  await p.click('#btnMissionMap');ok((await p.textContent('#hudStreak')).includes('1')&&(await p.textContent('#btnMission')).includes('3/3'),'finishing the mission starts the streak');
   // Report
   await p.click('#btnProgress');await p.click('#btnReport');
   const rep=await p.inputValue('#reportText');ok(rep.includes('LUYỆN NGHE')&&rep.includes('Part 5: lần gần nhất 5/5'),'parent report includes listening');

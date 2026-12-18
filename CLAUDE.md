@@ -33,6 +33,7 @@ Web tĩnh thuần, không có build, không có thư viện ngoài (chỉ dùng 
 | 4 | `listen.js` | Luyện nghe Part 1–5 (`LISTEN_TESTS`: Test A, Test B), hội thoại nhiều giọng (`playScript`). Chữ cái và thứ tự đáp án được xáo lại mỗi lần làm (`relabel`), nên `data-orig` giữ chữ cái gốc cho bài kiểm tra |
 | 5 | `read.js` | Đọc và Viết (`READ_TESTS`: Test A, Test B), mỗi bộ đủ Part 1–7. Làm từng câu một, báo đúng sai và giải thích ngay. Part 7 bé viết tay, game chỉ chép sẵn lời nhắn (đề bài và mô tả tranh) để bé dán vào Project "Cô Dương" trong ứng dụng Claude; game không gửi gì đi. Hướng dẫn tạo Project: `docs/co-duong-project.md` |
 | 7 | `voice.js` | Bảng chọn giọng (giọng tốt nhất được chấm bằng `vScore`, giọng đã chọn lưu ở `winFlyersQuest.voice`, dùng chung cho cả máy) và kiểm tra phát âm mức 1 (`pronCheck`, `pronScore`). `pronCheck` được gọi dưới câu mẫu ở phần Nói, các màn chơi và thẻ từ mới |
+| 8 | `mission.js` | Nhiệm vụ hôm nay (`planMission`, `taskDone`): mỗi ngày 3 việc (Word Power, 1 chủ đề ngữ pháp yếu nhất hoặc chưa làm, 1 phần Đọc–Viết/Nghe/Nói xoay vòng, Đọc–Viết 3 trên 5 ngày). Việc tính là xong khi nhật ký có bản ghi của hôm nay. Chuỗi ngày học (`missionStreak`) hiện ở 🔥 trên thanh trên cùng. Bọc lại `renderMap`, nên phải nạp cuối cùng |
 | 6 | `grammar.js` | Ngữ pháp (`GRAMMAR`): 10 chủ đề gom từ danh sách ngữ pháp Flyers, mỗi chủ đề có lời giải thích, ví dụ và 6 câu. Dùng lại `rDots`, `rFeedback` của `read.js`, nên phải nạp sau `read.js` |
 
 - Thêm màn hình mới: thêm `<section id="screen-xxx">`, thêm `'xxx'` vào mảng trong hàm `show()`, và thêm nút trên bản đồ.
@@ -41,7 +42,7 @@ Web tĩnh thuần, không có build, không có thư viện ngoài (chỉ dùng 
 ### Dữ liệu lưu (localStorage)
 
 - Khóa `winFlyersQuest.profiles`: danh sách bé `{list:[{id,name,av}], current}`. Nếu chưa có, mặc định chỉ có Win (`id: 'win'`).
-- Tiến độ của **Win** nằm ở khóa gốc `winFlyersQuest.v1`. Bé khác dùng khóa `winFlyersQuest.v1.p.<id>`. Đổi bé thì trang tải lại. Hồ sơ Win không xóa được. Khóa của mỗi bé chứa: `best` (điểm từng màn), `badges`, `speak`, `speakLog`, `words` (`{b: hộp 1–5, due, r: số lần đúng, x: số lần sai}`), `newDay`, `days` (nhật ký theo ngày: `w` từ vựng, `l` màn chơi, `li` phần nghe, `r` phần đọc, `g` ngữ pháp, `p` kiểm tra phát âm), `listenLog`, `readLog`, `grammarLog`, `pronLog`, `pronMiss` (từ máy hay nghe chưa rõ).
+- Tiến độ của **Win** nằm ở khóa gốc `winFlyersQuest.v1`. Bé khác dùng khóa `winFlyersQuest.v1.p.<id>`. Đổi bé thì trang tải lại. Hồ sơ Win không xóa được. Khóa của mỗi bé chứa: `best` (điểm từng màn), `badges`, `speak`, `speakLog`, `words` (`{b: hộp 1–5, due, r: số lần đúng, x: số lần sai}`), `newDay`, `days` (nhật ký theo ngày: `w` từ vựng, `l` màn chơi, `li` phần nghe, `r` phần đọc, `g` ngữ pháp, `p` kiểm tra phát âm), `listenLog`, `readLog`, `grammarLog`, `pronLog`, `pronMiss` (từ máy hay nghe chưa rõ), `mission` (`{d, tasks}`: kế hoạch của hôm nay), `missionDays` (các ngày đã xong nhiệm vụ), `readType` (Part 1 và Part 3 phần Đọc: `true`/không có = gõ đáp án, `false` = bấm chọn).
 - Khóa `<khóa của bé>.slow`: lựa chọn giọng chậm.
 - Luôn dùng `PLAYER` khi cần tên bé, không ghi cứng "Win".
 - **Không đổi tên khóa hay xóa trường cũ**, nếu không bé sẽ mất tiến độ. Trường mới thì thêm vào, kèm giá trị mặc định.
@@ -66,7 +67,7 @@ Web tĩnh thuần, không có build, không có thư viện ngoài (chỉ dùng 
 node tests/smoke.js
 ```
 
-Bài kiểm tra mở game trên localhost với micro giả lập, đi qua tất cả màn hình, làm đúng 25/25 câu Nghe của từng bộ đề (đáp án nằm trong `KEYS`), làm đúng toàn bộ câu Đọc Part 1–6 của Test A và Test B, thử nút chép lời nhắn Part 7, làm đúng cả 60 câu ngữ pháp, kiểm tra báo cáo, rồi thêm, chuyển và xóa một hồ sơ bé khác để chắc chắn tiến độ của Win không đổi. Khi thêm một bộ đề Nghe, nhớ thêm đáp án của bộ đó vào `KEYS`. Khi thêm một bộ đề Đọc, thêm một khối kiểm tra giống khối "Test B". Mọi dòng phải là `PASS`. Khi thêm tính năng, bổ sung bước kiểm tra tương ứng vào file này.
+Bài kiểm tra mở game trên localhost với micro giả lập, đi qua tất cả màn hình, làm đúng 25/25 câu Nghe của từng bộ đề (đáp án nằm trong `KEYS`), làm đúng toàn bộ câu Đọc Part 1–6 của Test A và Test B, thử chế độ gõ đáp án (nhắc thiếu "a/an", sai chính tả), thử nút chép lời nhắn Part 7, làm đúng cả 60 câu ngữ pháp, kiểm tra báo cáo, kiểm tra Nhiệm vụ hôm nay và chuỗi ngày, rồi thêm, chuyển và xóa một hồ sơ bé khác để chắc chắn tiến độ của Win không đổi. Khi thêm một bộ đề Nghe, nhớ thêm đáp án của bộ đó vào `KEYS`. Khi thêm một bộ đề Đọc, thêm một khối kiểm tra giống khối "Test B". Mọi dòng phải là `PASS`. Khi thêm tính năng, bổ sung bước kiểm tra tương ứng vào file này.
 
 Môi trường cloud không mở được `*.github.io`, nên sau khi push hãy nhờ phụ huynh kiểm tra trên máy thật, nhất là iPad.
 
