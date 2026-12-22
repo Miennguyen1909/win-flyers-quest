@@ -23,7 +23,7 @@ Gia sư tiếng Anh dạng trò chơi cho bé Win (lớp 5, khoảng 10–11 tu�
 
 ## 3. Cấu trúc code
 
-Web tĩnh thuần, không có build, không có thư viện ngoài (chỉ dùng Google Fonts). Các file JS dùng chung biến toàn cục và **phải nạp đúng thứ tự** trong `index.html`:
+Web tĩnh thuần, không có build, không có thư viện ngoài (chỉ dùng Google Fonts, riêng bản thử câu cá 3D dùng Three.js để sẵn trong `vendor/`). Các file JS dùng chung biến toàn cục và **phải nạp đúng thứ tự** trong `index.html`:
 
 | Thứ tự | File | Nội dung |
 |---|---|---|
@@ -35,6 +35,7 @@ Web tĩnh thuần, không có build, không có thư viện ngoài (chỉ dùng 
 | 7 | `voice.js` | Bảng chọn giọng (giọng tốt nhất được chấm bằng `vScore`, giọng đã chọn lưu ở `winFlyersQuest.voice`, dùng chung cho cả máy) và kiểm tra phát âm mức 1 (`pronCheck`, `pronScore`). `pronCheck` được gọi dưới câu mẫu ở phần Nói, các màn chơi và thẻ từ mới |
 | 8 | `mission.js` | Nhiệm vụ hôm nay (`planMission`, `taskDone`): mỗi ngày 3 việc (Word Power, 1 chủ đề ngữ pháp yếu nhất hoặc chưa làm, 1 phần Đọc–Viết/Nghe/Nói xoay vòng, Đọc–Viết 3 trên 5 ngày). Việc tính là xong khi nhật ký có bản ghi của hôm nay. Chuỗi ngày học (`missionStreak`) hiện ở 🔥 trên thanh trên cùng. Bọc lại `renderMap`, nên phải nạp cuối cùng |
 | 7b | `fishing.js` | Trò câu cá (giải trí): 5 vùng (`F_PLACES`, 30 loài), 5 cần câu (`F_RODS`, mỗi cần mở một vùng), tiền may mắn (`F_MONEY`, 15% mỗi lần câu, 28% khi có mồi may mắn), chợ cá, sách cá. Tiền chỉ là tiền trong game. Trả lời đúng một câu từ vựng được 3 mồi may mắn; câu hỏi này không tính vào lịch ôn từ hay nhiệm vụ. Hình vẽ bằng canvas (`drawCatch`, `fBoat`). `fsave()` luôn trả về cùng một object. Nạp trước `mission.js` |
+| 7c | `fishing3d.js` | Bản thử hình 3D của trò câu cá, **chỉ bật khi địa chỉ có `?3d`** (hoặc `window.FISH3D=true`). Chỉ thay phần hình: `fDraw()` gọi `FISH_3D_VIEW.draw()`, luật chơi và dữ liệu vẫn ở `fishing.js`. Không có WebGL thì tự về 2D. Máy chậm thì tự giảm độ nét. Mở được 3D thì mới tải `vendor/three.min.js` (Three.js r188, giấy phép MIT, khoảng 150 KB khi nén, chỉ gồm các phần đang dùng: cần thêm phần mới thì phải đóng gói lại bằng esbuild). Kiểm tra bằng hàm `fishing3d` trong `smoke.js` |
 | 6 | `grammar.js` | Ngữ pháp (`GRAMMAR`): 10 chủ đề gom từ danh sách ngữ pháp Flyers, mỗi chủ đề có lời giải thích, ví dụ và 6 câu. Dùng lại `rDots`, `rFeedback` của `read.js`, nên phải nạp sau `read.js` |
 
 - Thêm màn hình mới: thêm `<section id="screen-xxx">`, thêm `'xxx'` vào mảng trong hàm `show()`, và thêm nút trên bản đồ.

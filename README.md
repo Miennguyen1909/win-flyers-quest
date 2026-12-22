@@ -32,6 +32,7 @@ Nên dùng Chrome trên máy tính, hoặc Safari trên iPad.
 | `grammar.js` | 10 chủ đề ngữ pháp Flyers |
 | `voice.js` | Chọn giọng đọc và kiểm tra phát âm |
 | `fishing.js` | Trò câu cá: 5 vùng, 30 loài, chợ cá, cửa hàng cần câu |
+| `fishing3d.js`, `vendor/three.min.js` | Bản thử câu cá 3D (thêm `?3d` vào địa chỉ), dùng thư viện Three.js (MIT) |
 | `mission.js` | Nhiệm vụ hôm nay và chuỗi ngày học |
 | `docs/co-duong-project.md` | Cách tạo Project "Cô Dương" trong ứng dụng Claude để chữa bài viết |
 | `tests/smoke.js` | Kiểm tra tự động: `node tests/smoke.js` |

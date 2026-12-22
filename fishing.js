@@ -220,7 +220,7 @@ function fRodDraw(c,rod,hx,hy,tx,ty,bend){ // hand -> tip
   const r=seg(.12);c.fillStyle='#e8eef7';c.strokeStyle='#22304f';c.lineWidth=2;c.beginPath();c.arc(r[0]+2,r[1]+10,8,0,7);c.fill();c.stroke();c.beginPath();c.arc(r[0]+2,r[1]+10,2.5,0,7);c.stroke();
 }
 function fDraw(){
-  const cv=$('fishCanvas');if(!cv)return;const box=cv.clientWidth||600,cssH=cv.clientHeight||F_H,k=cssH/F_H,W=box/k,dpr=Math.min(2,window.devicePixelRatio||1);
+  const cv=$('fishCanvas');if(!cv)return;if(window.FISH_3D_VIEW&&FISH_3D_VIEW.draw(cv))return;const box=cv.clientWidth||600,cssH=cv.clientHeight||F_H,k=cssH/F_H,W=box/k,dpr=Math.min(2,window.devicePixelRatio||1);
   const pw=Math.round(box*dpr),ph=Math.round(cssH*dpr);if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph;}
   const c=cv.getContext('2d');c.setTransform(k*dpr,0,0,k*dpr,0,0);
   const P=fPlace(),t=F.calm?0:F.clock,rod=fRod();

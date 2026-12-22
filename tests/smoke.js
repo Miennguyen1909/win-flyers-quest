@@ -34,10 +34,21 @@ async function fishing(b,errs){
   ok(odds.m>.11&&odds.m<.19&&odds.o>odds.m&&odds.ids.length===1&&odds.ids[0]===1,'money odds are right and fish belong to the place '+JSON.stringify(odds));
   await p.click('#btnFishBack');await p.click('#btnFishMap');ok(await p.isVisible('#map'),'fishing returns to the map');
 }
+// The 3D fishing trial (?3d): every place is drawn with WebGL without errors, one fish is shown, and without ?3d nothing is loaded
+async function fishing3d(b,errs){
+  const p=await (await b.newContext({viewport:{width:700,height:600}})).newPage();p.on('pageerror',e=>errs.push('3d: '+e.message));
+  const got=[];p.on('request',q=>got.push(q.url()));
+  await p.goto('http://localhost:8765/');ok(!got.some(u=>u.includes('three'))&&await p.evaluate(()=>FISH_3D_VIEW.state==='off'),'3D is off and not downloaded without ?3d');
+  await p.goto('http://localhost:8765/?3d');await p.click('#btnFishing');await p.waitForFunction(()=>FISH_3D_VIEW.info&&FISH_3D_VIEW.info.render.triangles>0);
+  const r=await p.evaluate(async()=>{const wait=()=>new Promise(d=>setTimeout(d,250));fsave().rods=F_RODS.map(x=>x.id);const seen=[];
+    for(const P of F_PLACES){save.fish.place=P.id;openFishing();for(const f of P.fish.concat(F_MONEY)){F.c=f.v.length?{money:f,v:1}:{fish:f,kg:1,v:1};fPhase('reel');F.next=99;fDraw();fPhase('up');fDraw();}await wait();seen.push([P.id,FISH_3D_VIEW.state,FISH_3D_VIEW.info.render.calls,!!$('fish3d')]);}return seen;});
+  ok(r.length===5&&r.every(x=>x[1]==='ready'&&x[2]>20&&x[3]),'3D draws all five places and all 30 fish '+JSON.stringify(r));
+}
 (async()=>{
   const b=await chromium.launch({args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream']});
   const ctx=await b.newContext();await ctx.grantPermissions(['microphone']);const p=await ctx.newPage();
   const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  const run3d=fishing3d(b,errs).catch(e=>ok(false,'3D checks finished: '+e.message));
   const fishRun=fishing(b,errs).catch(e=>ok(false,'fishing checks finished: '+e.message));
   await p.goto('http://localhost:8765/');
   // Levels
@@ -183,7 +194,7 @@ async function fishing(b,errs){
   await p.click('#btnProfile');const mid=await p.evaluate(()=>PROFILES.list.find(x=>x.name==='Mai').id);
   await p.click('#profdel-'+mid);await p.click('#btnRemoveYes');
   ok(await p.evaluate(m=>!PROFILES.list.some(x=>x.id===m)&&localStorage.getItem('winFlyersQuest.v1.p.'+m)===null,mid),'a profile can be removed');
-  await fishRun;
+  await fishRun;await run3d;
   ok(errs.length===0,'no page errors '+JSON.stringify(errs));
   await b.close();srv.close();
 })();

@@ -272,6 +272,7 @@ textarea.report{min-height:440px;font:14px/1.5 ui-monospace,Menlo,Consolas,monos
 .fplace b{font-size:14px}.fplace.sel{border-color:var(--sea);background:#dff6f7}.fplace.lock{background:#e6ebf3;color:var(--ink-soft)}
 .fstage{position:relative;height:460px;border-radius:24px;overflow:hidden;border:4px solid #fff;box-shadow:0 8px 0 var(--line);background:#2cc6cf}
 .fstage canvas#fishCanvas{display:block;width:100%;height:100%}
+.fstage canvas#fish3d{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}.fstage.d3 .fcard{margin-right:14px}
 .fmsg{position:absolute;top:10px;right:10px;max-width:46%;background:rgba(255,255,255,.93);border-radius:14px;padding:6px 12px;font-weight:800;font-size:16px;line-height:1.3}
 .fmsg:empty{display:none}
 .flow{position:absolute;left:12px;right:12px;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
@@ -284,7 +285,7 @@ textarea.report{min-height:440px;font:14px/1.5 ui-monospace,Menlo,Consolas,monos
 .ftag{border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px;background:#e6ebf3}.ftag.r3{background:var(--leaf-soft);color:var(--leaf-dark)}.ftag.r4{background:#e7e9fb;color:var(--night)}.ftag.r5{background:var(--sun)}
 .fgrid{grid-template-columns:repeat(3,1fr)}@media (max-width:560px){.fgrid{grid-template-columns:repeat(2,1fr)}}
 .fbook{display:flex;flex-direction:column;align-items:center;gap:2px}
-@media (max-width:560px){.fstage{height:400px}.fplace b{font-size:12px}.fmsg{font-size:14px;max-width:44%}.fcard h2{font-size:23px}}
+@media (max-width:560px){.fstage{height:400px}.fplace b{font-size:12px}.fmsg{font-size:14px;max-width:44%}.fstage.d3 .fcard{margin-right:auto}.fcard h2{font-size:23px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -720,6 +721,7 @@ renderMap();
 <script src="grammar.js"></script>
 <script src="voice.js"></script>
 <script src="fishing.js"></script>
+<script src="fishing3d.js"></script>
 <script src="mission.js"></script>
 
 </body></html>
