@@ -32,7 +32,16 @@ async function fishing(b,errs){
   await p.click('#btnFishBook');ok((await p.textContent('#fishBody h2')).includes('1/30'),'fish book counts the kinds');
   const odds=await p.evaluate(()=>{let m=0,o=0;const ids=new Set();for(let i=0;i<4000;i++){const c=fRoll(false);if(c.money)m++;else ids.add(c.fish.place);if(fRoll(true).money)o++;}return {m:m/4000,o:o/4000,ids:[...ids]};});
   ok(odds.m>.11&&odds.m<.19&&odds.o>odds.m&&odds.ids.length===1&&odds.ids[0]===1,'money odds are right and fish belong to the place '+JSON.stringify(odds));
-  await p.click('#btnFishBack');await p.click('#btnFishMap');ok(await p.isVisible('#map'),'fishing returns to the map');
+  // Sounds: every event was heard, the output is real and not too loud, and the sound button stops everything
+  const heard=await p.evaluate(()=>[...new Set(FSND.heard)]);
+  ok(['cast','splash','bite','reel','up','coins','snap','buy','good'].every(x=>heard.includes(x)),'fishing sounds play '+heard.join(' '));
+  await p.click('#btnFishBack');
+  const loud=await p.evaluate(async()=>{const a=FSND.tap.context.createAnalyser();a.fftSize=2048;FSND.tap.connect(a);const d=new Float32Array(2048);let m=0;FSND.play('splash');FSND.play('up');for(let i=0;i<25;i++){await new Promise(r=>setTimeout(r,20));a.getFloatTimeDomainData(d);for(const v of d)m=Math.max(m,Math.abs(v));}return m;});
+  ok(loud>.02&&loud<1,'fishing sound level is fine '+loud.toFixed(2));
+  await p.click('#btnFishSound');const n0=await p.evaluate(()=>{const n=FSND.heard.length;FSND.play('coins');return FSND.heard.length-n;});await p.waitForTimeout(150);
+  ok(n0===0&&await p.evaluate(()=>FSND.level==='suspended'&&save.fish.mute===true),'the sound button turns every fishing sound off');
+  await p.click('#btnFishSound');await p.waitForTimeout(150);ok(await p.evaluate(()=>FSND.level==='running'),'the sound can be turned on again');
+  await p.click('#btnFishMap');ok(await p.isVisible('#map'),'fishing returns to the map');
 }
 // The 3D fishing trial (?3d): every place is drawn with WebGL without errors, one fish is shown, and without ?3d nothing is loaded
 async function fishing3d(b,errs){

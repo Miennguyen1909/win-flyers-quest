@@ -55,7 +55,7 @@ const F_MONEY=[{id:'coins',k:'coins',name:'some coins',vi:'vài đồng xu',c:'#
   {id:'chest',k:'chest',name:'a treasure chest',vi:'một rương kho báu',c:'#9a5a26',v:[150,300],p:10}];
 
 /* --- saved data --- */
-function fsave(){const d={coins:0,rods:['wood'],rod:'wood',place:'river',bag:[],book:{},big:{},lucky:0};
+function fsave(){const d={coins:0,rods:['wood'],rod:'wood',place:'river',bag:[],book:{},big:{},lucky:0,mute:false};
   
   const s=save.fish=save.fish||{};for(const k in d)if(s[k]===undefined)s[k]=d[k];return s;} // always the same object: open screens keep a link to it
 function fRod(){return F_RODS.find(r=>r.id===fsave().rod)||F_RODS[0];}
@@ -87,13 +87,15 @@ function fBuy(id){const s=fsave(),r=F_RODS.find(x=>x.id===id);if(!r||s.rods.incl
 
 /* --- drawing the animals: centred on 0,0, looking right, about 100 units long. sil = one flat colour (a shadow) --- */
 function drawCatch(c,f,len,sil,t){
+  const k=f.k||'fish',k0=k!=='fish';
   t=t||0;const col=x=>sil||x,ink=col('#22304f');
   c.save();c.scale(len/100,len/100);c.lineWidth=2;c.lineJoin=c.lineCap='round';c.strokeStyle=ink;
   const fill=(x,line)=>{c.fillStyle=col(x);c.fill();if(line!==false)c.stroke();};
   const oval=(x,y,a,b,cl,line)=>{c.beginPath();c.ellipse(x,y,a,b,0,0,7);fill(cl,line);};
-  const eye=(x,y,r)=>{if(sil)return;oval(x,y,r,r,'#fff');oval(x+r*.25,y,r*.5,r*.5,'#111a33',false);};
+  const cute=window.FISH_3D_VIEW&&FISH_3D_VIEW.on&&FISH_3D_VIEW.state!=='failed'; // the 3D game uses big shiny eyes and pink cheeks
+  const eye=(x,y,r)=>{if(sil)return;if(cute&&!k0){r=Math.min(r*1.75,(f.h||30)*.5);x-=4;c.fillStyle='rgba(255,120,150,.6)';c.beginPath();c.ellipse(x+1,y+r*1.35,r*.7,r*.4,0,0,7);c.fill();
+      oval(x,y,r,r*1.12,'#1c2444',false);oval(x,y+r*.55,r*.6,r*.4,'#5a7bd8',false);oval(x+r*.3,y-r*.4,r*.36,r*.36,'#fff',false);oval(x-r*.35,y+r*.2,r*.17,r*.17,'#fff',false);return;}oval(x,y,r,r,'#fff');oval(x+r*.25,y,r*.5,r*.5,'#111a33',false);};
   const smile=(x,y,r)=>{if(sil)return;c.beginPath();c.arc(x,y,r,.3,2.8);c.stroke();};
-  const k=f.k||'fish';
   if(k==='eel'){
     const path=()=>{c.beginPath();for(let x=-48;x<=38;x+=4){const y=Math.sin(x/11+t*4)*9*(1-(x+48)/140);x===-48?c.moveTo(x,y):c.lineTo(x,y);}};
     path();c.lineWidth=17;c.stroke();path();c.lineWidth=13;c.strokeStyle=col(f.c);c.stroke();
@@ -154,6 +156,53 @@ function drawCatch(c,f,len,sil,t){
 }
 function fPic(f,w,h,sil){const cv=document.createElement('canvas');cv.width=w*2;cv.height=h*2;cv.style.width=w+'px';cv.style.height=h+'px';cv.setAttribute('aria-hidden','true');
   const c=cv.getContext('2d');c.scale(2,2);c.translate(w*.47,h/2);drawCatch(c,f,Math.min(w*.72,h*1.15),sil);return cv;}
+
+/* --- sounds: made in code with Web Audio, no files. A browser only allows sound after a tap, so the first tap wakes it up.
+   The sounds stay quiet and short, so the child can still hear the English words. --- */
+const FSND=(()=>{
+  let A=null,out=null,noise=null,amb=null,want=null;const heard=[];
+  const quiet=()=>!!fsave().mute;
+  function wake(){
+    if(quiet()||$('screen-fish').hidden||document.hidden)return;
+    try{if(!A){A=new (window.AudioContext||window.webkitAudioContext)();out=A.createGain();out.gain.value=.8;const c=A.createDynamicsCompressor();out.connect(c);c.connect(A.destination);
+        noise=A.createBuffer(1,A.sampleRate*2,A.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+      if(A.state!=='running')A.resume().catch(()=>{});if(want&&!amb)water(want);}catch(e){A=null;}
+  }
+  const live=()=>A&&!quiet()&&A.state==='running';
+  /* one note: f -> f2 (Hz), at = seconds from now, d = length */
+  function note(f,at,d,vol,type,f2){const t=A.currentTime+at,o=A.createOscillator(),g=A.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.02);}
+  /* a breath of noise: water, wind, a rope */
+  function hiss(at,d,vol,f,f2,kind){const t=A.currentTime+at,n=A.createBufferSource(),q=A.createBiquadFilter(),g=A.createGain();n.buffer=noise;n.loop=true;q.type=kind||'bandpass';q.Q.value=.8;q.frequency.setValueAtTime(f,t);q.frequency.exponentialRampToValueAtTime(f2,t+d);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+d*.15);g.gain.exponentialRampToValueAtTime(.0001,t+d);n.connect(q);q.connect(g);g.connect(out);n.start(t,Math.random());n.stop(t+d+.02);}
+  const tune=(fs,step,vol,type)=>fs.forEach((f,i)=>note(f,i*step,step*2.4,vol,type||'triangle'));
+  const S={
+    cast(){hiss(0,.4,.3,500,2600);},
+    splash(){hiss(0,.45,.4,1800,350);note(420,.03,.14,.14,'sine',900);note(520,.16,.12,.1,'sine',1100);},
+    bite(){note(880,0,.11,.24,'square',1000);note(1175,.13,.18,.24,'square',1250);},
+    reel(){note(1500+Math.random()*250,0,.03,.07,'square');},
+    warn(){note(640,0,.09,.13,'square');},
+    snap(){hiss(0,.09,.5,3200,900,'highpass');note(420,.06,.45,.22,'triangle',110);},
+    away(){note(520,0,.18,.18,'triangle',400);note(390,.2,.35,.18,'triangle',250);},
+    up(){hiss(0,.5,.45,900,2600);tune([523,659,784,1047],.1,.24);},
+    legend(){tune([784,988,1175,1568,1175,1568,2093],.11,.2);},
+    coins(){[0,.07,.15,.24,.34].forEach((t,i)=>{note(1900+i*160,t,.2,.13,'sine');note(2850+i*240,t,.12,.06,'sine');});},
+    buy(){tune([523,784,1047],.09,.22);},
+    good(){tune([659,988],.11,.22);},
+    no(){note(300,0,.22,.14,'triangle',220);},
+    bird(){const f=2300+Math.random()*900;[0,.13,.26].slice(0,2+Math.random()*2|0).forEach(t=>note(f,t,.09,.05,'sine',f*1.35));},
+    gull(){[0,.3].forEach(t=>note(1250,t,.24,.045,'triangle',780));},
+    ice(){tune([1568,2093,2637].sort(()=>Math.random()-.5).slice(0,2),.18,.045,'sine');}};
+  function water(place){const n=A.createBufferSource(),q=A.createBiquadFilter(),g=A.createGain(),l=A.createOscillator(),k=A.createGain(),big=place==='ocean'||place==='coral';n.buffer=noise;n.loop=true;q.type=place==='ice'?'bandpass':'lowpass';q.frequency.value=place==='ice'?620:big?520:760;
+    g.gain.value=.06;l.frequency.value=big?.13:.24;k.gain.value=.035;l.connect(k);k.connect(g.gain);n.connect(q);q.connect(g);g.connect(out);n.start();l.start();amb={n,l,g};}
+  function still(){if(amb){try{amb.n.stop();amb.l.stop();amb.g.disconnect();}catch(e){}amb=null;}}
+  ['pointerup','click','keydown'].forEach(n=>document.addEventListener(n,wake));
+  document.addEventListener('visibilitychange',()=>{if(!A)return;if(document.hidden)A.suspend().catch(()=>{});else wake();});
+  return {heard,wake,get level(){return A&&A.state;},get tap(){return out;},
+    play(name){try{if(!live())return;S[name]();heard.push(name);if(heard.length>200)heard.shift();}catch(e){}},
+    place(id){if(id===want&&amb)return;want=id;try{still();if(id&&live())water(id);}catch(e){}},
+    mute(on){fsave().mute=on;persist();if(on)try{still();if(A)A.suspend().catch(()=>{});}catch(e){}else wake();}};
+})();
 
 /* --- the scene --- */
 let F=null; // {ph: phase, t: seconds in the phase, hold, ten: tension 0-100, prog: 0-100, c: the catch, ...}
@@ -259,7 +308,8 @@ function fDraw(){
 const F_TEXT={idle:['🎣 Cast!','Press the button to throw your line.'],cast:['🎣 …','Here it goes!'],wait:['⏳ Wait…','Wait for a bite. Watch the red ball!'],bite:['❗ PULL!','A bite! Press and hold now!'],
   reel:['💪 Hold to pull','Hold to pull. Let go when the bar is red!'],up:['🎉','You’ve got it!'],show:['🎣 Cast again','']};
 function fMsg(t){const m=$('fishMsg');if(m&&m.textContent!==t)m.textContent=t;}
-function fPhase(ph,msg){F.ph=ph;F.t=0;const b=$('fishBtn');if(!b)return;b.textContent=F_TEXT[ph][0];b.classList.toggle('on',ph==='bite'||ph==='reel');b.classList.toggle('sun',!(ph==='bite'||ph==='reel'));b.hidden=ph==='show';fMsg(msg||F_TEXT[ph][1]);$('fishBars').hidden=ph!=='reel';}
+const F_PHASE_SND={cast:'cast',wait:'splash',bite:'bite',up:'up'};
+function fPhase(ph,msg){F.ph=ph;F.t=0;if(F_PHASE_SND[ph])FSND.play(F_PHASE_SND[ph]);const b=$('fishBtn');if(!b)return;b.textContent=F_TEXT[ph][0];b.classList.toggle('on',ph==='bite'||ph==='reel');b.classList.toggle('sun',!(ph==='bite'||ph==='reel'));b.hidden=ph==='show';fMsg(msg||F_TEXT[ph][1]);$('fishBars').hidden=ph!=='reel';}
 function fCast(){
   const s=fsave();const card=$('fishCard');card.hidden=true;card.textContent='';
   if(s.bag.length>=F_BAG){fPhase('idle','Your bag is full! Go to the market and sell some fish.');return;}
@@ -274,9 +324,11 @@ function fPress(){
 function fRelease(){if(F)F.hold=false;}
 function fStep(dt){
   F.clock+=dt;F.t+=dt;
+  if(F.clock>F.bird){F.bird=F.clock+4+Math.random()*7;const p=fPlace().id;if(F.ph!=='show')FSND.play(p==='ice'?'ice':p==='coral'||p==='ocean'?'gull':'bird');}
+  if(F.ph==='reel'&&F.clock>F.tick){if(F.ten>72){FSND.play('warn');F.tick=F.clock+.2;}else if(F.hold){FSND.play('reel');F.tick=F.clock+.085;}}
   if(F.ph==='cast'&&F.t>1)fPhase('wait');
   else if(F.ph==='wait'&&F.t>F.wait)fPhase('bite');
-  else if(F.ph==='bite'&&F.t>2){F.c=null;fPhase('idle','Oh no, it swam away! Be quicker next time.');}
+  else if(F.ph==='bite'&&F.t>2){F.c=null;FSND.play('away');fPhase('idle','Oh no, it swam away! Be quicker next time.');}
   else if(F.ph==='reel'){
     const hard=F.c.fish?(1+F.c.fish.place*.14+F.c.fish.rare*.1)/fRod().power:.8;
     if(F.t>F.next){F.fight=!F.fight;F.next=F.t+(F.fight?.7+Math.random()*.5:1.1+Math.random()*1.2);}
@@ -284,12 +336,12 @@ function fStep(dt){
     F.ten=Math.max(0,F.ten);F.prog=Math.max(0,F.prog);
     $('fishTen').style.width=Math.min(100,F.ten)+'%';$('fishTen').style.background=F.ten>72?'var(--coral)':F.ten>45?'var(--sun)':'var(--leaf)';$('fishProg').style.width=Math.min(100,F.prog)+'%';
     fMsg(F.ten>72?'Let go! The line is going to break!':F.fight?'It’s a strong one! Be careful!':F_TEXT.reel[1]);
-    if(F.ten>=100){F.c=null;fPhase('idle','Snap! The line broke. Try again!');}
+    if(F.ten>=100){F.c=null;FSND.play('snap');fPhase('idle','Snap! The line broke. Try again!');}
     else if(F.prog>=100)fPhase('up');
   }else if(F.ph==='up'&&F.t>.8)fShowCatch();
 }
 function fLoop(now){
-  if(!F||$('screen-fish').hidden||!$('fishCanvas')){fRaf=0;F=null;return;}
+  if(!F||$('screen-fish').hidden||!$('fishCanvas')){fRaf=0;F=null;FSND.place(null);return;}
   const dt=Math.min(.05,Math.max(0,(now-(F.last||now))/1000));F.last=now;fStep(dt);fDraw();fRaf=requestAnimationFrame(fLoop);
 }
 function fShowCatch(){
@@ -302,13 +354,14 @@ function fShowCatch(){
   if(r.badge){card.appendChild(el('b',null,'🏅 New badge: '+r.badge.name));renderHud();}
   const row=el('div','row');row.style.justifyContent='center';addSay(row,f.name);
   const b=el('button','btn sun small','🎣 Cast again');b.id='btnFishAgain';b.onclick=()=>{F.c=null;$('fishBtn').hidden=false;fCast();$('fishBtn').focus({preventScroll:true});};row.appendChild(b);card.appendChild(row);
-  b.focus({preventScroll:true});say(f.name);if(c.money||r.isNew&&f.rare>=4)confetti();
+  b.focus({preventScroll:true});say(f.name);if(c.money)FSND.play('coins');else if(f.rare>=4)FSND.play('legend');if(c.money||r.isNew&&f.rare>=4)confetti();
 }
 
 /* --- screens --- */
 function fChips(){const s=fsave();if($('fishCoins'))$('fishCoins').textContent='💰 '+s.coins;if($('btnFishMarket'))$('btnFishMarket').textContent='🏪 Market ('+s.bag.length+'/'+F_BAG+')';
   if($('btnFishLucky'))$('btnFishLucky').textContent=s.lucky?'🍀 Lucky bait: '+s.lucky:'🍀 Get lucky bait';}
 function fHead(p,title,back){const h=el('div','playhead');h.appendChild(el('h2',null,title));const st=el('div','stats');const c=el('span','chip');c.id='fishCoins';st.appendChild(c);
+  const m=el('button','chip');m.id='btnFishSound';m.type='button';const mt=()=>{const q=fsave().mute;m.textContent=q?'🔇 Sound off':'🔊 Sound on';m.setAttribute('aria-pressed',String(!q));};mt();m.onclick=()=>{FSND.mute(!fsave().mute);mt();};st.appendChild(m);
   const b=el('button','btn ghost small',back?'⛵ Back to the boat':'🗺️ Map');b.id=back?'btnFishBack':'btnFishMap';b.onclick=back?openFishing:()=>{F=null;show('map');renderMap();};st.appendChild(b);h.appendChild(st);p.appendChild(h);}
 function fBody(){const p=$('fishBody');p.textContent='';F=null;return p;}
 function openFishing(){
@@ -327,13 +380,13 @@ function openFishing(){
   b.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)fPress();}};b.onkeyup=fRelease;
   const row=el('div','row');row.style.justifyContent='center';[['btnFishMarket','',openMarket,''],['btnFishShop','🛒 Rod shop',openRods,''],['btnFishBook','📖 Fish book',openBook,''],['btnFishLucky','',openLucky,' sun']].forEach(o=>{const x=el('button','btn small'+o[3],o[1]);x.id=o[0];x.onclick=o[2];row.appendChild(x);});p.appendChild(row);
   const tip=el('div','tipcard');tip.appendChild(el('b',null,'👩‍🏫 Cô Dương:'));tip.appendChild(el('span',null,'Bấm Cast để thả câu. Thấy dấu ! thì bấm và giữ nút để kéo. Thanh Line chuyển đỏ thì thả tay ra, không là đứt dây. Bán cá ở Market lấy tiền mua cần câu mới, mỗi cần mới mở thêm một vùng biển. Trả lời đúng một câu từ vựng để có mồi may mắn 🍀.'));p.appendChild(tip);
-  F={ph:'idle',t:0,clock:Math.random()*20,hold:false,ten:0,prog:0,c:null,calm:fCalm(),
+  const c0=Math.random()*20;F={ph:'idle',t:0,clock:c0,bird:c0+1.5,tick:0,hold:false,ten:0,prog:0,c:null,calm:fCalm(),
     swim:P.fish.slice(0,5).map((f,i)=>({f,x:Math.random()*1.3,y:268+i*32,len:34+i*4,sp:(i%2?-1:1)*(.025+Math.random()*.03)}))};
-  show('fish');fPhase('idle');fChips();if(!fRaf)fRaf=requestAnimationFrame(fLoop);
+  show('fish');fPhase('idle');fChips();FSND.place(P.id);if(!fRaf)fRaf=requestAnimationFrame(fLoop);
 }
 function openMarket(sold){
   const s=fsave(),p=fBody();fHead(p,'🏪 Fish market',true);
-  if(typeof sold==='number'){const f=feedback(p,'good','💰 +'+sold,'Thank you! Your fish are lovely and fresh.');f.id='fishSold';}
+  if(typeof sold==='number'){FSND.play('coins');const f=feedback(p,'good','💰 +'+sold,'Thank you! Your fish are lovely and fresh.');f.id='fishSold';}
   const c=el('div','card');
   if(!s.bag.length)c.appendChild(el('p','sub','Your bag is empty. Go and catch some fish!'));
   else{const all=el('button','btn sun','Sell all '+s.bag.length+' for 💰 '+s.bag.reduce((a,b)=>a+b.v,0));all.id='btnSellAll';all.onclick=()=>openMarket(fSell());c.appendChild(all);
@@ -345,7 +398,7 @@ function openRods(){
   F_RODS.forEach((r,i)=>{const own=s.rods.includes(r.id),row=el('div','lvrow');const cv=document.createElement('canvas');cv.width=180;cv.height=120;cv.style.width='90px';cv.style.height='60px';const g=cv.getContext('2d');g.scale(2,2);fRodDraw(g,r,8,42,82,10,0);row.appendChild(cv);
     const n=el('span','nm',r.name);n.appendChild(el('small',null,r.vi+(i?' · mở vùng '+F_PLACES[i].name:' · cần câu đầu tiên')+' · khỏe '+'💪'.repeat(i+1)));row.appendChild(n);
     const b=el('button','btn small'+(own?' ghost':' sun'),s.rod===r.id?'✅ Using':own?'Use':'Buy 💰 '+r.price);b.id='rod-'+r.id;b.disabled=s.rod===r.id||(!own&&s.coins<r.price);
-    b.onclick=()=>{if(own){s.rod=r.id;persist();openRods();}else if(fBuy(r.id)){s.place=F_PLACES[i].id;persist();openRods();confetti();}};row.appendChild(b);c.appendChild(row);});
+    b.onclick=()=>{if(own){s.rod=r.id;persist();openRods();}else if(fBuy(r.id)){s.place=F_PLACES[i].id;persist();openRods();confetti();FSND.play('buy');}};row.appendChild(b);c.appendChild(row);});
   p.appendChild(c);p.appendChild(el('p','hint','A better rod is stronger and opens a new place to fish.'));show('fish');fChips();
 }
 function openBook(){
@@ -361,7 +414,7 @@ function openLucky(){
   const c=el('div','card qcard');c.appendChild(el('span','kind','Word question'));c.appendChild(el('div','pic',o.em));c.appendChild(el('div','prompt','Which word means “'+o.vi+'”?'));
   const g=el('div','opts');shuffle([o].concat(distract(o,3,disp))).forEach(x=>{const b=el('button','opt',disp(x));if(x===o)b.dataset.ok='1';
     b.onclick=()=>{g.querySelectorAll('button').forEach(z=>{z.disabled=true;if(z.dataset.ok)z.classList.add('right');});const ok=x===o;if(!ok)b.classList.add('wrong');
-      if(ok){s.lucky=F_LUCKY;persist();fChips();}
+      FSND.play(ok?'good':'no');if(ok){s.lucky=F_LUCKY;persist();fChips();}
       const f=feedback(c,ok?'good':'try',ok?'Correct! 🍀':'Not this time.',ok?'Con có mồi may mắn cho '+F_LUCKY+' lần câu: dễ gặp tiền và cá hiếm hơn.':'Đáp án là “'+disp(o)+'”: '+o.vi+'.');addSay(f,disp(o));
       const n=el('button','btn',ok?'⛵ Go fishing':'Next question ▶');n.id='btnLuckyNext';n.onclick=ok?openFishing:openLucky;c.appendChild(n);n.focus();};g.appendChild(b);});
   c.appendChild(g);p.appendChild(c);show('fish');fChips();
