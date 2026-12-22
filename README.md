@@ -31,6 +31,7 @@ Nên dùng Chrome trên máy tính, hoặc Safari trên iPad.
 | `read.js` | Luyện đọc và viết Part 1–7 |
 | `grammar.js` | 10 chủ đề ngữ pháp Flyers |
 | `voice.js` | Chọn giọng đọc và kiểm tra phát âm |
+| `fishing.js` | Trò câu cá: 5 vùng, 30 loài, chợ cá, cửa hàng cần câu |
 | `mission.js` | Nhiệm vụ hôm nay và chuỗi ngày học |
 | `docs/co-duong-project.md` | Cách tạo Project "Cô Dương" trong ứng dụng Claude để chữa bài viết |
 | `tests/smoke.js` | Kiểm tra tự động: `node tests/smoke.js` |

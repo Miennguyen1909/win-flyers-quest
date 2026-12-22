@@ -5,10 +5,40 @@ const root=path.join(__dirname,'..');
 const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]);const f=path.join(root,u==='/'?'index.html':u.slice(1));
   fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return;}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':'text/html; charset=utf-8'});r.end(d);});}).listen(8765);
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1;};
+// Fishing runs in its own browser context at the same time as the other checks, because bites take real time
+async function fishing(b,errs){
+  const p=await (await b.newContext()).newPage();p.on('pageerror',e=>errs.push('fishing: '+e.message));
+  await p.goto('http://localhost:8765/');
+  // Fishing: a full catch with real button presses, then selling, buying a rod, a new place, lucky bait, the book
+  await p.click('#btnFishing');ok(await p.isVisible('#fishCanvas')&&(await p.textContent('#fishBody h2')).includes('Win'),'fishing opens with the player\'s name');
+  await p.click('#fplace-lake');ok((await p.textContent('#fishMsg')).includes('bamboo rod')&&await p.evaluate(()=>save.fish.place==='river'),'a locked place says which rod it needs');
+  const reelIn=async forced=>{ // plays like a child: waits for the bite, holds, lets go when the line bar is high
+    await p.waitForFunction(()=>F.ph==='wait');if(forced)await p.evaluate(id=>{const f=fFind(id);F.c=f?{fish:f,kg:f.kg[1],v:f.v}:{money:F_MONEY[2],v:200};},forced);
+    await p.waitForFunction(()=>F.ph==='bite');await p.hover('#fishBtn');
+    for(let i=0;i<200;i++){const s=await p.evaluate(()=>({ph:F.ph,ten:F.ten,hold:F.hold}));if(s.ph==='show')return true;if(s.ph==='idle')return false;
+      if(!s.hold&&(s.ph==='bite'||s.ten<25))await p.mouse.down();else if(s.hold&&s.ten>55)await p.mouse.up();await p.waitForTimeout(40);}return false;};
+  await p.click('#fishBtn');ok(await reelIn('carp'),'a fish can be pulled in');await p.mouse.up();
+  ok((await p.textContent('#fishCard')).includes('cá chép')&&await p.evaluate(()=>save.fish.bag.length===1&&save.fish.book.carp===1),'the fish goes into the bag and the fish book');
+  await p.click('#btnFishAgain');ok(await reelIn('money'),'treasure can be pulled in');await p.mouse.up();
+  ok(await p.evaluate(()=>save.fish.coins===200&&save.fish.bag.length===1),'treasure gives money straight away');
+  await p.click('#btnFishAgain');await p.waitForFunction(()=>F.ph==='bite');await p.hover('#fishBtn');await p.mouse.down();await p.evaluate(()=>{F.c={fish:fFind('koi'),kg:2,v:1};});
+  await p.waitForFunction(()=>F.ph==='idle');await p.mouse.up();ok((await p.textContent('#fishMsg')).includes('Snap'),'holding all the time breaks the line');
+  await p.click('#btnFishMarket');await p.click('#btnSellAll');ok(await p.evaluate(()=>save.fish.coins===208&&save.fish.bag.length===0),'selling fish gives money');
+  await p.click('#btnFishBack');await p.click('#btnFishShop');ok(await p.isDisabled('#rod-silver'),'a rod that costs too much cannot be bought');
+  await p.click('#rod-bamboo');ok(await p.evaluate(()=>save.fish.coins===58&&save.fish.rod==='bamboo'&&save.fish.place==='lake'),'buying a rod costs money and opens the next place');
+  await p.click('#btnFishBack');await p.click('#btnFishLucky');await p.click('#fishBody [data-ok="1"]');await p.click('#btnLuckyNext');
+  ok((await p.textContent('#btnFishLucky')).includes('3'),'a right answer gives lucky bait');
+  await p.click('#fishBtn');ok(await p.evaluate(()=>F.lucky&&save.fish.lucky===2),'a cast uses one lucky bait');
+  await p.click('#btnFishBook');ok((await p.textContent('#fishBody h2')).includes('1/30'),'fish book counts the kinds');
+  const odds=await p.evaluate(()=>{let m=0,o=0;const ids=new Set();for(let i=0;i<4000;i++){const c=fRoll(false);if(c.money)m++;else ids.add(c.fish.place);if(fRoll(true).money)o++;}return {m:m/4000,o:o/4000,ids:[...ids]};});
+  ok(odds.m>.11&&odds.m<.19&&odds.o>odds.m&&odds.ids.length===1&&odds.ids[0]===1,'money odds are right and fish belong to the place '+JSON.stringify(odds));
+  await p.click('#btnFishBack');await p.click('#btnFishMap');ok(await p.isVisible('#map'),'fishing returns to the map');
+}
 (async()=>{
   const b=await chromium.launch({args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream']});
   const ctx=await b.newContext();await ctx.grantPermissions(['microphone']);const p=await ctx.newPage();
   const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  const fishRun=fishing(b,errs).catch(e=>ok(false,'fishing checks finished: '+e.message));
   await p.goto('http://localhost:8765/');
   // Levels
   await p.click('#node1');await p.click('#btnStart');ok(await p.isVisible('#qcard'),'level 1 starts');
@@ -153,6 +183,7 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1;};
   await p.click('#btnProfile');const mid=await p.evaluate(()=>PROFILES.list.find(x=>x.name==='Mai').id);
   await p.click('#profdel-'+mid);await p.click('#btnRemoveYes');
   ok(await p.evaluate(m=>!PROFILES.list.some(x=>x.id===m)&&localStorage.getItem('winFlyersQuest.v1.p.'+m)===null,mid),'a profile can be removed');
+  await fishRun;
   ok(errs.length===0,'no page errors '+JSON.stringify(errs));
   await b.close();srv.close();
 })();
