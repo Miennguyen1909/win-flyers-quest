@@ -50,15 +50,16 @@ async function fishing3d(b,errs){
   await p.goto('http://localhost:8765/');ok(!got.some(u=>u.includes('three'))&&await p.evaluate(()=>FISH_3D_VIEW.state==='off'),'3D is off and not downloaded without ?3d');
   await p.goto('http://localhost:8765/?3d');await p.click('#btnFishing');await p.waitForFunction(()=>FISH_3D_VIEW.info&&FISH_3D_VIEW.info.render.triangles>0);
   const r=await p.evaluate(async()=>{const wait=()=>new Promise(d=>setTimeout(d,250));fsave().rods=F_RODS.map(x=>x.id);const seen=[];
-    for(const P of F_PLACES){save.fish.place=P.id;openFishing();for(const f of P.fish.concat(F_MONEY)){F.c=f.v.length?{money:f,v:1}:{fish:f,kg:1,v:1};fPhase('reel');F.next=99;fDraw();fPhase('up');fDraw();}await wait();seen.push([P.id,FISH_3D_VIEW.state,FISH_3D_VIEW.info.render.calls,!!$('fish3d')]);}return seen;});
+    for(const P of F_PLACES){save.fish.place=P.id;openFishing();for(const f of P.fish.concat(F_MONEY)){F.c=f.v.length?{money:f,v:1}:{fish:f,kg:1,v:1};fPhase('reel');F.next=99;fDraw();if(FISH_3D_VIEW.hooked!==f.id)seen.push([f.id+' is not shown under water']);fPhase('up');fDraw();}await wait();seen.push([P.id,FISH_3D_VIEW.state,FISH_3D_VIEW.info.render.calls,!!$('fish3d')]);}return seen;});
   ok(r.length===5&&r.every(x=>x[1]==='ready'&&x[2]>20&&x[3]),'3D draws all five places and all 30 fish '+JSON.stringify(r));
 }
 (async()=>{
   const b=await chromium.launch({args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream']});
   const ctx=await b.newContext();await ctx.grantPermissions(['microphone']);const p=await ctx.newPage();
   const errs=[];p.on('pageerror',e=>errs.push(e.message));
-  const run3d=fishing3d(b,errs).catch(e=>ok(false,'3D checks finished: '+e.message));
   const fishRun=fishing(b,errs).catch(e=>ok(false,'fishing checks finished: '+e.message));
+  // 3D is drawn by the processor here and is heavy, so it waits: fishing checks need good timing
+  const run3d=fishRun.then(()=>fishing3d(b,errs)).catch(e=>ok(false,'3D checks finished: '+e.message));
   await p.goto('http://localhost:8765/');
   // Levels
   await p.click('#node1');await p.click('#btnStart');ok(await p.isVisible('#qcard'),'level 1 starts');

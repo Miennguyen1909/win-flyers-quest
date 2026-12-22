@@ -55,8 +55,9 @@ window.FISH_3D_VIEW=(()=>{
     else if(k==='purse'){ball(g,f.c,0,0,0,32,32,28);put(g,R.g.cone,f.c,0,38,0,16,-20,16);put(g,R.g.stick,'#ffc531',0,29,0,11,6,11);put(g,R.g.stick,'#ffc531',0,2,25,14,8,14).rotation.x=Math.PI/2;}
     else{const box=R.g.box;put(g,box,f.c,0,-10,0,72,34,44);const lid=put(g,box,f.c,0,24,-24,72,10,44);lid.rotation.x=-.9;[-26,26].forEach(x=>put(g,box,'#ffc531',x,-10,0,8,35,46));put(g,box,'#ffc531',0,-3,22,14,14,5);for(let i=0;i<9;i++)ball(g,'#ffd84a',-24+i%5*12,10,-10+(i>4?14:0),9,6,9);}
     return out;}
-  let shade=null;function shadow(g){shade=shade||new T.MeshBasicMaterial({color:'#0b1b3f',transparent:true,opacity:.75});g.traverse(o=>{if(o.isMesh&&o.geometry!==R.g.skin){o.userData.m=o.material;o.material=shade;}else if(o.isMesh)o.visible=false;});return g;}
-  function light(g){g.traverse(o=>{if(o.isMesh){o.visible=true;if(o.userData.m)o.material=o.userData.m;}});return g;}
+  /* the catch under water is painted after the water, so its real shape and colours are easy to see */
+  const wets=new Map();function soak(g){g.traverse(o=>{if(!o.isMesh)return;const m=o.material;if(!wets.has(m)){const c=m.clone();c.onBeforeCompile=m.onBeforeCompile;c.transparent=true;c.opacity=.93;wets.set(m,c);}o.userData.m=m;o.material=wets.get(m);o.renderOrder=-3.5;});return g;}
+  function dry(g){g.traverse(o=>{if(o.isMesh&&o.userData.m){o.material=o.userData.m;o.renderOrder=0;}});return g;}
 
   /* --- the shark boat: a round body made from rings; skinPart() cuts a piece of its surface (mouth, name) --- */
   function hull(X,a,off){const r=Math.pow(Math.max(0,1-Math.pow(Math.abs(X),X>0?2.8:2)),X>0?.5:.55)*(X<0?1.08+.4*X:1.08+.12*X)*(off||1);
@@ -206,6 +207,8 @@ window.FISH_3D_VIEW=(()=>{
     R.swirl=put(S,R.g.floor,new T.MeshBasicMaterial({map:sw,transparent:true,depthWrite:false,fog:false}),-.1,.1,.1,5.7/90,3.3/60,1);R.swirl.rotation.x=-Math.PI/2;R.swirl.renderOrder=2;
     // petals (or snow) in the air
     const pt=cvTex(128,128,c=>{c.setTransform(1,0,0,-1,64,20);c.fillStyle='#fff';[-.7,0,.7].forEach(a=>B.leaf(c,0,0,78,34,a,'#ffffff'));});
+    const sp=cvTex(64,64,c=>{c.translate(32,32);c.fillStyle='#fff3b0';for(let i=0;i<4;i++){c.rotate(Math.PI/2);c.beginPath();c.moveTo(0,-30);c.quadraticCurveTo(3,-3,30,0);c.quadraticCurveTo(3,3,0,0);c.fill();}});
+    R.gold=Array.from({length:7},()=>{const m=put(S,R.g.floor,new T.MeshBasicMaterial({map:sp,transparent:true,depthWrite:false,depthTest:false,fog:false}));m.renderOrder=4;m.visible=false;return m;});
     R.bits=Array.from({length:16},(_,i)=>{const m=put(S,R.g.floor,R.bitM=R.bitM||new T.MeshBasicMaterial({map:pt,transparent:true,depthWrite:false,side:T.DoubleSide,fog:false}));m.scale.set(.2/90,.2/60,1);m.renderOrder=3;return m;});
     R.boat=boat(String(PLAYER).toUpperCase());S.add(R.boat);R.hero=hero();R.hero.position.set(-.35,.34,0);R.hero.rotation.y=-.72;R.boat.add(R.hero);
     R.arms=[0,1].map(()=>stick(R.boat,'#9fb08f',V(0,0,0),V(0,1,0),.1));R.hands=[0,1].map(()=>ball(R.boat,'#ffe3cd',0,0,0,.11));
@@ -250,7 +253,7 @@ window.FISH_3D_VIEW=(()=>{
     const happy=F.ph==='up'||F.ph==='show',shut=!F.calm&&F.clock%3.6<.13?.12:1;R.hero.scale.set(1,1+Math.sin(t*2.6)*.018,1);R.hero.position.y=.34+(happy&&!F.calm?Math.abs(Math.sin(F.clock*6))*.1:0);R.boat.eyes.forEach(e=>{e.scale.y=shut;});const mood=happy?'joy':shut<1?'blink':'open';for(const m in R.hero.moods)R.hero.moods[m].visible=m===mood;R.hands[0].position.copy(h1);R.hands[1].position.copy(h2);
     R.boat.updateMatrixWorld();const tip=B.clone().applyMatrix4(R.boat.matrixWorld);
     // hook
-    const far=V(3,-.85,.7),near=V(2.5,-.2,.9),rest=V(tip.x,tip.y-.75,tip.z);let H;
+    const far=V(3,-.85,.7),near=V(2.5,-.3,.9),rest=V(tip.x,tip.y-.75,tip.z);let H;
     if(F.ph==='cast'){const u=Math.min(1,Math.max(0,(F.t-.35)/.65));H=rest.clone().lerp(far,u);H.y+=Math.sin(u*Math.PI)*1.1;}
     else if(F.ph==='wait')H=far.clone();
     else if(F.ph==='bite')H=far.clone().add(V(Math.sin(F.t*30)*.07,-.1+Math.sin(F.t*24)*.08,0));
@@ -259,10 +262,11 @@ window.FISH_3D_VIEW=(()=>{
     else{H=rest;H.x+=Math.sin(t*1.7)*.05;}
     R.hook.position.copy(H);
     if(R.ph!==F.ph){if(F.ph==='wait')splash(far,8);if(F.ph==='up'){splash(near,18);}R.ph=F.ph;}
-    // the catch: a shadow under water, its real colours in the air
-    if(R.c!==F.c){if(R.catch)S.remove(R.catch);R.c=F.c;R.catch=null;if(F.c){const f=F.c.fish||F.c.money;R.catch=animal(f,F.c.fish?1.15+F.c.fish.rare*.11:.8);R.hang=!!F.c.fish&&!f.k;shadow(R.catch);R.dark=true;S.add(R.catch);}}
-    if(R.catch){const air=F.ph==='up'||F.ph==='show';R.catch.visible=air||F.ph==='bite'||F.ph==='reel';if(air&&R.dark){light(R.catch);R.dark=false;}
+    // the catch: the real animal or treasure, under water and in the air
+    if(R.c!==F.c){if(R.catch)S.remove(R.catch);R.c=F.c;R.catch=null;if(F.c){const f=F.c.fish||F.c.money;R.catch=animal(f,F.c.fish?1.15+F.c.fish.rare*.11:.8);R.hang=!!F.c.fish&&!f.k;R.catch.userData.id=f.id;soak(R.catch);R.dark=true;S.add(R.catch);}}
+    if(R.catch){const air=F.ph==='up'||F.ph==='show';R.catch.visible=air||F.ph==='bite'||F.ph==='reel';if(air&&R.dark){dry(R.catch);R.dark=false;}
       const L=F.c.fish?1.15+F.c.fish.rare*.11:.8;R.catch.position.copy(H);if(air&&R.hang){R.catch.rotation.set(0,Math.sin(F.clock*2)*.5,Math.PI/2);R.catch.position.y-=L*.5;}else if(air){R.catch.rotation.set(0,Math.sin(F.clock*1.4)*.5,0);R.catch.position.y-=L*.42;}else{R.catch.rotation.set(0,Math.sin(F.clock*(F.fight?16:7))*.35,F.fight?.15:0);R.catch.position.x-=L*.45;}}
+    const lucky=!!(F.c&&F.c.money&&R.catch&&R.catch.visible);R.gold.forEach((m,i)=>{m.visible=lucky;if(!lucky)return;const a=i*.9+F.clock*.6,q=.12+.16*Math.abs(Math.sin(F.clock*3+i*1.7));m.position.set(R.catch.position.x+Math.cos(a)*.62,R.catch.position.y+Math.sin(a*1.3)*.42+.05,R.catch.position.z+.3);m.quaternion.copy(R.cam.quaternion);m.scale.set(q/90,q/60,1);});
     R.hook.visible=!R.catch||!R.catch.visible;R.bait.material=smooth(F.lucky||(F.ph==='idle'&&fsave().lucky)?'#ffd23f':'#ff8fa0');
     // line, float, rings, "!", drops
     const lp=R.line.geometry.attributes.position,sag=F.ph==='wait'?.35:F.ph==='reel'?(100-F.ten)*.003:.03;for(let i=0;i<16;i++){const u=i/15;lp.setXYZ(i,tip.x+(H.x-tip.x)*u,tip.y+(H.y-tip.y)*u-Math.sin(u*Math.PI)*sag,tip.z+(H.z-tip.z)*u);}lp.needsUpdate=true;
@@ -271,12 +275,12 @@ window.FISH_3D_VIEW=(()=>{
     R.bang.visible=F.ph==='bite';R.bang.position.set(.75,bob+1.75+Math.abs(Math.sin(F.t*7))*.12,.2);R.bang.quaternion.copy(R.cam.quaternion);
     R.drops.forEach(d=>{if(!d.on)return;d.v.y-=9*dt;d.m.position.addScaledVector(d.v,dt);if(d.m.position.y<-.1){d.on=false;d.m.position.y=-9;}});
     // camera: closer to the fight, and room for the card when something is caught; a narrow screen stands further back
-    const as=w/h,narrow=as<1.25,fight=F.ph==='reel'||F.ph==='bite',shown=F.ph==='show'||F.ph==='up',to=narrow?V(.35,fight?-.25:.35,0):shown?V(2.1,.95,0):fight?V(1.1,-.25,.2):V(.75,.6,0),D=narrow?10.6:fight?7.3:shown?7.6:8.4;
+    const as=w/h,narrow=as<1.25,fight=F.ph==='reel'||F.ph==='bite',shown=F.ph==='show'||F.ph==='up',to=narrow?V(.35,fight?-.25:.35,0):shown?V(2.1,.95,0):fight?V(1.1,.02,.2):V(.75,.6,0),D=narrow?10.6:fight?7.3:shown?7.6:8.4;
     const e=F.calm||!R.d?1:1-Math.exp(-dt*3);R.look.lerp(to,e);R.d=(R.d||D)+(D-(R.d||D))*e;const y=.2+R.yaw+(F.calm?0:Math.sin(F.clock*.25)*.05);
     R.cam.position.set(R.look.x+Math.sin(y)*R.d,R.look.y+R.d*.2,Math.cos(y)*R.d);R.cam.lookAt(R.look);
     R.gl.render(S,R.cam);
   }
-  return {on,get state(){return state;},get info(){return R&&R.gl.info;},draw(cv){
+  return {on,get state(){return state;},get info(){return R&&R.gl.info;},get hooked(){return R&&R.catch&&R.catch.visible?R.catch.userData.id:null;},draw(cv){
     if(state==='off'||state==='failed')return false;if(state==='loading')return true;
     try{if(!R)setup();frame(cv);return true;}catch(e){console.warn('3D fishing is off:',e);state='failed';if(R&&R.cv)R.cv.remove();return false;}}};
 })();

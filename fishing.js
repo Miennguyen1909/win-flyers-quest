@@ -298,7 +298,8 @@ function fDraw(){
   else H=[T[0],T[1]+40+Math.sin(t*2)*2];
   c.strokeStyle='rgba(255,255,255,.95)';c.lineWidth=1.8;c.beginPath();c.moveTo(...T);const slack=F.ph==='wait'?22:F.ph==='reel'?(100-F.ten)*.16:4;c.quadraticCurveTo((T[0]+H[0])/2,(T[1]+H[1])/2+slack,H[0],H[1]);c.stroke();
   if(F.c&&['bite','reel','up','show'].includes(F.ph)){const f=F.c.fish||F.c.money,shadow=F.ph==='bite'||F.ph==='reel',len=F.c.fish?64+F.c.fish.rare*6:50;c.save();c.translate(H[0],H[1]);
-    if(shadow){c.translate(-len*.1,0);c.globalAlpha=.6;drawCatch(c,F.c.fish||F_ALL[0],len,'#0b1b3f',F.clock);}
+    if(shadow){if(F.c.fish)c.translate(-len*.45,0);c.globalAlpha=.92;drawCatch(c,f,len,null,F.clock); // the real animal or treasure
+      if(F.c.money){c.fillStyle='#fff3b0';for(let i=0;i<6;i++){const a=i*1.05+F.clock,q=3+3*Math.abs(Math.sin(F.clock*3+i));c.beginPath();c.arc(Math.cos(a)*len*.7,Math.sin(a)*len*.5,q*.6,0,7);c.fill();}}}
     else if(F.c.fish&&!F.c.fish.k){c.rotate(-Math.PI/2);c.translate(-len/2,0);drawCatch(c,f,len,null,F.ph==='up'?F.clock*2:0);}
     else{c.translate(0,len*.42);drawCatch(c,f,len,null,F.clock);}c.restore();}
   else{c.strokeStyle='#e8eef7';c.lineWidth=3;c.beginPath();c.moveTo(H[0],H[1]);c.lineTo(H[0],H[1]+9);c.arc(H[0]-5,H[1]+9,5,0,Math.PI);c.stroke();c.fillStyle=F.lucky||(F.ph==='idle'&&fsave().lucky)?'#ffd23f':'#ff8fa0';c.beginPath();c.arc(H[0]-3,H[1]+13,4.5,0,7);c.fill();}
@@ -378,13 +379,13 @@ function openFishing(){
   const st=el('div','fstage');const cv=el('canvas');cv.id='fishCanvas';cv.setAttribute('role','img');cv.setAttribute('aria-label',PLAYER+' is fishing in a shark boat. Place: '+P.name);st.appendChild(cv);
   const m=el('div','fmsg');m.id='fishMsg';m.setAttribute('role','status');st.appendChild(m);
   const card=el('div','fcard pop');card.id='fishCard';card.hidden=true;st.appendChild(card);
-  const low=el('div','flow');const bars=el('div','fbars');bars.id='fishBars';[['Line','fishTen'],['Catch','fishProg']].forEach(o=>{const r=el('div','fbar');r.appendChild(el('b',null,o[0]));const t=el('div','pbar'),i=el('span');i.id=o[1];i.style.transition='none';t.appendChild(i);r.appendChild(t);bars.appendChild(r);});low.appendChild(bars);
+  const low=el('div','flow');const bars=el('div','fbars');bars.id='fishBars';[['Line','fishTen'],['Catch','fishProg']].forEach(o=>{const r=el('div','fbar');r.appendChild(el('b',null,o[0]));const t=el('div','pbar'),i=el('span');i.id=o[1];i.style.transition='none';t.appendChild(i);r.appendChild(t);bars.appendChild(r);});st.appendChild(bars);
   const b=el('button','btn sun');b.id='fishBtn';b.type='button';low.appendChild(b);st.appendChild(low);p.appendChild(st);
   b.onpointerdown=e=>{e.preventDefault();b.focus({preventScroll:true});try{b.setPointerCapture(e.pointerId);}catch(x){}fPress();};
   b.onpointerup=b.onpointercancel=b.onlostpointercapture=fRelease;b.oncontextmenu=e=>e.preventDefault();b.onblur=fRelease;
   b.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)fPress();}};b.onkeyup=fRelease;
   const row=el('div','row');row.style.justifyContent='center';[['btnFishMarket','',openMarket,''],['btnFishShop','🛒 Rod shop',openRods,''],['btnFishBook','📖 Fish book',openBook,''],['btnFishLucky','',openLucky,' sun']].forEach(o=>{const x=el('button','btn small'+o[3],o[1]);x.id=o[0];x.onclick=o[2];row.appendChild(x);});p.appendChild(row);
-  const tip=el('div','tipcard');tip.appendChild(el('b',null,'👩‍🏫 Cô Dương:'));tip.appendChild(el('span',null,'Bấm Cast để thả câu. Thấy dấu ! thì bấm và giữ nút để kéo. Thanh Line chuyển đỏ thì thả tay ra, không là đứt dây. Bán cá ở Market lấy tiền mua cần câu mới, mỗi cần mới mở thêm một vùng biển. Trả lời đúng một câu từ vựng để có mồi may mắn 🍀.'));p.appendChild(tip);
+  const tip=el('div','tipcard');tip.appendChild(el('b',null,'👩‍🏫 Cô Dương:'));tip.appendChild(el('span',null,'Bấm Cast để thả câu. Thấy dấu ! thì bấm và giữ nút để kéo. Thanh Line chuyển đỏ thì thả tay ra, không là đứt dây. Nếu may mắn, con sẽ câu được đồng vàng, túi tiền hoặc rương báu 💰. Bán cá ở Market lấy tiền mua cần câu mới, mỗi cần mới mở thêm một vùng biển. Trả lời đúng một câu từ vựng để có mồi may mắn 🍀.'));p.appendChild(tip);
   const c0=Math.random()*20;F={ph:'idle',t:0,clock:c0,bird:c0+1.5,tick:0,hold:false,ten:0,prog:0,c:null,calm:fCalm(),
     swim:P.fish.slice(0,5).map((f,i)=>({f,x:Math.random()*1.3,y:268+i*32,len:34+i*4,sp:(i%2?-1:1)*(.025+Math.random()*.03)}))};
   show('fish');fPhase('idle');fChips();FSND.place(P.id);if(!fRaf)fRaf=requestAnimationFrame(fLoop);
