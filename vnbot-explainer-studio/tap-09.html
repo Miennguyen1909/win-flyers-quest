@@ -420,8 +420,10 @@ const nf = (n) => Math.round(n).toLocaleString('vi-VN');
 const count = (a, b, t0, d = 1.2) => lerp(a, b, E.expo(prog(S.t, t0, t0 + d)));
 
 // ---------- nút ----------
+/** Bề rộng nút, chừa đủ chỗ cho cả nhãn trước và sau khi bấm. */
+const btnW = (b, sz = b.sz || 15) => b.w || Math.max(mw(b.s, sz, 600), b.doneS ? mw(b.doneS, sz, 600) : 0) + (b.ic ? 22 : 0) + 30;
 function button(x, y, h, b) {
-  const th = S.th, sz = b.sz || 15, ic = b.ic ? 22 : 0, w = b.w || Math.max(mw(b.s, sz, 600), b.doneS ? mw(b.doneS, sz, 600) : 0) + ic + 30, k = press(b.id), kind = b.kind || 'sec';
+  const th = S.th, sz = b.sz || 15, ic = b.ic ? 22 : 0, w = btnW(b), k = press(b.id), kind = b.kind || 'sec';
   const on = clickedAt(b.id) <= S.t && b.doneS; const label = on ? b.doneS : b.s;
   const fill = { prim: th.prim, sec: th.soft, out: null, ghost: null, danger: null }[kind], ink = { prim: th.primInk, danger: th.bad }[kind] || th.ink;
   at(x + w / 2, y + h / 2, 1 - k * 0.06, () => {
@@ -455,7 +457,7 @@ const ROW = {
       hit(r.id, x, y, w, H);
     },
   },
-  btns: { h: () => 42, d(r, x, y, w) { const ws = r.list.map((b) => b.w || mw(b.s, b.sz || 15, 600) + (b.ic ? 22 : 0) + 30), tot = ws.reduce((a, b) => a + b + 9, -9); let cx = r.al === 'r' ? x + w - tot : r.al === 'c' ? x + (w - tot) / 2 : x; r.list.forEach((b, i) => { button(cx, y + 1, 39, b); cx += ws[i] + 9; }); } },
+  btns: { h: () => 42, d(r, x, y, w) { const ws = r.list.map((b) => btnW(b)), tot = ws.reduce((a, b) => a + b + 9, -9); let cx = r.al === 'r' ? x + w - tot : r.al === 'c' ? x + (w - tot) / 2 : x; r.list.forEach((b, i) => { button(cx, y + 1, 39, b); cx += ws[i] + 9; }); } },
   opt: {
     h: (r, w) => 14 + 21 + (r.d ? paraH(r.d, 13.5, 400, w - 58, 1.4) : 0) + 17,
     d(r, x, y, w) { const th = S.th, on = r.on ? r.on(S.t) : 0, H = ROW.opt.h(r, w) - 7, k = press(r.id); box(x, y, w, H, 12, on ? th.sel : th.soft, on ? th.prim : null, 1.8); if (k) withAlpha(k * 0.25, () => box(x, y, w, H, 12, th.prim)); const c = S.ctx; c.strokeStyle = on ? th.prim : th.field; c.lineWidth = on ? 6 : 1.6; c.beginPath(); c.arc(x + 23, y + 23, on ? 6.5 : 8.5, 0, 7); c.stroke(); tx(r.s, x + 44, y + 23, 15.5, th.ink, 700); if (r.d) para(r.d, x + 44, y + 35, 13.5, th.mut, 400, w - 58, 1.4); hit(r.id, x, y, w, H); },
