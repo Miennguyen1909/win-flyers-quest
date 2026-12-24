@@ -53,7 +53,7 @@ episode({
           kinetic('8 giờ sáng trả lời: **khách mua chỗ khác.**', { t0: late, t1: hookEnd(T), x: pick(130, 540), y: pick(450, 300), size: pick(108, 82), max: pick(820, 930), align: pick('left', 'center'), hot: PAL.sen });
         }, 'Mất khách ban đêm'), src: [ph1] },
         scene(T.b - 0.35, T.d1 - 0.2, () => bump(EP(), T.b - 0.35, T.d1 - 0.2), 'Đội trực AI'),
-        { ...scene(sen.t0, sen.t1, () => app(sen), 'Sen trả lời khách'), src: [sen] },
+        { ...scene(sen.t0, sen.t1, () => { app(sen); note('Zalo qua tiện ích cộng đồng, xem tập 04', T.d1 + 1.1, T.d2 - 0.1, 'app'); }, 'Sen trả lời khách'), src: [sen] },
         { ...scene(chung.t0, chung.t1, () => app(chung), 'Báo cáo sáng'), src: [chung] },
         scene(T.s1 - 0.2, T.s2 + 0.15, () => {
           const w = local(T.s1 + 0.08, T.s2 + 0.15); L.bot.forEach((n, i) => floatCard({ ...w, t0: w.t0 + i * 0.09, x: pick(1100 + (i % 2) * 480, 292 + (i % 2) * 496), y: pick(260 + Math.floor(i / 2) * 220, 880 + Math.floor(i / 2) * 200), w: 336, s: pick(1.38, 1.42), ry: -0.2, rx: 0.1, seed: i, rows: [{ k: 'li', mas: L.sh[i], s: n }] }));
