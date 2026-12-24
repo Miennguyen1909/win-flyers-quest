@@ -1,0 +1,35 @@
+1
+00:00:00,700 --> 00:00:05,350
+Khách mới thì tốn tiền quảng cáo. Khách cũ thì nằm im trong file Excel.
+
+2
+00:00:05,750 --> 00:00:08,500
+Sao mình không hỏi thăm người đã từng mua?
+
+3
+00:00:09,200 --> 00:00:13,600
+Đưa bot file khách hàng, biểu nó lọc ai hai tháng rồi chưa quay lại.
+
+4
+00:00:14,200 --> 00:00:18,300
+Một ngàn hai trăm bốn mươi tám khách, lọc còn tám mươi sáu người.
+
+5
+00:00:18,900 --> 00:00:23,550
+Rồi bot viết riêng cho từng người. Chị Lan mê trà sen thì nhắc trà sen.
+
+6
+00:00:24,150 --> 00:00:28,550
+Mình duyệt xong bot gửi qua Gmail. Thứ Hai nào cũng tự lọc lại.
+
+7
+00:00:29,450 --> 00:00:34,100
+Nói thẳng: VNBot không có nút gửi hàng loạt lên Zalo OA.
+
+8
+00:00:34,600 --> 00:00:40,600
+Muốn gửi ở đó thì đem danh sách qua công cụ của Zalo, và chỉ nhắn người đã đồng ý.
+
+9
+00:00:41,100 --> 00:00:47,100
+Khách cũ không khó, chỉ là lâu rồi chưa ai hỏi thăm. Vô vnbot.run nghen anh chị.

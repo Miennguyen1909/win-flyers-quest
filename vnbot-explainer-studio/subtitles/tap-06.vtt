@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:05.350
+Khách hỏi còn hàng không. Sale chạy đi dò kho, quay lại thì khách lặn mất.
+
+00:00:05.750 --> 00:00:09.350
+Để bot tra kho, báo giá, lên đơn ngay trong khung chat.
+
+00:00:10.050 --> 00:00:14.150
+Khách hỏi ba món một lượt. Bot mở file tồn kho, dò từng dòng.
+
+00:00:14.750 --> 00:00:18.850
+Còn thì báo giá. Hết thì nói hết, rồi gợi ý món gần giống.
+
+00:00:19.450 --> 00:00:23.300
+Khách chốt, bot cộng tiền, soạn sẵn dòng đơn cho Google Sheets.
+
+00:00:24.000 --> 00:00:28.400
+Trước khi ghi, nó hỏi mình một câu. Bấm cho phép là đơn vô sổ.
+
+00:00:29.300 --> 00:00:34.250
+Nói thiệt: VNBot chưa có kết nối sẵn với KiotViet hay Sapo.
+
+00:00:34.750 --> 00:00:38.350
+Mình xuất tồn kho ra Excel, đưa bot đọc là được.
+
+00:00:38.950 --> 00:00:44.150
+Thử với mười mã bán chạy nhất trước đã. Vô vnbot.run nghen anh chị.

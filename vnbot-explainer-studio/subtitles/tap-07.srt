@@ -1,0 +1,31 @@
+1
+00:00:00,700 --> 00:00:05,350
+Khách đặt lịch rồi quên. Một ngày hai ghế trống, cuối tháng mất cả chục triệu.
+
+2
+00:00:05,750 --> 00:00:09,600
+Để bot giữ lịch, nhắc khách giùm, mình khỏi phải canh từng người.
+
+3
+00:00:10,300 --> 00:00:14,950
+Nối Google Calendar vô. Khách xin chiều thứ Bảy, bot dò giờ trống.
+
+4
+00:00:15,550 --> 00:00:19,650
+Ba giờ còn chỗ. Bot hỏi: thêm sự kiện lịch? Mình bấm cho phép.
+
+5
+00:00:20,550 --> 00:00:24,950
+Rồi tạo Quy trình: năm giờ chiều mỗi ngày, soạn tin nhắc khách ngày mai.
+
+6
+00:00:25,950 --> 00:00:30,600
+Khách xin dời giờ thì bot tìm chỗ trống khác, hỏi mình xong mới đổi lịch.
+
+7
+00:00:31,200 --> 00:00:36,700
+Nhớ là máy chạy VNBot phải đang mở. Máy tắt thì quy trình không chạy đúng giờ.
+
+8
+00:00:37,300 --> 00:00:42,800
+Bớt một ghế trống mỗi ngày là thấy khác liền. Vô vnbot.run nghen anh chị.

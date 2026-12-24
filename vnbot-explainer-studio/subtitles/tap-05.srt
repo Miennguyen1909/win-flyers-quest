@@ -1,0 +1,35 @@
+1
+00:00:00,700 --> 00:00:05,050
+Sợ nhất là bot hứa bậy với khách: giảm năm chục phần trăm cho vui.
+
+2
+00:00:05,450 --> 00:00:08,500
+Nên trong VNBot, bot làm, còn sếp chốt.
+
+3
+00:00:09,200 --> 00:00:12,250
+Vô Cài đặt, mục Phê duyệt, để chế độ Hỏi.
+
+4
+00:00:12,750 --> 00:00:17,400
+Từ đó, trước khi gửi, chi tiền hay sửa dữ liệu, bot dừng lại xin phép.
+
+5
+00:00:18,000 --> 00:00:22,650
+Đúng thì Cho phép một lần. Sai thì Từ chối. Quen rồi thì cho phép luôn.
+
+6
+00:00:23,250 --> 00:00:26,300
+Đang ngồi cà phê vẫn duyệt được trên điện thoại.
+
+7
+00:00:27,000 --> 00:00:31,950
+Gặp trang bắt đăng nhập, bot báo Cần bạn. Mình bấm Tiếp quản, xong thì trả lại.
+
+8
+00:00:32,650 --> 00:00:37,850
+Việc chạy nền mà ba mươi phút không ai duyệt thì bot không làm. Vậy mới yên tâm.
+
+9
+00:00:38,450 --> 00:00:43,650
+Giao việc cho bot, giữ quyền chốt cho mình. Vô vnbot.run nghen anh chị.

@@ -1,0 +1,11 @@
+// Chụp bảng khung hình để rà bằng mắt. Dùng: node tools/shot.mjs 01 l 12 [từ] [đến]
+import path from 'node:path'; import fs from 'node:fs'; import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const R = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), [no, fmt = 'l', n = '12', a, b, theme] = process.argv.slice(2), out = process.env.OUT || '/tmp';
+const br = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), pg = await br.newPage(); const err = []; pg.on('pageerror', (e) => err.push(e.stack.slice(0, 500))); pg.on('console', (m) => m.type() === 'error' && err.push(m.text()));
+await pg.goto('file://' + path.join(R, `tap-${no}.html?render=1`)); await pg.waitForFunction(() => window.STUDIO, null, { timeout: 20000 }).catch(() => {}); if (err.length) { console.log(err); process.exit(1); }
+const info = await pg.evaluate(() => { const e = STUDIO.ep; STUDIO.S.issues = new Set(); return { dur: e.dur, missing: e.missing, cues: e.cues.map((c) => [c.id, c.t0, c.t1].join(' ')) }; }); console.log(JSON.stringify(info));
+const d = path.join(out, `shots-${no}-${fmt}`); fs.rmSync(d, { recursive: true, force: true }); fs.mkdirSync(d, { recursive: true }); const A = Number(a ?? 0.8), B = Number(b ?? info.dur - 0.8), N = Number(n);
+for (let i = 0; i < N; i++) { const t = A + ((B - A) * i) / Math.max(1, N - 1); const u = await pg.evaluate(([t, f, th]) => { STUDIO.frame(Math.round(t * 60), f, th); return STUDIO.canvas.toDataURL('image/jpeg', 0.9); }, [t, fmt, theme]); fs.writeFileSync(path.join(d, String(i).padStart(3, '0') + '.jpg'), Buffer.from(u.split(',')[1], 'base64')); }
+console.log('issues', await pg.evaluate(() => [...STUDIO.S.issues])); if (err.length) console.log('LỖI', err); await br.close();
+const c = N === 1 ? 1 : fmt === 'p' ? Math.min(N, 6) : N <= 4 ? 2 : 3, w = N === 1 ? (fmt === 'p' ? 800 : 1600) : fmt === 'p' ? 330 : N <= 4 ? 900 : 640; execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', path.join(d, '%03d.jpg'), '-vf', `scale=${w}:-1,tile=${c}x${Math.ceil(N / c)}:padding=6`, '-frames:v', '1', path.join(out, `sheet-${no}-${fmt}.png`)]);

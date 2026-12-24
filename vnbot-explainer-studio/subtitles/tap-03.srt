@@ -1,0 +1,35 @@
+1
+00:00:00,700 --> 00:00:05,050
+Kèm một bạn sale cả tháng mới thuộc bảng giá. Vừa thuộc xong thì nghỉ.
+
+2
+00:00:05,450 --> 00:00:09,300
+Dạy bot thì dạy một lần. Nó nhớ, rồi ở lại với mình.
+
+3
+00:00:10,000 --> 00:00:13,600
+Bấm dấu cộng, chọn Bot mới, đặt tên là Sen, bấm Tạo.
+
+4
+00:00:14,500 --> 00:00:18,600
+Thả bảng giá, chính sách đổi trả, câu hỏi hay gặp vô khung chat.
+
+5
+00:00:19,100 --> 00:00:23,750
+Dặn thêm: cái gì không có trong file thì nói để em hỏi lại, đừng đoán.
+
+6
+00:00:24,450 --> 00:00:28,550
+Bot ghi vô Trí nhớ. Sai chỗ nào, mình mở ra sửa chỗ đó.
+
+7
+00:00:29,350 --> 00:00:33,200
+Giờ thử liền: bốn hộp trà sen, giao qua Campuchia, hết bao nhiêu?
+
+8
+00:00:33,900 --> 00:00:38,550
+Biết thì trả lời, chưa chắc thì hỏi lại sếp. Vậy mới là nhân viên ruột.
+
+9
+00:00:39,250 --> 00:00:45,800
+Bắt đầu với ba file thôi: bảng giá, chính sách, câu hỏi hay gặp. Vô vnbot.run nghen anh chị.

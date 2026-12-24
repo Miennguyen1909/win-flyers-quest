@@ -1,0 +1,39 @@
+1
+00:00:00,700 --> 00:00:05,350
+Kế toán đọc nhầm chat của sale. Chi nhánh này thấy số của chi nhánh kia.
+
+2
+00:00:05,750 --> 00:00:09,050
+Dữ liệu dồn một chỗ, sớm muộn gì cũng có chuyện.
+
+3
+00:00:09,650 --> 00:00:13,250
+Trong VNBot, mỗi phòng ban có một Không gian riêng.
+
+4
+00:00:13,950 --> 00:00:17,250
+Bấm dấu cộng trên thanh bên, chọn Không gian riêng mới.
+
+5
+00:00:17,850 --> 00:00:21,150
+Đặt tên Bán hàng, bấm Tạo không gian. Vậy là xong.
+
+6
+00:00:22,050 --> 00:00:26,150
+Bot, trò chuyện, trí nhớ, kết nối ứng dụng: nhà nào ở nhà nấy.
+
+7
+00:00:26,850 --> 00:00:31,250
+Thêm nhân viên thì vô mục Thành viên, sao chép link mời rồi gửi qua.
+
+8
+00:00:31,950 --> 00:00:36,600
+Link dùng một lần, hết hạn sau bảy ngày. Họ chỉ thấy đúng Không gian đó.
+
+9
+00:00:37,200 --> 00:00:41,850
+Nhớ bật Kết nối từ xa trước khi mời, vì dữ liệu nằm trên máy mình.
+
+10
+00:00:42,450 --> 00:00:48,200
+Dọn nhà cho gọn, rồi mới tuyển bot. Vô vnbot.run làm thử liền nghen anh chị.

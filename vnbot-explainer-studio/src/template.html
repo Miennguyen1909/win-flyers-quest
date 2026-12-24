@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+{{FONTCSS}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{color-scheme:dark;background:#0F110B;color:#F5F1E8;font:400 16px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+body{margin:0}
+#app{display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh;padding:14px 20px 16px;gap:12px;background:#0F110B}
+header{display:flex;align-items:baseline;gap:14px;min-width:0}
+header a{color:#B4C384;font-weight:600;text-decoration:none;white-space:nowrap}header a:hover{text-decoration:underline}
+h1{font-size:18px;font-weight:700;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+#view{min-height:0;display:grid;place-items:center;overflow:hidden}
+canvas{display:block;border-radius:12px;cursor:pointer;background:#12140E;box-shadow:0 0 0 1px rgba(245,241,232,.12)}
+#ctl{display:grid;gap:10px}
+#bar{position:relative;height:22px;cursor:pointer;touch-action:none;display:flex;align-items:center}
+#bar::before{content:"";position:absolute;left:0;right:0;height:6px;border-radius:3px;background:rgba(245,241,232,.18)}
+#fill{position:absolute;left:0;height:6px;border-radius:3px;background:#93A460}
+#knob{position:absolute;width:16px;height:16px;border-radius:50%;background:#F5F1E8;transform:translateX(-50%)}
+#bar i{position:absolute;width:3px;height:12px;margin-left:-1px;border-radius:2px;background:#E9BE4B}
+#tip{position:absolute;bottom:24px;transform:translateX(-50%);background:#F5F1E8;color:#14170C;font-size:13px;font-weight:600;padding:3px 9px;border-radius:7px;white-space:nowrap;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.up{font:600 14px/1 "Be Vietnam Pro",system-ui,sans-serif;color:#F5F1E8;background:rgba(245,241,232,.09);border:0;border-radius:10px;min-height:40px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+button:hover,.up:hover{background:rgba(245,241,232,.17)}
+button:focus-visible,#bar:focus-visible,.up:focus-within,a:focus-visible{outline:3px solid #E9BE4B;outline-offset:2px}
+button[aria-pressed=true]{background:#93A460;color:#10140A}
+.seg{display:flex}.seg button{border-radius:0}.seg button:first-child{border-radius:10px 0 0 10px}.seg button:last-child{border-radius:0 10px 10px 0}
+#play{width:52px;justify-content:center;background:#F5F1E8;color:#14170C}#play svg{width:20px;height:20px;fill:currentColor}
+#play .b,#play[data-on=true] .a{display:none}#play[data-on=true] .b{display:block}
+#time{font-variant-numeric:tabular-nums;font-weight:600;font-size:14px;min-width:92px}
+#export{margin-left:auto;background:#E9BE4B;color:#14170C}#export:hover{background:#F4D06F}
+.up input{position:absolute;opacity:0;width:1px;height:1px}
+#msg{font-size:14px;color:rgba(245,241,232,.74);min-height:21px}
+.rec .row>:not(#export):not(#time){opacity:.35;pointer-events:none}
+.embed #app{padding:0;grid-template-rows:minmax(0,1fr) auto;background:transparent;height:100dvh}.embed header,.embed .seg,.embed #msg:not(.on){display:none}
+.render body,.render{background:#000}.render #app{padding:0;display:block}.render header,.render #ctl{display:none}.render canvas{width:auto!important;height:auto!important;border-radius:0}
+@media (max-width:640px){#app{padding:10px}.opt{display:none}#export{margin-left:0}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><a href="index.html" target="_top">Studio</a><h1>{{H1}}</h1></header>
+<div id="view"><canvas id="stage" width="1920" height="1080" role="img" aria-label="{{H1}}"></canvas></div>
+<div id="ctl">
+<div id="bar" role="slider" tabindex="0" aria-label="Tua video" aria-valuemin="0"><div id="fill"></div><div id="knob"></div><span id="tip" hidden></span></div>
+<div class="row">
+<button id="play" aria-label="Phát"><svg class="a" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg><svg class="b" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+<button id="replay">Xem lại</button><span id="time">0:00</span>
+<span class="seg"><button data-fmtb="l">16:9 Ngang</button><button data-fmtb="p">9:16 Dọc</button></span>
+<button id="cc" aria-pressed="true">Phụ đề</button><button id="snd" aria-pressed="true">Âm thanh</button><button id="theme" class="opt" aria-pressed="false">Nền sáng</button>
+<label class="up opt">Nạp lời thu<input id="vo" type="file" accept="audio/*"></label><button id="full" class="opt">Toàn màn hình</button>
+<button id="export">Export Clean Video</button>
+</div>
+<div id="msg" role="status">Phím tắt: Space phát, ← → tua 1 giây, dấu phẩy và chấm tua từng khung, V đổi khung, C phụ đề.</div>
+</div>
+</div>
+<script>
+{{CODE}}
+boot();
+</script>
+</body>
+</html>

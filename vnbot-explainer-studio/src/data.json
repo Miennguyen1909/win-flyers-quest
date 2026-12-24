@@ -1,0 +1,446 @@
+[
+ {
+  "no": 1,
+  "title": "Đội trực AI cho shop của bạn",
+  "sub": "Khách nhắn đêm, có bot đọc tin và soạn sẵn câu trả lời",
+  "dur": 52.2,
+  "cues": [
+   [
+    0.7,
+    "Mười một giờ đêm, khách nhắn hỏi giá. Cả shop ngủ hết rồi."
+   ],
+   [
+    4.95,
+    "Sáng mở máy trả lời thì người ta mua chỗ khác mất tiêu."
+   ],
+   [
+    9.3,
+    "Đây là VNBot: đội bot AI trực tin nhắn, làm việc bằng tiếng Việt."
+   ],
+   [
+    14.95,
+    "Khách nhắn tới, bé Sen tự mở bảng giá, tra luôn phí ship."
+   ],
+   [
+    19.4,
+    "Rồi soạn sẵn câu trả lời, đúng giá, đúng chính sách của mình."
+   ],
+   [
+    24.05,
+    "Anh chị liếc qua, bấm Gửi. Khách nhận được liền."
+   ],
+   [
+    28.2,
+    "Bảy giờ sáng, bé Chưng gom doanh thu, đơn mới, báo cáo gọn lỏn."
+   ],
+   [
+    33.2,
+    "Có sẵn hai mươi hai mẫu bot tiếng Việt, khỏi mò từ đầu."
+   ],
+   [
+    37.55,
+    "Cài trên máy thì bot làm khi máy mở. Muốn trực xuyên đêm, đặt VNBot lên máy chủ riêng."
+   ],
+   [
+    44.15,
+    "Tải miễn phí tại vnbot.run, giao việc đầu tiên ngay tối nay nghen anh chị."
+   ]
+  ]
+ },
+ {
+  "no": 2,
+  "title": "Mỗi phòng ban một Không gian riêng",
+  "sub": "Tách bot, trò chuyện, trí nhớ và kết nối theo từng phòng ban",
+  "dur": 50.8,
+  "cues": [
+   [
+    0.7,
+    "Kế toán đọc nhầm chat của sale. Chi nhánh này thấy số của chi nhánh kia."
+   ],
+   [
+    5.75,
+    "Dữ liệu dồn một chỗ, sớm muộn gì cũng có chuyện."
+   ],
+   [
+    9.65,
+    "Trong VNBot, mỗi phòng ban có một Không gian riêng."
+   ],
+   [
+    13.95,
+    "Bấm dấu cộng trên thanh bên, chọn Không gian riêng mới."
+   ],
+   [
+    17.85,
+    "Đặt tên Bán hàng, bấm Tạo không gian. Vậy là xong."
+   ],
+   [
+    22.05,
+    "Bot, trò chuyện, trí nhớ, kết nối ứng dụng: nhà nào ở nhà nấy."
+   ],
+   [
+    26.85,
+    "Thêm nhân viên thì vô mục Thành viên, sao chép link mời rồi gửi qua."
+   ],
+   [
+    31.95,
+    "Link dùng một lần, hết hạn sau bảy ngày. Họ chỉ thấy đúng Không gian đó."
+   ],
+   [
+    37.2,
+    "Nhớ bật Kết nối từ xa trước khi mời, vì dữ liệu nằm trên máy mình."
+   ],
+   [
+    42.45,
+    "Dọn nhà cho gọn, rồi mới tuyển bot. Vô vnbot.run làm thử liền nghen anh chị."
+   ]
+  ]
+ },
+ {
+  "no": 3,
+  "title": "Dạy bot thuộc bảng giá như nhân viên ruột",
+  "sub": "Tạo bot, đưa tài liệu, dặn quy tắc và sửa Trí nhớ",
+  "dur": 48.4,
+  "cues": [
+   [
+    0.7,
+    "Kèm một bạn sale cả tháng mới thuộc bảng giá. Vừa thuộc xong thì nghỉ."
+   ],
+   [
+    5.45,
+    "Dạy bot thì dạy một lần. Nó nhớ, rồi ở lại với mình."
+   ],
+   [
+    10,
+    "Bấm dấu cộng, chọn Bot mới, đặt tên là Sen, bấm Tạo."
+   ],
+   [
+    14.5,
+    "Thả bảng giá, chính sách đổi trả, câu hỏi hay gặp vô khung chat."
+   ],
+   [
+    19.1,
+    "Dặn thêm: cái gì không có trong file thì nói để em hỏi lại, đừng đoán."
+   ],
+   [
+    24.45,
+    "Bot ghi vô Trí nhớ. Sai chỗ nào, mình mở ra sửa chỗ đó."
+   ],
+   [
+    29.35,
+    "Giờ thử liền: bốn hộp trà sen, giao qua Campuchia, hết bao nhiêu?"
+   ],
+   [
+    33.9,
+    "Biết thì trả lời, chưa chắc thì hỏi lại sếp. Vậy mới là nhân viên ruột."
+   ],
+   [
+    39.25,
+    "Bắt đầu với ba file thôi: bảng giá, chính sách, câu hỏi hay gặp. Vô vnbot.run nghen anh chị."
+   ]
+  ]
+ },
+ {
+  "no": 4,
+  "title": "Đưa Zalo vào VNBot: làm đúng, hiểu đúng",
+  "sub": "Kết nối Zalo qua plugin cộng đồng và các giới hạn cần biết",
+  "dur": 48.8,
+  "cues": [
+   [
+    0.7,
+    "Khách Việt nhắn Zalo suốt ngày, mà bạn sale thì chỉ có hai tay."
+   ],
+   [
+    5.45,
+    "Đưa Zalo vô VNBot được không? Được, nhưng phải hiểu cho đúng."
+   ],
+   [
+    10.55,
+    "Bấm Kết nối ứng dụng, qua Các tiện ích mở rộng, tìm Zalo."
+   ],
+   [
+    15.25,
+    "Xem trước coi nó xin quyền gì. Ưng thì bấm Kết nối."
+   ],
+   [
+    19.55,
+    "Khách nhắn tới, bot mở file tồn kho, soạn nháp. Mình bấm Gửi là khách nhận."
+   ],
+   [
+    25.2,
+    "Nói thẳng nghen: plugin này của cộng đồng, còn thử nghiệm, chưa phải kết nối Zalo OA."
+   ],
+   [
+    31.45,
+    "Xài tài khoản thử trước, đọc kỹ điều khoản Zalo, kẻo bị hạn chế."
+   ],
+   [
+    36.35,
+    "Muốn chắc hơn thì có Telegram, Slack, WhatsApp trong mục Nhắn tin."
+   ],
+   [
+    41.25,
+    "Kẹt chỗ nào, vô nhóm Zalo cộng đồng VNBot hỏi, có người chỉ liền."
+   ]
+  ]
+ },
+ {
+  "no": 5,
+  "title": "Sếp duyệt một chạm, kẹt thì tiếp quản",
+  "sub": "Chế độ Hỏi, thẻ duyệt, duyệt trên điện thoại và nút Tiếp quản",
+  "dur": 46.2,
+  "cues": [
+   [
+    0.7,
+    "Sợ nhất là bot hứa bậy với khách: giảm năm chục phần trăm cho vui."
+   ],
+   [
+    5.45,
+    "Nên trong VNBot, bot làm, còn sếp chốt."
+   ],
+   [
+    9.2,
+    "Vô Cài đặt, mục Phê duyệt, để chế độ Hỏi."
+   ],
+   [
+    12.75,
+    "Từ đó, trước khi gửi, chi tiền hay sửa dữ liệu, bot dừng lại xin phép."
+   ],
+   [
+    18,
+    "Đúng thì Cho phép một lần. Sai thì Từ chối. Quen rồi thì cho phép luôn."
+   ],
+   [
+    23.25,
+    "Đang ngồi cà phê vẫn duyệt được trên điện thoại."
+   ],
+   [
+    27,
+    "Gặp trang bắt đăng nhập, bot báo Cần bạn. Mình bấm Tiếp quản, xong thì trả lại."
+   ],
+   [
+    32.65,
+    "Việc chạy nền mà ba mươi phút không ai duyệt thì bot không làm. Vậy mới yên tâm."
+   ],
+   [
+    38.45,
+    "Giao việc cho bot, giữ quyền chốt cho mình. Vô vnbot.run nghen anh chị."
+   ]
+  ]
+ },
+ {
+  "no": 6,
+  "title": "Hỏi hàng, kiểm kho, lên đơn ngay trong chat",
+  "sub": "Đối chiếu tồn kho, báo giá và ghi đơn vào Google Sheets",
+  "dur": 46.7,
+  "cues": [
+   [
+    0.7,
+    "Khách hỏi còn hàng không. Sale chạy đi dò kho, quay lại thì khách lặn mất."
+   ],
+   [
+    5.75,
+    "Để bot tra kho, báo giá, lên đơn ngay trong khung chat."
+   ],
+   [
+    10.05,
+    "Khách hỏi ba món một lượt. Bot mở file tồn kho, dò từng dòng."
+   ],
+   [
+    14.75,
+    "Còn thì báo giá. Hết thì nói hết, rồi gợi ý món gần giống."
+   ],
+   [
+    19.45,
+    "Khách chốt, bot cộng tiền, soạn sẵn dòng đơn cho Google Sheets."
+   ],
+   [
+    24,
+    "Trước khi ghi, nó hỏi mình một câu. Bấm cho phép là đơn vô sổ."
+   ],
+   [
+    29.3,
+    "Nói thiệt: VNBot chưa có kết nối sẵn với KiotViet hay Sapo."
+   ],
+   [
+    34.75,
+    "Mình xuất tồn kho ra Excel, đưa bot đọc là được."
+   ],
+   [
+    38.95,
+    "Thử với mười mã bán chạy nhất trước đã. Vô vnbot.run nghen anh chị."
+   ]
+  ]
+ },
+ {
+  "no": 7,
+  "title": "Đặt lịch, nhắc lịch, không sót khách",
+  "sub": "Giữ chỗ trên Google Calendar và Quy trình nhắc khách mỗi chiều",
+  "dur": 45.4,
+  "cues": [
+   [
+    0.7,
+    "Khách đặt lịch rồi quên. Một ngày hai ghế trống, cuối tháng mất cả chục triệu."
+   ],
+   [
+    5.75,
+    "Để bot giữ lịch, nhắc khách giùm, mình khỏi phải canh từng người."
+   ],
+   [
+    10.3,
+    "Nối Google Calendar vô. Khách xin chiều thứ Bảy, bot dò giờ trống."
+   ],
+   [
+    15.55,
+    "Ba giờ còn chỗ. Bot hỏi: thêm sự kiện lịch? Mình bấm cho phép."
+   ],
+   [
+    20.55,
+    "Rồi tạo Quy trình: năm giờ chiều mỗi ngày, soạn tin nhắc khách ngày mai."
+   ],
+   [
+    25.95,
+    "Khách xin dời giờ thì bot tìm chỗ trống khác, hỏi mình xong mới đổi lịch."
+   ],
+   [
+    31.2,
+    "Nhớ là máy chạy VNBot phải đang mở. Máy tắt thì quy trình không chạy đúng giờ."
+   ],
+   [
+    37.3,
+    "Bớt một ghế trống mỗi ngày là thấy khác liền. Vô vnbot.run nghen anh chị."
+   ]
+  ]
+ },
+ {
+  "no": 8,
+  "title": "Họp xong là có việc, khỏi gõ biên bản",
+  "sub": "Cho bot Aimie Nguyễn vào Google Meet, chép lời rồi giao việc",
+  "dur": 46.8,
+  "cues": [
+   [
+    0.7,
+    "Họp một tiếng, gõ biên bản thêm một tiếng, mà việc thì không ai nhớ."
+   ],
+   [
+    5.45,
+    "Cho Aimie Nguyễn đi họp chung. Aimie là tên mình đặt cho bot."
+   ],
+   [
+    10.55,
+    "Mở Cuộc họp, dán liên kết Google Meet, bấm Tham gia cuộc họp."
+   ],
+   [
+    15.45,
+    "Xin phép mọi người ghi âm trước, rồi cho Aimie vô phòng."
+   ],
+   [
+    19.9,
+    "Họp xong là có bản chép lời, ghi rõ ai nói câu nào."
+   ],
+   [
+    24.35,
+    "Hỏi: mình chốt gì, ai làm, hạn khi nào? Aimie liệt kê từng việc."
+   ],
+   [
+    29.35,
+    "Duyệt một cái, danh sách việc bay vô Slack của nhóm."
+   ],
+   [
+    33.55,
+    "Zoom, Microsoft Teams cũng được. Cần nối Recall.ai trước, bên đó tính phí riêng."
+   ],
+   [
+    39.55,
+    "Họp vậy mới đáng họp. Vô vnbot.run làm thử nghen anh chị."
+   ]
+  ]
+ },
+ {
+  "no": 9,
+  "title": "Đánh thức khách cũ đang ngủ trong file Excel",
+  "sub": "Lọc khách lâu chưa mua, soạn tin riêng và hẹn chạy mỗi tuần",
+  "dur": 49.7,
+  "cues": [
+   [
+    0.7,
+    "Khách mới thì tốn tiền quảng cáo. Khách cũ thì nằm im trong file Excel."
+   ],
+   [
+    5.75,
+    "Sao mình không hỏi thăm người đã từng mua?"
+   ],
+   [
+    9.2,
+    "Đưa bot file khách hàng, biểu nó lọc ai hai tháng rồi chưa quay lại."
+   ],
+   [
+    14.2,
+    "Một ngàn hai trăm bốn mươi tám khách, lọc còn tám mươi sáu người."
+   ],
+   [
+    18.9,
+    "Rồi bot viết riêng cho từng người. Chị Lan mê trà sen thì nhắc trà sen."
+   ],
+   [
+    24.15,
+    "Mình duyệt xong bot gửi qua Gmail. Thứ Hai nào cũng tự lọc lại."
+   ],
+   [
+    29.45,
+    "Nói thẳng: VNBot không có nút gửi hàng loạt lên Zalo OA."
+   ],
+   [
+    34.6,
+    "Muốn gửi ở đó thì đem danh sách qua công cụ của Zalo, và chỉ nhắn người đã đồng ý."
+   ],
+   [
+    41.1,
+    "Khách cũ không khó, chỉ là lâu rồi chưa ai hỏi thăm. Vô vnbot.run nghen anh chị."
+   ]
+  ]
+ },
+ {
+  "no": 10,
+  "title": "Phân quyền, ngân sách, bảo mật",
+  "sub": "Ai được vào, tốn bao nhiêu, dữ liệu nằm ở đâu",
+  "dur": 48,
+  "cues": [
+   [
+    0.7,
+    "Trước khi giao việc lớn cho bot, sếp nào cũng hỏi ba câu."
+   ],
+   [
+    4.95,
+    "Ai được vô? Tốn bao nhiêu? Dữ liệu nằm ở đâu?"
+   ],
+   [
+    8.75,
+    "Tập cuối, mình trả lời từng câu một."
+   ],
+   [
+    11.95,
+    "Câu một: chia vai Chủ sở hữu, Quản trị viên, Thành viên. Ai nghỉ thì gỡ ra."
+   ],
+   [
+    17.8,
+    "Câu hai: vô Mức sử dụng, coi bot nào tốn bao nhiêu token, bao nhiêu tiền."
+   ],
+   [
+    23.25,
+    "Rồi đặt giới hạn chi tiêu bên nhà cung cấp mô hình cho chắc."
+   ],
+   [
+    27.85,
+    "Câu ba: dữ liệu nằm trên máy mình. Phần đang xử lý thì đi qua mô hình AI mình chọn."
+   ],
+   [
+    34.45,
+    "Mật khẩu cất trong Kho bảo mật. Công cụ nào không ưng thì bấm Chặn."
+   ],
+   [
+    39.65,
+    "Kiểm soát được thì mới dám giao việc lớn. Vô vnbot.run bắt đầu nghen anh chị."
+   ]
+  ]
+ }
+]
