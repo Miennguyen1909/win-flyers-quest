@@ -1,10 +1,10 @@
 # Sếp Về Sớm
 
-Game 3D chạy trên trình duyệt, giúp chủ doanh nghiệp nhỏ hiểu VNBot bằng cách chơi. Một lượt chơi khoảng 7 đến 9 phút, trên máy tính, máy tính bảng và điện thoại.
+Game 3D nhập vai chạy trên trình duyệt. Người chơi vào vai chủ doanh nghiệp, trưởng phòng hoặc nhân viên, đi lại trong văn phòng, rồi tự tay dùng một bản mô phỏng ứng dụng VNBot để làm 38 nhiệm vụ. Chơi trên máy tính, máy tính bảng và điện thoại.
 
 ## Chơi ngay
 
-Bấm đúp vào `index.html`. Toàn bộ game nằm trong một file này (khoảng 1,1 MB). Không cần cài gì, không cần mạng.
+Bấm đúp vào `index.html`. Toàn bộ game nằm trong một file này (khoảng 1,4 MB). Không cần cài gì, không cần mạng.
 
 | | Máy tính | Điện thoại |
 |---|---|---|
@@ -15,7 +15,42 @@ Bấm đúp vào `index.html`. Toàn bộ game nằm trong một file này (kho�
 | Gọi cả đội | Phím Q | Bấm @everyone |
 | Tạm dừng, tắt tiếng | Esc, M | Hai nút góc trên |
 
-## Tư duy thiết kế
+## Hai cách chơi
+
+- **Nhập vai** (phần chính): 6 vai, 38 nhiệm vụ, tiến độ và số sao lưu riêng từng vai.
+- **Ca trực** (chơi nhanh): bản đầu tiên, 5 ngày ở tiệm trà, khoảng 7 đến 9 phút.
+
+Ngoài ra có **Dùng tự do**: mở thẳng ứng dụng mô phỏng, không nhiệm vụ, không chấm điểm.
+
+## Nhập vai
+
+| Vai | Nhân vật | Nhiệm vụ | Học được gì |
+|---|---|---|---|
+| Chủ doanh nghiệp | Sếp Hà | 12 | Lập Không gian và bot đầu tiên, Chỉ dẫn, quy trình, Phê duyệt, Kho bot, trang số liệu, mời trưởng phòng, xử lý sự cố, chặn lừa đảo, họp |
+| Trưởng phòng | Thu, Marketing | 10 | Sơ đồ đội bot, Trí nhớ chung, trang đề xuất, Kỹ năng, Bảng việc, Lịch, Bộ sưu tập, nhóm bot, sửa Chỉ dẫn mâu thuẫn |
+| Chăm sóc khách | Ngân | 4 | Phân loại tin, duyệt câu trả lời, kỹ năng trả lời khách, trang khiếu nại |
+| Nội dung | Tú | 4 | Tách một chuyện thành nhiều bài, kịch bản, nhóm viết và soát, kho ý tưởng |
+| Kinh doanh | Khải | 4 | Tìm khách sỉ, báo giá, theo dõi lời hứa, trang gửi khách |
+| Kế toán và Kho | Phúc | 4 | Đối chiếu kho, hoá đơn, cảnh báo sắp hết hàng, khoá sổ |
+
+**Vòng chơi.** Đi trong văn phòng tới người đang cần, nghe chuyện, ngồi vào máy, làm việc trên ứng dụng, nhận sao và một điều ghi vào Sổ tay. Bot tạo trong nhiệm vụ sẽ xuất hiện trong văn phòng.
+
+**Giúp người mới.** Nhiệm vụ đầu của mỗi vai luôn chỉ chỗ bấm. Từ nhiệm vụ hai, nút "Chỉ chỗ bấm" tính vào điểm. Lời giao việc và chỉ dẫn có thể ghép từ thẻ gợi ý, trong đó có thẻ sai kèm lời giải thích, hoặc tự gõ.
+
+**Chấm điểm.** Tối đa ba sao, trừ theo số lần làm sai và số lần nhờ chỉ chỗ. Có 7 năng lực trong Hồ sơ. Xong một vai thì nhận giấy chứng nhận tải về được.
+
+### Ứng dụng mô phỏng giống và khác thật ở đâu
+
+Bố cục, tên nút, tên mục và thứ tự thao tác dựng theo app.vnbot.run và mã nguồn bản 0.7.0 (tháng 12/2026). Khác biệt:
+
+- Bot trả lời theo kịch bản, không có AI thật. Dùng tự do thì bot nói rõ mình chỉ mô phỏng.
+- Không nối ứng dụng thật, không gửi thư, không gọi mạng.
+- Tên mô hình AI rút gọn. Danh sách ứng dụng kết nối và mẫu trong Kho bot chỉ là một phần.
+- Không có phần thanh toán, quản trị máy chủ, điều khiển máy tính từ xa.
+- Khi VNBot đổi giao diện, phần này phải sửa tay theo.
+- Công ty Trà Sen Việt, nhân vật, số liệu và email đều hư cấu. Email dùng đuôi `.vidu`, không tồn tại.
+
+## Tư duy thiết kế của Ca trực
 
 **Ý tưởng.** Chủ tiệm không mua "AI". Họ mua việc được về nhà sớm. Vì vậy game không mở đầu bằng tính năng mà mở đầu bằng cảm giác quá tải: thứ Hai, một mình lo bốn quầy việc, tan làm lúc 23:40. Đến thứ Sáu, cùng bốn quầy đó, sếp chèo thuyền về trước hoàng hôn.
 
@@ -73,19 +108,25 @@ Lưu ý:
 
 - Trên điện thoại nên mở trang riêng. Khung nhúng nhỏ làm khó thao tác kéo.
 - Nếu trang có Content-Security-Policy, trang game cần cho phép `script-src 'unsafe-inline'`, `style-src 'unsafe-inline'`, `font-src data:`, `img-src data:`.
-- Tiến độ lưu trong trình duyệt người chơi (khóa `vnbot-game.v1`). Game không gửi dữ liệu đi đâu. Muốn đo lượt bấm nút cuối game, thêm mã đo của website vào hàm `summary` trong `src/ui/hud.js`.
+- Tiến độ lưu trong trình duyệt người chơi (khóa `vnbot-game.v1` và `vnbot-game.rpg.v1`). Game không gửi dữ liệu đi đâu. Muốn đo lượt bấm nút cuối game, thêm mã đo của website vào hàm `summary` trong `src/ui/hud.js`.
 
 ## Sửa game
 
 ```bash
 npm install
 npm run build      # gộp src/ thành index.html
-npm test           # kiểm tra thao tác và chơi tự động trọn 5 ngày
+npm test           # kiểm tra thao tác, tự chơi hết Ca trực và 38 nhiệm vụ
 ```
 
 | Muốn sửa | Mở file |
 |---|---|
-| Nội dung thẻ duyệt, Trí nhớ, Chỉ dẫn | `src/game/cards.js` |
+| Nhiệm vụ của Sếp, Trưởng phòng, Nhân viên | `src/rpg/chu.js`, `truong.js`, `nhanvien.js` |
+| Các loại mục tiêu và cách chấm | `src/rpg/goals.js` |
+| Luật chơi, sao, Sổ tay, chứng nhận | `src/rpg/rpg.js`, `rpg.css` |
+| Văn phòng 3D và nhân vật | `src/rpg/hub.js` |
+| Giao diện ứng dụng mô phỏng | `src/app/app.js`, `screens.js`, `app.css` |
+| Bot trả lời ngoài kịch bản | `src/app/brain.js` |
+| Ca trực: nội dung thẻ duyệt, Trí nhớ, Chỉ dẫn | `src/game/cards.js` |
 | Độ khó, lời thoại, kịch bản từng ngày | `src/game/game.js` (`DAYS`, `day1` đến `day6`) |
 | Chữ và nút ở màn hình đầu, bảng tổng kết | `src/ui/hud.js` |
 | Màu, cỡ chữ, bố cục | `src/ui/style.css` |
@@ -96,8 +137,10 @@ npm test           # kiểm tra thao tác và chơi tự động trọn 5 ngày
 
 Ba mức đồ hoạ: Đẹp nhất, Vừa, Nhẹ. Game tự hạ mức khi máy chậm (dưới khoảng 43 khung hình một giây), và người chơi tự đổi được trong bảng tạm dừng. Thêm `?q=0`, `?q=1`, `?q=2` vào địa chỉ để ép một mức.
 
-Công cụ kiểm tra: `tests/smoke.mjs` (thao tác), `tests/play.mjs` (chơi tự động), `tests/balance.sh` (cân độ khó với người chơi giỏi, vừa, ẩu), `tests/shots.mjs` (chụp cảnh). Các bài này cần Playwright.
+Kiểm tra phần nhập vai: `tests/rpg.mjs` (tự bấm nút thật để làm hết 38 nhiệm vụ, thêm `mobile` để thử khổ điện thoại), `tests/rpgui.mjs` (đi bộ, phím tắt, chọn sai, bỏ dở, tải lại), `tests/rpgshots.mjs` (chụp cảnh).
+
+Kiểm tra Ca trực: `tests/smoke.mjs` (thao tác), `tests/play.mjs` (chơi tự động), `tests/balance.sh` (cân độ khó với người chơi giỏi, vừa, ẩu), `tests/shots.mjs` (chụp cảnh). Các bài này cần Playwright.
 
 ## Giấy phép
 
-three.js (MIT), N8AO (CC0), phông Be Vietnam Pro (OFL, xem `src/assets/OFL.txt`). Logo và linh vật VNBot thuộc chủ dự án VNBot. Mọi mô hình 3D và âm thanh còn lại do mã nguồn này tự tạo.
+three.js (MIT), N8AO (CC0), biểu tượng Lucide (ISC), phông Be Vietnam Pro (OFL, xem `src/assets/OFL.txt`). Logo và linh vật VNBot thuộc chủ dự án VNBot. Mọi mô hình 3D và âm thanh còn lại do mã nguồn này tự tạo.

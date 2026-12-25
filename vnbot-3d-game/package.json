@@ -4,7 +4,7 @@
   "description": "Sếp Về Sớm: game 3D giới thiệu VNBot",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node tests/smoke.mjs && node tests/play.mjs 0.95 0.25 1"
+    "test": "node tests/smoke.mjs && node tests/rpgui.mjs && node tests/rpg.mjs && node tests/play.mjs 0.95 0.25 1"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

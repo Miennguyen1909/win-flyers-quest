@@ -46,7 +46,7 @@ export class World {
     const g = new THREE.CircleGeometry(170, 64); const s = { ...WATER, uniforms: THREE.UniformsUtils.clone(WATER.uniforms) };
     this.lake = new Reflector(g, { textureWidth: 512, textureHeight: 512, clipBias: 0.02, shader: s, multisample: 0 }); this.lake.rotation.x = -Math.PI / 2; this.lake.position.y = -1.05; this.root.add(this.lake); this.lakeU = this.lake.material.uniforms; const orig = this.lake.onBeforeRender; this.lake.onBeforeRender = (...a) => { if (this.lakeU.mir.value > 0.5 && (this.stage.q === 2 || (this.odd = !this.odd))) { this.hideInMirror(true); orig.apply(this.lake, a); this.hideInMirror(false); } };
   }
-  hideInMirror(v) { if (this.grass) this.grass.visible = !v; }
+  hideInMirror(v) { if (this.grass) this.grass.visible = !v && !this.off; }
   ripple(x, z, p = 1) { const r = this.lakeU.rip.value[this.ripI++ % 4]; r.set(x, z, 0, p); }
   land() {
     const N = 180, rows = [[0, 0.0], [0.86, 0], [0.96, -0.02], [1.0, -0.12], [1.02, -0.36], [0.985, -0.75], [1.0, -1.2], [0.96, -1.9]], P = [], C = [], I = [], c = new THREE.Color();
