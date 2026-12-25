@@ -1,0 +1,16 @@
+{
+  "name": "sep-ve-som",
+  "version": "1.0.0",
+  "description": "Sếp Về Sớm: game 3D giới thiệu VNBot",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/smoke.mjs && node tests/play.mjs 0.95 0.25 1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "n8ao": "^1.9.4",
+    "three": "^0.170.0"
+  },
+  "private": true,
+  "type": "module"
+}
