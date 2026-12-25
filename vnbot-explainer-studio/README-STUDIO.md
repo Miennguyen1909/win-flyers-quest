@@ -14,7 +14,7 @@ Mỗi tập cũng là một file riêng, gửi đi hoặc mở độc lập đ�
 | 01 | Đội trực AI cho shop của bạn | 52,2 giây | `tap-01.html` |
 | 02 | Mỗi phòng ban một Không gian riêng | 50,8 giây | `tap-02.html` |
 | 03 | Dạy bot thuộc bảng giá như nhân viên ruột | 48,4 giây | `tap-03.html` |
-| 04 | Đưa Zalo vào VNBot: làm đúng, hiểu đúng | 48,8 giây | `tap-04.html` |
+| 04 | Đưa Zalo vào VNBot: làm đúng, hiểu đúng | 50,6 giây | `tap-04.html` |
 | 05 | Sếp duyệt một chạm, kẹt thì tiếp quản | 46,2 giây | `tap-05.html` |
 | 06 | Hỏi hàng, kiểm kho, lên đơn ngay trong chat | 46,7 giây | `tap-06.html` |
 | 07 | Đặt lịch, nhắc lịch, không sót khách | 45,4 giây | `tap-07.html` |
@@ -70,7 +70,7 @@ Video hiện có nhạc nền, hiệu ứng và phụ đề. **Chưa có giọng
 | Tập | Đề bài | Sản phẩm hiện tại | Phim nói gì |
 |---|---|---|---|
 | 1 | Trực 24/7 | Bản cài máy chỉ chạy khi máy mở. Muốn 24/7 phải đặt lên máy chủ. VNBot Cloud ghi "Sắp ra mắt" | Nói rõ cả hai cách |
-| 4 | Kết nối Zalo OA | Không có kết nối Zalo OA. Zalo chỉ có tiện ích cộng đồng, thử nghiệm, có thể làm tài khoản bị hạn chế | Cách nối tiện ích cộng đồng, rủi ro, và kênh có sẵn khác |
+| 4 | Kết nối Zalo OA | Không có kết nối Zalo OA. Zalo cá nhân nối qua cầu nối cộng đồng `zca-js`, thử nghiệm, tài khoản có thể bị hạn chế hoặc khóa | Đúng 3 bước ở `vnbot.run/help`: nhắn bot, bot gửi mã QR, quét bằng Zalo. Kèm rủi ro và kênh có sẵn khác |
 | 5 | Duyệt một chạm trên Zalo | Duyệt trong ứng dụng VNBot, không duyệt trên Zalo | Thẻ "Cho phép một lần" và "Từ chối" thật |
 | 5 | Bot tự nhận câu khó và chuyển cho người | Người bấm "Tiếp quản" khi bot cần | Làm theo nút thật |
 | 6 | Tồn kho KiotViet, Sapo | Không có kết nối nào với KiotViet hay Sapo | Dùng Google Sheets và file xuất từ KiotViet, Sapo |
@@ -83,7 +83,10 @@ Nếu sản phẩm có thêm các tính năng này, sửa lời trong `src/episo
 
 ### Chỗ mô phỏng có rút gọn
 
-- **Tập 3:** hộp "Bot mới" gộp ô đặt tên và phần chọn hình. Trên ứng dụng thật, chọn hình nằm ở cửa sổ riêng.
+- **Tập 3:** hộp "Bot mới" vẽ theo mã nguồn mới nhất (8 hình, không có thẻ "Cổ điển"). Ảnh trong trang trợ giúp là bản cũ hơn, có 5 hình và thẻ "Cổ điển".
+- **Tập 2 và 5:** trang Cài đặt thật chiếm cả cửa sổ, có danh mục bên trái. Phim chỉ vẽ phần đang nói tới, đặt trong hộp nhỏ.
+- **Tập 4:** mã QR là hình minh họa, quét không ra gì. Hình màn hình quét trên điện thoại là vẽ minh họa, không chép giao diện Zalo thật.
+- **Tập 7:** bấm "Thêm điều kiện kích hoạt" rồi hiện luôn lịch hằng ngày, bỏ qua bước chọn trong danh sách.
 - Tên khách, giá, số đơn và doanh thu là dữ liệu mẫu. Các cảnh ứng dụng có nhãn "Mô phỏng · dữ liệu mẫu".
 - Màn hình vẽ lại từ mã nguồn, không phải quay màn hình ứng dụng thật. Nên có một người dùng VNBot xem lại cả 10 tập trước khi đăng.
 
@@ -91,10 +94,18 @@ Nếu sản phẩm có thêm các tính năng này, sửa lời trong `src/episo
 
 Trang giới thiệu có hình bot tự trả lời khách trên Telegram. Trong mã nguồn, người lạ nhắn tới thì bot mặc định không trả lời. Nên sửa hình hoặc ghi thêm điều kiện, tránh khách hiểu nhầm.
 
+Đọc trang thật ngày 25/12/2026, có thêm ba chỗ chưa khớp nhau:
+
+- **Zalo:** trang chủ nói nối "qua plugin", trang trợ giúp nói "chưa có tích hợp chính thức" và hướng dẫn nhắn bot rồi quét QR. Nên thống nhất một cách nói và ghi rủi ro khóa tài khoản ngay ở trang chủ.
+- **Cuộc họp:** trang trợ giúp ghi nút "Tham gia bằng liên kết", ứng dụng ghi "Tham gia cuộc họp".
+- **Ảnh hộp "Bot mới"** trong trang trợ giúp là bản cũ, nên chụp lại.
+
 ## Nguồn đối chiếu
 
 - Mã nguồn VNBot, bản ngày 24/12/2026, gồm các nhãn tiếng Việt trong giao diện.
-- Nội dung trang trợ giúp đọc từ mã nguồn của trang (`apps/www/src/vnbot-help-content.ts`) và thư mục `docs/`. Trang `vnbot.run/help` đang chạy **chưa mở được** từ môi trường dựng phim. Nếu trang thật khác mã nguồn thì phần khác đó chưa được kiểm tra.
+- Trang đang chạy `vnbot.run` (ghi phiên bản 0.7.0), đọc ngày 25/12/2026: trang chủ, `/help/`, `/help/cuoc-hop/`, `/bang-gia/`, `/doanh-nghiep/`, `/kho-bot/`, `/plugins/`. Đã so chữ và ảnh chụp trong trang trợ giúp với phim.
+- Khi ảnh trên trang và mã nguồn khác nhau, phim theo mã nguồn.
+- **Chưa kiểm tra:** chưa cài và bấm thử ứng dụng thật, và chưa thử nối một tài khoản Zalo thật.
 
 ## Sửa nội dung
 
@@ -139,7 +150,7 @@ Phông Be Vietnam Pro dùng theo giấy phép OFL (`src/assets/OFL.txt`). Nhạc
 | 22.1 | Bot, trò chuyện, trí nhớ, kết nối ứng dụng: nhà nào ở nhà nấy. |
 | 26.9 | Thêm nhân viên thì vô mục Thành viên, sao chép link mời rồi gửi qua. |
 | 31.9 | Link dùng một lần, hết hạn sau bảy ngày. Họ chỉ thấy đúng Không gian đó. |
-| 37.2 | Nhớ bật Kết nối từ xa trước khi mời, vì dữ liệu nằm trên máy mình. |
+| 37.2 | Nhớ bật Điều khiển từ xa trước khi mời, vì dữ liệu nằm trên máy mình. |
 | 42.5 | Dọn nhà cho gọn, rồi mới tuyển bot. Vô vnbot.run làm thử liền nghen anh chị. |
 
 ### Tập 03: Dạy bot thuộc bảng giá như nhân viên ruột
@@ -162,13 +173,13 @@ Phông Be Vietnam Pro dùng theo giấy phép OFL (`src/assets/OFL.txt`). Nhạc
 |---|---|
 | 0.7 | Khách Việt nhắn Zalo suốt ngày, mà bạn sale thì chỉ có hai tay. |
 | 5.5 | Đưa Zalo vô VNBot được không? Được, nhưng phải hiểu cho đúng. |
-| 10.6 | Bấm Kết nối ứng dụng, qua Các tiện ích mở rộng, tìm Zalo. |
-| 15.3 | Xem trước coi nó xin quyền gì. Ưng thì bấm Kết nối. |
-| 19.6 | Khách nhắn tới, bot mở file tồn kho, soạn nháp. Mình bấm Gửi là khách nhận. |
-| 25.2 | Nói thẳng nghen: plugin này của cộng đồng, còn thử nghiệm, chưa phải kết nối Zalo OA. |
-| 31.4 | Xài tài khoản thử trước, đọc kỹ điều khoản Zalo, kẻo bị hạn chế. |
-| 36.4 | Muốn chắc hơn thì có Telegram, Slack, WhatsApp trong mục Nhắn tin. |
-| 41.3 | Kẹt chỗ nào, vô nhóm Zalo cộng đồng VNBot hỏi, có người chỉ liền. |
+| 10.6 | Nhắn bot một câu: kết nối Zalo cá nhân qua cầu nối zca. |
+| 15.6 | Bot gửi mã QR. Mở Zalo trên điện thoại ra, quét một cái để đăng nhập. |
+| 21.4 | Khách nhắn tới, bot mở file tồn kho, soạn nháp. Mình bấm Gửi là khách nhận. |
+| 27.1 | Nói thẳng nghen: cầu nối này của cộng đồng, còn thử nghiệm, chưa phải kết nối Zalo OA. |
+| 33.3 | Xài tài khoản Zalo phụ, đừng lấy số đang bán hàng, kẻo bị khóa. |
+| 38.2 | Muốn chắc hơn thì có Telegram, Slack, WhatsApp trong mục Nhắn tin. |
+| 43.1 | Kẹt chỗ nào, vô nhóm Zalo cộng đồng VNBot hỏi, có người chỉ liền. |
 
 ### Tập 05: Sếp duyệt một chạm, kẹt thì tiếp quản
 

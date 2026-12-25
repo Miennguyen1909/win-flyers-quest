@@ -31,7 +31,7 @@ episode({
       { k: 'ext', t: T.d1 + 0.25, logo: 'zalo', who: 'Khách · Zalo', s: 'Shop ơi, combo 3 hộp trà sen giá bao nhiêu? Ship về Đà Nẵng mất mấy ngày?' },
       { k: 'tools', t: T.d1 + 1, dur: T.d2 - T.d1 - 1.1, list: [{ s: 'Đọc bảng giá · Bảng giá 2026.xlsx' }, { s: 'Tra phí ship · Đà Nẵng', ic: 'search' }] },
       { k: 'draft', t: T.d2 + 0.15, id: 'dr', logo: 'zalo', src: 'Zalo', to: 'Khách · Zalo', s: 'Dạ combo 3 hộp trà sen là **450.000đ**, đang miễn phí ship. Về Đà Nẵng mất 2–3 ngày ạ. Chị cho em xin địa chỉ để lên đơn nha!', w: 470 },
-      { k: 'sys', t: send + 0.75, s: 'Đã gửi cho khách trên Zalo', ic: 'check', c: 'ok' },
+      { k: 'bot', t: send + 0.85, s: 'Dạ em gửi cho khách rồi ạ.' },
     ], cam: [{ t: T.d2, z: 1.16, x: 0.55, y: 0.9 }, { t: send + 0.9, z: 1, d: 0.8 }] };
     const chung = { t0: T.d4 - 0.15, t1: T.s1 + 0.1, dir: -1, side, bot: { s: 'Chưng', shape: 'chung' }, items: [
       { k: 'sys', t: 0, s: 'Hôm nay 07:00' },
@@ -53,7 +53,7 @@ episode({
           kinetic('8 giờ sáng trả lời: **khách mua chỗ khác.**', { t0: late, t1: hookEnd(T), x: pick(130, 540), y: pick(450, 300), size: pick(108, 82), max: pick(820, 930), align: pick('left', 'center'), hot: PAL.sen });
         }, 'Mất khách ban đêm'), src: [ph1] },
         scene(T.b - 0.35, T.d1 - 0.2, () => bump(EP(), T.b - 0.35, T.d1 - 0.2), 'Đội trực AI'),
-        { ...scene(sen.t0, sen.t1, () => { app(sen); note('Zalo qua tiện ích cộng đồng, xem tập 04', T.d1 + 1.1, T.d2 - 0.1, 'app'); }, 'Sen trả lời khách'), src: [sen] },
+        { ...scene(sen.t0, sen.t1, () => { app(sen); note('Zalo qua cầu nối cộng đồng, xem tập 04', T.d1 + 1.1, T.d2 - 0.1, 'app'); }, 'Sen trả lời khách'), src: [sen] },
         { ...scene(chung.t0, chung.t1, () => app(chung), 'Báo cáo sáng'), src: [chung] },
         scene(T.s1 - 0.2, T.s2 + 0.15, () => {
           const w = local(T.s1 + 0.08, T.s2 + 0.15); L.bot.forEach((n, i) => floatCard({ ...w, t0: w.t0 + i * 0.09, x: pick(1100 + (i % 2) * 480, 292 + (i % 2) * 496), y: pick(260 + Math.floor(i / 2) * 220, 880 + Math.floor(i / 2) * 200), w: 336, s: pick(1.38, 1.42), ry: -0.2, rx: 0.1, seed: i, rows: [{ k: 'li', mas: L.sh[i], s: n }] }));

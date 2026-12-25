@@ -11,7 +11,7 @@ episode({
     ['d4', 'Bot, trò chuyện, trí nhớ, kết nối ứng dụng: nhà nào ở nhà nấy.', 0.3],
     ['d5', 'Thêm nhân viên thì vô mục Thành viên, sao chép link mời rồi gửi qua.', 0.3],
     ['d6', 'Link dùng một lần, hết hạn sau bảy ngày. Họ chỉ thấy đúng Không gian đó.', 0.2],
-    ['s', 'Nhớ bật Kết nối từ xa trước khi mời, vì dữ liệu nằm trên máy mình.', 0.2],
+    ['s', 'Nhớ bật Điều khiển từ xa trước khi mời, vì dữ liệu nằm trên máy mình.', 0.2],
     ['o', 'Dọn nhà cho gọn, rồi mới tuyển bot. Vô vnbot.run làm thử liền nghen anh chị.'],
   ],
   build(T) {
@@ -27,7 +27,7 @@ episode({
       items: [{ k: 'sys', t: 0, s: 'Hôm nay 09:20' }, { k: 'bot', t: 0, s: 'Dạ em là Sen, trực ở Không gian Bán hàng. Anh chị cần gì cứ nhắn em ạ.' }],
       modals: [
         { t0: T.d5 + 0.15, t1: T.s - 0.1, w: 470, rows: [{ k: 'h', s: 'Thành viên', x: 1 }, { k: 'g', h: 8 }, { k: 'li', av: 'B', c: PAL.olive, s: 'Bạn', r: { kind: 'txt', s: 'Chủ sở hữu' } }, { k: 'li', av: 'L', c: '#B4632F', s: 'Lan', r: { kind: 'txt', s: 'Quản trị viên' } }, { k: 'li', av: 'M', c: PAL.cham, s: 'Mai', from: T.d6 + 2, t0: T.d6 + 2, r: { kind: 'txt', s: 'Thành viên' } }, { k: 'g', h: 8 }, { k: 'btns', list: [{ s: 'Mời', id: 'inv', kind: 'prim', ic: 'plus' }] }, { k: 'g', h: 8, from: inv + 0.1 }, { k: 'li', ic: 'chat', s: 'Mời qua email', id: 'i1', from: inv + 0.1, until: cp + 0.4, t0: inv + 0.1 }, { k: 'li', ic: 'link', s: 'Sao chép link mời', id: 'cp', from: inv + 0.1, until: cp + 0.4, t0: inv + 0.18 }, { k: 'li', ic: 'check', icc: 'ok', s: 'Đã sao chép link mời', from: cp + 0.4, t0: cp + 0.4 }] },
-        { t0: T.s + 0.1, t1: T.o + 0.5, w: 470, rows: [{ k: 'h', s: 'Kết nối', x: 1 }, { k: 'g', h: 8 }, { k: 'li', ic: 'monitor', s: 'Kết nối từ xa', d: 'Chưa bật', until: tog + 0.7, r: { kind: 'tog', id: 'tog', on: () => flip('tog') } }, { k: 'li', ic: 'monitor', s: 'Kết nối từ xa', d: 'Sẵn sàng', dc: 'ok', from: tog + 0.7, r: { kind: 'tog', id: 'tog', on: () => flip('tog') } }, { k: 'g', h: 4 }, { k: 'p', s: 'Bật và giữ máy này trực tuyến để mời thành viên vào Space.' }] },
+        { t0: T.s + 0.1, t1: T.o + 0.5, w: 470, rows: [{ k: 'h', s: 'Điều khiển từ xa', x: 1 }, { k: 'g', h: 4 }, { k: 'p', s: 'Kết nối từ xa', c: 'ink', w: 700, sz: 15 }, { k: 'g', h: 6 }, { k: 'li', ic: 'monitor', s: 'may-cua-shop', d: 'Ngoại tuyến', until: tog + 0.7, r: { kind: 'tog', id: 'tog', on: () => flip('tog') } }, { k: 'li', ic: 'monitor', s: 'may-cua-shop', d: 'Sẵn sàng', dc: 'ok', from: tog + 0.7, r: { kind: 'tog', id: 'tog', on: () => flip('tog') } }, { k: 'g', h: 4 }, { k: 'p', s: 'Bật và giữ máy này trực tuyến để mời thành viên vào Space.' }] },
       ], cam: [{ t: T.d5 + 0.3, z: 1.03, x: 0.5, y: 0.5 }] };
     const hc = { t0: 0.35, t1: hookEnd(T) };
     const box3 = [['Bán hàng', 'sen', 'Sen, Rằn', ['Trò chuyện riêng', 'Trí nhớ riêng', 'Zalo, Google Sheets']], ['Kế toán', 'chung', 'Chưng', ['Trò chuyện riêng', 'Trí nhớ riêng', 'Google Drive']], ['Chi nhánh 2', 'aodai', 'Áo Dài', ['Trò chuyện riêng', 'Trí nhớ riêng', 'Gmail, Google Calendar']]];

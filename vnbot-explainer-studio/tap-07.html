@@ -457,7 +457,7 @@ const ROW = {
       hit(r.id, x, y, w, H);
     },
   },
-  btns: { h: () => 42, d(r, x, y, w) { const ws = r.list.map((b) => btnW(b)), tot = ws.reduce((a, b) => a + b + 9, -9); let cx = r.al === 'r' ? x + w - tot : r.al === 'c' ? x + (w - tot) / 2 : x; r.list.forEach((b, i) => { button(cx, y + 1, 39, b); cx += ws[i] + 9; }); } },
+  btns: { h: () => 42, d(r, x, y, w) { if (r.left) tx(r.left, x + 4, y + 21, 15, S.th.ink, 600); const ws = r.list.map((b) => btnW(b)), tot = ws.reduce((a, b) => a + b + 9, -9); let cx = r.al === 'r' ? x + w - tot : r.al === 'c' ? x + (w - tot) / 2 : x; r.list.forEach((b, i) => { button(cx, y + 1, 39, b); cx += ws[i] + 9; }); } },
   opt: {
     h: (r, w) => 14 + 21 + (r.d ? paraH(r.d, 13.5, 400, w - 58, 1.4) : 0) + 17,
     d(r, x, y, w) { const th = S.th, on = r.on ? r.on(S.t) : 0, H = ROW.opt.h(r, w) - 7, k = press(r.id); box(x, y, w, H, 12, on ? th.sel : th.soft, on ? th.prim : null, 1.8); if (k) withAlpha(k * 0.25, () => box(x, y, w, H, 12, th.prim)); const c = S.ctx; c.strokeStyle = on ? th.prim : th.field; c.lineWidth = on ? 6 : 1.6; c.beginPath(); c.arc(x + 23, y + 23, on ? 6.5 : 8.5, 0, 7); c.stroke(); tx(r.s, x + 44, y + 23, 15.5, th.ink, 700); if (r.d) para(r.d, x + 44, y + 35, 13.5, th.mut, 400, w - 58, 1.4); hit(r.id, x, y, w, H); },
@@ -491,8 +491,15 @@ const ROW = {
   bar: { h: () => 47, d(r, x, y, w) { const th = S.th, k = r.val * E.out((S.t - r.t0) / 1.1); tx(r.s, x, y + 10, 14.5, th.ink, 600); tx(typeof r.r === 'function' ? r.r(S.t) : r.r, x + w, y + 10, 14.5, th.mut, 600, 'right'); box(x, y + 24, w, 10, 5, th.soft); if (k > 0.01) box(x, y + 24, w * k, 10, 5, r.c || th.prim); } },
   tabs: { h: () => 47, d(r, x, y, w) { let cx = x; const th = S.th; r.list.forEach((s, i) => { const id = r.ids && r.ids[i], on = r.on(S.t) === i, bw = mw(s, 14.5, 600) + 26, k = press(id); box(cx, y, bw, 34, 17, on ? th.ink : th.soft); if (k) withAlpha(k * 0.3, () => box(cx, y, bw, 34, 17, th.prim)); tx(s, cx + bw / 2, y + 17.5, 14.5, on ? th.win : th.ink, 600, 'center'); hit(id, cx, y, bw, 34); cx += bw + 8; }); } },
   mas: { h: (r) => r.sz || 112, d(r, x, y, w) { const s = r.sz || 112; mascot(r.shape(S.t), x + w / 2, y + s * 0.53, s, { color: r.color(S.t), hop: r.hop ? r.hop(S.t) : 0 }); } },
-  shapes: { h: () => 87, d(r, x, y, w) { const th = S.th; tx('Hình dáng', x, y + 9, 14, th.mut, 600); const n = r.list.length, g = 9, bw = (w - g * (n - 1)) / n; r.list.forEach((s, i) => { const on = r.on(S.t) === i, bx = x + i * (bw + g); box(bx, y + 22, bw, 57, 12, on ? th.sel : null, on ? th.prim : th.line, on ? 2.2 : 1.2); mascot(s, bx + bw / 2, y + 51, 48, { shadow: false }); hit(r.ids && r.ids[i], bx, y + 22, bw, 57); }); } },
-  colors: { h: () => 64, d(r, x, y, w) { const th = S.th, n = r.list.length; tx('Màu sắc', x, y + 9, 14, th.mut, 600); r.list.forEach((s, i) => { const cx = x + 17 + (i * (w - 34)) / (n - 1), on = r.on(S.t) === i; S.ctx.fillStyle = s; S.ctx.beginPath(); S.ctx.arc(cx, y + 41, 14, 0, 7); S.ctx.fill(); if (on) { S.ctx.strokeStyle = th.ink; S.ctx.lineWidth = 2.2; S.ctx.beginPath(); S.ctx.arc(cx, y + 41, 18, 0, 7); S.ctx.stroke(); } hit(r.ids && r.ids[i], cx - 14, y + 27, 28, 28); }); } },
+  looks: { h: () => 112, d(r, x, y, w) { const th = S.th, cw = w / 4; r.list.forEach((s, i) => { const cx = x + cw * (i % 4 + 0.5), cy = y + 26 + Math.floor(i / 4) * 54, on = r.on(S.t) === i; if (on) box(cx - 25, cy - 25, 50, 50, 13, null, th.prim, 2.4); mascot(s, cx, cy + 1, 45, { shadow: false, color: r.color }); hit(r.ids && r.ids[i], cx - 25, cy - 25, 50, 50); }); } },
+  pal: { h: () => 82, d(r, x, y, w) { const c = S.ctx, cw = w / 6; c.fillStyle = S.th.line; c.fillRect(x, y, w, 1); r.list.forEach((s, i) => { const cx = x + cw * (i % 6 + 0.5), cy = y + 24 + Math.floor(i / 6) * 33; c.fillStyle = s; c.strokeStyle = S.th.line; c.lineWidth = 1.2; c.beginPath(); c.arc(cx, cy, 11.5, 0, 7); c.fill(); c.stroke(); }); } },
+  seg: {
+    h: (r) => (r.d ? 84 : 48), d(r, x, y, w) {
+      const th = S.th, on = r.on(S.t), ws = r.list.map((s) => mw(s, 14, 600) + 24), tot = ws.reduce((a, b) => a + b, 8); tx(r.s, x, y + 19, 15.5, th.ink, 600); let cx = x + w - tot; box(cx, y, tot, 38, 11, th.soft); cx += 4;
+      r.list.forEach((s, i) => { const id = r.ids[i]; if (on === i) box(cx, y + 4, ws[i], 30, 8, th.name === 'dark' ? '#4A4C45' : '#fff', th.line, 1); if (press(id)) withAlpha(press(id) * 0.3, () => box(cx, y + 4, ws[i], 30, 8, th.prim)); tx(s, cx + ws[i] / 2, y + 19.5, 14, on === i ? th.ink : th.mut, 600, 'center'); hit(id, cx, y + 4, ws[i], 30); cx += ws[i]; });
+      if (r.d) para(r.d[on], x, y + 45, 14, th.mut, 400, w, 1.35);
+    },
+  },
   screen: { h: (r) => r.h || 150, d(r, x, y, w) { const H = r.h || 150; box(x, y, w, H, 13, '#10130B'); S.ctx.save(); rr(x + 10, y + 10, w - 20, H - 20, 7); S.ctx.clip(); S.ctx.fillStyle = '#F6F4EC'; S.ctx.fillRect(x + 10, y + 10, w - 20, H - 20); S.ctx.fillStyle = '#E4DCCB'; S.ctx.fillRect(x + 10, y + 10, w - 20, 20); ['#C8322B', '#E9BE4B', '#93A460'].forEach((c, i) => { S.ctx.fillStyle = c; S.ctx.beginPath(); S.ctx.arc(x + 22 + i * 12, y + 20, 3.6, 0, 7); S.ctx.fill(); }); r.draw(x + 10, y + 30, w - 20, H - 40); S.ctx.restore(); hit(r.id, x, y, w, H); } },
   fn: { h: (r) => r.h, d(r, x, y, w) { r.d(x, y, w); } },
 };
@@ -542,16 +549,17 @@ const ITEM = {
   card: { h: (i, w) => rowsH(i.rows, Math.min(w, i.w || 440) - 40) + 32, d(i, x, y, w) { const ww = Math.min(w, i.w || 440), h = ITEM.card.h(i, w); shadow(x, y, ww, h, 18, 14, S.th.shadow * 0.5); box(x, y, ww, h, 18, S.th.name === 'dark' ? '#2B2C29' : '#fff', i.edge ? S.th[i.edge] : S.th.line, i.edge ? 2 : 1.2); drawRows(i.rows, x + 20, y + 16, ww - 40); } },
 };
 /** Thẻ duyệt và bản nháp: mở đủ nút, bấm xong thì thu lại còn một dòng kết quả. */
-function decision(rowsOf, line) {
+function decision(rowsOf, line, yes) {
   const F = (i, w) => ITEM.card.h({ rows: rowsOf(i), w: i.w || 440 }, w);
   const kOf = (i) => { const c = Math.min(clickedAt(i.id + ':ok'), clickedAt(i.id + ':no'), clickedAt(i.id + ':al')); return E.io((S.t - c - 0.35) / 0.4); };
-  return { h: (i, w) => lerp(F(i, w), i.keep ? F(i, w) : 32, kOf(i)), d(i, x, y, w) {
+  const two = (i, w) => mw(line(i) + ' · ' + yes, 15, 600) > w - 36;
+  return { h: (i, w) => lerp(F(i, w), i.keep ? F(i, w) : two(i, w) ? 52 : 32, kOf(i)), d(i, x, y, w) {
     const k = kOf(i), no = clickedAt(i.id + ':no') < Infinity; withAlpha(1 - k * 1.6, () => ITEM.card.d({ rows: rowsOf(i), w: i.w || 440, edge: k > 0 ? null : 'prim' }, x, y, w));
-    withAlpha(k * 2 - 1, () => { icon(no ? 'x' : 'check', x + 10, y + 15, 18, no ? S.th.bad : S.th.ok, 2.8); tx(line(i) + (no ? ' · Đã từ chối' : ' · Đã duyệt'), x + 28, y + 15.5, 15, S.th.mut, 600, 'left', w - 30); });
+    withAlpha(k * 2 - 1, () => { icon(no ? 'x' : 'check', x + 10, y + 15, 18, no ? S.th.bad : S.th.ok, 2.8); const st = no ? 'Đã từ chối' : yes; if (two(i, w)) { tx(line(i), x + 28, y + 15.5, 15, S.th.mut, 600, 'left', w - 30); tx(st, x + 28, y + 37, 14, S.th.mut, 500); } else tx(line(i) + ' · ' + st, x + 28, y + 15.5, 15, S.th.mut, 600, 'left', w - 30); });
   } };
 }
-ITEM.ask = decision(askRows, (i) => i.title.replace(/\?$/, ''));
-ITEM.draft = decision(draftRows, (i) => 'Bản nháp ' + i.src);
+ITEM.ask = decision(askRows, (i) => i.title.replace(/\?$/, ''), 'Đã cho phép một lần');
+ITEM.draft = decision(draftRows, (i) => 'Bản nháp ' + i.src, 'Đã gửi');
 
 function chatList(items, x, y, w, h) {
   const live = items.filter((i) => S.t >= i.t && (i.until === undefined || S.t < i.until)), gap = 13; let tot = 0; const hs = live.map((i) => { const v = (ITEM[i.k].h(i, w) + gap) * E.out((S.t - i.t) / 0.38); tot += v; return v; });
@@ -611,7 +619,7 @@ function app(o) {
     } else {
       const pn = (o.panels || []).reduce((m, q) => Math.max(m, span(q)), 0), sw = 222, pw = 300; chatPane(o, sw, W - sw - pn * pw, H); sidebar(o, sw, H);
     }
-    for (const q of o.panels || []) { const k = span(q); if (k <= 0) continue; const pw = p ? W : 300; at(W - k * pw, 0, 1, () => { c.fillStyle = th.win; c.fillRect(0, 0, pw, H); c.fillStyle = th.line; c.fillRect(0, 0, 1, H); const px = p ? 26 : 20; tx(q.title, px, 28, 16, th.ink, 700); icon('x', pw - 25, 28, 18, th.mut); hit('pclose', pw - 38, 15, 26, 26); let sc = 0; if (q.scroll) for (const [ts, v] of q.scroll) sc = lerp(sc, v, E.io((t - ts) / 0.6)); c.save(); c.beginPath(); c.rect(0, 50, pw, H - 50); c.clip(); drawRows(q.rows, px, 58 - (p ? 0 : sc), pw - px * 2); c.restore(); }); }
+    for (const q of o.panels || []) { const k = span(q); if (k <= 0) continue; const pw = p ? W : 300; at(W - k * pw, 0, 1, () => { c.fillStyle = th.win; c.fillRect(0, 0, pw, H); c.fillStyle = th.line; c.fillRect(0, 0, 1, H); const px = p ? 26 : 20; if (q.back) icon('left', px + 4, 28, 18, th.mut); tx(q.title, q.back ? pw / 2 : px, 28, 16, th.ink, 700, q.back ? 'center' : 'left'); icon('x', pw - 25, 28, 18, th.mut); hit('pclose', pw - 38, 15, 26, 26); let sc = 0; if (q.scroll) for (const [ts, v] of q.scroll) sc = lerp(sc, v, E.io((t - ts) / 0.6)); c.save(); c.beginPath(); c.rect(0, 50, pw, H - 50); c.clip(); drawRows(q.rows, px, 58 - (p ? 0 : sc), pw - px * 2); c.restore(); }); }
     for (const m of o.menus || []) { const k = span(m, 0.25); if (k <= 0) continue; const mwid = 268, hh = m.items.length * 43 + 14, mx = m.x ? m.x(W) : (p ? W : 222) - mwid - 12 + (p ? 0 : 128), my = m.y ?? 48; withAlpha(k, () => at(mx + mwid, my, lerp(0.85, 1, spring(t - m.t0, 3, 0.7)), () => { shadow(-mwid, 0, mwid, hh, 14, 16, th.shadow * 0.8); box(-mwid, 0, mwid, hh, 14, th.pop, th.line, 1.2); m.items.forEach((it, i) => { const y = 7 + i * 43, pk = press(it.id); if (pk) box(-mwid + 6, y, mwid - 12, 41, 9, th.sel); icon(it.ic, -mwid + 28, y + 20.5, 18, th.mut); tx(it.s, -mwid + 49, y + 21, 15, th.ink, 600); hit(it.id, -mwid + 6, y, mwid - 12, 41); }); })); }
     for (const m of o.modals || []) {
       const k = span(m, 0.3); if (k <= 0) continue; withAlpha(k, () => { c.fillStyle = 'rgba(0,0,0,.52)'; c.fillRect(0, 0, W, H); });
@@ -635,6 +643,7 @@ function phone(o) {
   for (const m of o.msgs) { const d = t - m.t; if (d > 0 && d < 1.5) for (let i = 0; i < 3; i++) { const k = E.out((d - i * 0.16) / 1.1); if (k <= 0 || k >= 1) continue; const g = 26 + k * 150, c = S.ctx; c.save(); c.translate(q.x, q.y); c.rotate(q.rz); c.scale(Math.cos(q.ry), 1); c.strokeStyle = m.me ? sk.c : PAL.olive; c.globalAlpha = (1 - k) * 0.6 * q.a; c.lineWidth = 7 * (1 - k) + 1; c.beginPath(); c.roundRect((-w * o.s) / 2 - g, (-h * o.s) / 2 - g, w * o.s + g * 2, h * o.s + g * 2, 46 * o.s + g); c.stroke(); c.restore(); } }
   card3d(q, w, h, () => {
     const c = S.ctx; shadow(0, 0, w, h, 46, 30, 0.5, 26); box(0, 0, w, h, 46, '#0B0B0B', '#4a4a46', 2.5); c.save(); rr(9, 9, w - 18, h - 18, 38); c.clip(); c.fillStyle = sk.bg; c.fillRect(0, 0, w, h); c.fillStyle = sk.c; c.fillRect(0, 0, w, 104); tx(typeof o.clock === 'function' ? o.clock(t) : o.clock || '9:41', 48, 31, 15, '#fff', 700); box(w / 2 - 46, 18, 92, 25, 13, '#0B0B0B'); box(w - 62, 24, 26, 13, 4, null, '#fff', 1.6); c.fillStyle = '#fff'; c.fillRect(w - 59.500, 26.500, 17, 8);
+    if (o.screen) { icon('left', 32, 75, 22, '#fff', 2.4); tx(o.title, 56, 75, 17, '#fff', 700); o.screen(9, 104, w - 18, h - 113); box(w / 2 - 55, h - 19, 110, 4.5, 2.5, '#fff'); c.restore(); return; }
     icon('left', 32, 75, 22, '#fff', 2.4); S.ctx.fillStyle = '#fff'; c.beginPath(); c.arc(68, 75, 18, 0, 7); c.fill(); mascot(o.shape || 'sen', 68, 74, 33, { shadow: false }); tx(o.title || 'Trà Sen Tây Hồ', 96, 67, 16, '#fff', 700, 'left', 210); tx(o.sub || sk.n, 96, 87, 12.5, 'rgba(255,255,255,.85)', 500, 'left', 210); logo(o.skin, w - 44, 75, 26, '#fff');
     // tin nhắn
     const live = o.msgs.filter((m) => t >= m.t), mx = 222, sz = 16.5; let tot = 0; const hs = live.map((m) => { const v = (paraH(m.s, sz, 500, mx) + 22 + 11) * E.out((t - m.t) / 0.3); tot += v; return v; }); c.save(); c.beginPath(); c.rect(0, 104, w, h - 180); c.clip(); let y = 122 - Math.max(0, tot - (h - 208));
@@ -851,13 +860,13 @@ episode({
     ['o', 'Bớt một ghế trống mỗi ngày là thấy khác liền. Vô vnbot.run nghen anh chị.'],
   ],
   build(T) {
-    const ok = T.d2 + 3.1, sv = T.d3_ + 0.1, q = T.d4 + 0.2;
+    const ok = T.d2 + 3.1, tr = T.d3 + 3.4, sv = T.d3_ + 0.1, q = T.d4 + 0.2;
     const side = [SEC('TIỆM NAIL'), BOT('Sương', 'suong', 'Giữ lịch khách', '13:10', { on: 1, work: [T.d1 + 0.9, T.d2 - 0.1] }), BOT('Sen', 'sen', 'Chăm sóc khách', '11:32'), SEC('VẬN HÀNH'), BOT('Chưng', 'chung', 'Báo cáo mỗi sáng', '07:00')];
     const grid = (slots, h) => ({ k: 'fn', h, d(x, y, w) { const n = slots.length, rh = h / n; slots.forEach((s, i) => { const yy = y + i * rh, k = spring(S.t - (s.t ?? 0), 2.2, 0.6); tx(s.h, x, yy + rh / 2, 15, S.th.mut, 600); S.ctx.fillStyle = S.th.line; S.ctx.fillRect(x + 62, yy, w - 62, 1); if (s.s && k > 0) { const bad = s.bad !== undefined && S.t > s.bad; at(x + 66, yy + 4, 1, () => withAlpha(k, () => { const ww = (w - 66) * Math.min(1, k); box(0, 0, ww, rh - 8, 9, bad ? S.th.bad : s.c || PAL.olive); tx(bad ? s.b2 : s.s, 14, (rh - 8) / 2, 15.5, bad ? '#fff' : '#12160A', 700, 'left', w - 90); })); } }); } });
     const a = { t0: T.d1 - 0.4, t1: T.d3 + 0.05, bot: { s: 'Sương', shape: 'suong' }, side, items: [{ k: 'sys', t: 0, s: 'Hôm nay 13:10' }, { k: 'me', t: T.d1 + 0.35, s: 'Chị Mai xin chiều thứ Bảy, làm nail 90 phút. Còn giờ nào em?' }, { k: 'tools', t: T.d1 + 0.95, dur: 1.5, list: [{ s: 'Đọc Google Calendar · Thứ Bảy 26/12', ic: 'cal' }, { s: 'Dò khoảng trống 90 phút', ic: 'search' }] }, { k: 'bot', t: T.d1 + 2.9, s: 'Dạ chiều thứ Bảy còn trống **15:00 đến 16:30** ạ.' },
       { k: 'ask', t: T.d2 + 0.6, id: 'cal', logo: 'googlecalendar', w: 470, title: 'Thêm sự kiện lịch?', src: 'Google Calendar', detail: 'Nail · Chị Mai · **Thứ Bảy 26/12, 15:00–16:30**' }, { k: 'sys', t: ok + 0.8, s: 'Đã thêm vào Google Calendar', ic: 'check', c: 'ok' }], cam: [{ t: T.d2 + 0.4, z: 1.1, x: 0.6, y: 0.7 }] };
     const b = { t0: T.d3 - 0.3, t1: T.s + 0.05, dir: -1, bot: { s: 'Sương', shape: 'suong' }, side, items: [{ k: 'sys', t: 0, s: 'Hôm nay 13:20' }, { k: 'bot', t: 0, s: 'Đã giữ chỗ chị Mai, 15:00 thứ Bảy.' }, { k: 'me', t: q, s: 'Chị Mai xin dời qua Chủ nhật.' }, { k: 'tools', t: q + 0.35, dur: 0.9, list: [{ s: 'Đọc Google Calendar · Chủ nhật 27/12', ic: 'cal' }] }, { k: 'bot', t: q + 1.4, s: '10:00 Chủ nhật còn trống. Em dời lịch qua giờ đó nha?' }, { k: 'ask', t: q + 2.4, id: 'mv', logo: 'googlecalendar', w: 460, title: 'Cập nhật sự kiện lịch?', src: 'Google Calendar', detail: 'Chị Mai: Thứ Bảy 15:00 → **Chủ nhật 10:00**' }],
-      panels: [{ t0: T.d3 + 0.15, t1: T.d4 - 0.15, title: 'Quy trình mới', rows: [{ k: 'in', label: 'Tên', val: 'Nhắc lịch ngày mai', t: T.d3 + 0.45, cps: 26 }, { k: 'g', h: 4 }, { k: 'in', label: 'Chỉ dẫn', lines: 4, val: 'Đọc lịch ngày mai. Soạn tin nhắc từng khách, ghi rõ giờ hẹn. Đưa mình duyệt rồi mới gửi.', t: T.d3 + 1.3, cps: 46 }, { k: 'g', h: 6 }, { k: 'p', s: 'Khi nào chạy', w: 600, sz: 14 }, { k: 'li', ic: 'clock', s: 'Mỗi ngày', t0: T.d3 + 3, r: { kind: 'txt', s: '17:00', c: 'ink' } }, { k: 'g', h: 6 }, { k: 'btns', list: [{ s: 'Lưu', id: 'sv', kind: 'prim', doneS: 'Đã lưu' }, { s: 'Chạy ngay', kind: 'sec' }] }] }] };
+      panels: [{ t0: T.d3 + 0.15, t1: T.d4 - 0.15, title: 'Quy trình', back: 1, rows: [{ k: 'fn', h: 46, d(x, y, w) { toggle(x, y + 5, 1); tx('Đang hoạt động', x + 50, y + 17, 14.5, S.th.ink, 500); button(x + w - 88, y, 34, { s: 'Chạy ngay', sz: 13.5, w: 88 }); } }, { k: 'in', label: 'Tên', val: 'Nhắc lịch ngày mai', t: T.d3 + 0.45, cps: 26 }, { k: 'g', h: 4 }, { k: 'in', label: 'Chỉ dẫn', lines: 4, val: 'Đọc lịch ngày mai. Soạn tin nhắc từng khách, ghi rõ giờ hẹn. Đưa mình duyệt rồi mới gửi.', t: T.d3 + 1.3, cps: 46 }, { k: 'g', h: 6 }, { k: 'p', s: 'Khi nào chạy', w: 600, sz: 14 }, { k: 'g', h: 6 }, { k: 'fn', h: 92, from: tr + 0.3, t0: tr + 0.3, d(x, y, w) { const th = S.th; box(x, y, w, 84, 12, null, th.line, 1.4); icon('clock', x + 20, y + 21, 17, th.mut); tx('Theo lịch', x + 36, y + 21.5, 15.5, th.ink, 600); icon('x', x + w - 18, y + 21, 14, th.mut); box(x + 12, y + 41, 104, 32, 9, null, th.field, 1.2); tx('Hằng ngày', x + 22, y + 57.5, 14, th.ink, 600); icon('down', x + 104, y + 57, 13, th.mut); tx('lúc', x + 126, y + 57.5, 14, th.mut, 500); box(x + 152, y + 41, 70, 32, 9, null, th.field, 1.2); tx('17:00', x + 187, y + 57.5, 14, th.ink, 600, 'center'); } }, { k: 'btns', list: [{ s: 'Thêm điều kiện kích hoạt', id: 'tr', ic: 'plus', sz: 14 }] }, { k: 'g', h: 8 }, { k: 'btns', list: [{ s: 'Lưu', id: 'sv', kind: 'prim', doneS: 'Đã lưu' }] }] }] };
     const w = { t0: T.s - 0.15, t1: T.o + 0.05 };
     return {
       scenes: frame(T, () => {
@@ -871,7 +880,7 @@ episode({
           floatCard({ ...w, t0: T.s + 1.1, x: pick(1380, 540), y: pick(455, 1100), w: 400, s: pick(1.7, 1.85), ry: -0.16, rx: 0.06, seed: 2, rows: [{ k: 'li', ic: 'moon', s: 'Máy tắt hoặc ngủ', r: { kind: 'badge', s: 'Trễ giờ', c: 'warn' } }, { k: 'div' }, tick('Quy trình không chạy đúng giờ', 'warn', 'warn', { t0: T.s + 1.5 }), tick('Cần 24/7 thì đặt lên máy chủ', 'home', 'mut', { t0: T.s + 2 })] });
         }, 'Máy phải đang mở'),
       ]),
-      cursor: [click(ok, 'cal:ok'), click(sv, 'sv', { seg: 1 })],
+      cursor: [click(ok, 'cal:ok'), click(tr, 'tr', { seg: 1 }), click(sv, 'sv', { seg: 1 })],
       sfx: [{ t: 1.7, k: 'warn' }, { t: 2.4, k: 'warn' }, { t: T.b - 0.35, k: 'bump' }, { t: sv + 0.1, k: 'ok' }, { t: w.t0, k: 'swish' }, { t: T.s + 1.1, k: 'card' }, { t: T.o, k: 'ok' }],
     };
   },

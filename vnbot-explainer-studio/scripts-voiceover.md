@@ -78,7 +78,7 @@ Dài 50.8 giây.
 | 22.1s | 26.1s | Nhà nào ở nhà nấy | Bot, trò chuyện, trí nhớ, kết nối ứng dụng: nhà nào ở nhà nấy. |
 | 26.9s | 31.3s | Mời nhân viên | Thêm nhân viên thì vô mục Thành viên, sao chép link mời rồi gửi qua. |
 | 31.9s | 36.6s | Mời nhân viên | Link dùng một lần, hết hạn sau bảy ngày. Họ chỉ thấy đúng Không gian đó. |
-| 37.2s | 41.9s | Mời nhân viên | Nhớ bật Kết nối từ xa trước khi mời, vì dữ liệu nằm trên máy mình. |
+| 37.2s | 41.9s | Mời nhân viên | Nhớ bật Điều khiển từ xa trước khi mời, vì dữ liệu nằm trên máy mình. |
 | 42.5s | 48.2s | Kết | Dọn nhà cho gọn, rồi mới tuyển bot. Vô vnbot.run làm thử liền nghen anh chị. |
 
 Bản đọc liền (dán vào công cụ giọng đọc):
@@ -92,7 +92,7 @@ Bấm dấu cộng trên thanh bên, chọn Không gian riêng mới.
 Bot, trò chuyện, trí nhớ, kết nối ứng dụng: nhà nào ở nhà nấy.
 Thêm nhân viên thì vô mục Thành viên, sao chép link mời rồi gửi qua.
 Link dùng một lần, hết hạn sau bảy ngày. Họ chỉ thấy đúng Không gian đó.
-Nhớ bật Kết nối từ xa trước khi mời, vì dữ liệu nằm trên máy mình.
+Nhớ bật Điều khiển từ xa trước khi mời, vì dữ liệu nằm trên máy mình.
 Dọn nhà cho gọn, rồi mới tuyển bot. Vô vnbot.run làm thử liền nghen anh chị.
 ```
 
@@ -128,30 +128,30 @@ Bắt đầu với ba file thôi: bảng giá, chính sách, câu hỏi hay gặ
 
 ## Tập 04: Đưa Zalo vào VNBot: làm đúng, hiểu đúng
 
-Dài 48.8 giây.
+Dài 50.6 giây.
 
 | Bắt đầu | Kết thúc | Hình trên màn hình | Lời đọc |
 |---|---|---|---|
 | 0.7s | 5.0s | Tin Zalo dồn dập | Khách Việt nhắn Zalo suốt ngày, mà bạn sale thì chỉ có hai tay. |
 | 5.5s | 9.8s | Tựa tập | Đưa Zalo vô VNBot được không? Được, nhưng phải hiểu cho đúng. |
-| 10.6s | 14.7s | Kết nối Zalo | Bấm Kết nối ứng dụng, qua Các tiện ích mở rộng, tìm Zalo. |
-| 15.3s | 18.9s | Kết nối Zalo | Xem trước coi nó xin quyền gì. Ưng thì bấm Kết nối. |
-| 19.6s | 24.2s | Trả lời khách | Khách nhắn tới, bot mở file tồn kho, soạn nháp. Mình bấm Gửi là khách nhận. |
-| 25.2s | 30.9s | Giới hạn cần biết | Nói thẳng nghen: plugin này của cộng đồng, còn thử nghiệm, chưa phải kết nối Zalo OA. |
-| 31.4s | 35.9s | Giới hạn cần biết | Xài tài khoản thử trước, đọc kỹ điều khoản Zalo, kẻo bị hạn chế. |
-| 36.4s | 40.8s | Kênh có sẵn | Muốn chắc hơn thì có Telegram, Slack, WhatsApp trong mục Nhắn tin. |
-| 41.3s | 46.2s | Kết | Kẹt chỗ nào, vô nhóm Zalo cộng đồng VNBot hỏi, có người chỉ liền. |
+| 10.6s | 14.7s | Kết nối Zalo | Nhắn bot một câu: kết nối Zalo cá nhân qua cầu nối zca. |
+| 15.6s | 20.5s | Kết nối Zalo | Bot gửi mã QR. Mở Zalo trên điện thoại ra, quét một cái để đăng nhập. |
+| 21.4s | 26.1s | Trả lời khách | Khách nhắn tới, bot mở file tồn kho, soạn nháp. Mình bấm Gửi là khách nhận. |
+| 27.1s | 32.8s | Giới hạn cần biết | Nói thẳng nghen: cầu nối này của cộng đồng, còn thử nghiệm, chưa phải kết nối Zalo OA. |
+| 33.3s | 37.7s | Giới hạn cần biết | Xài tài khoản Zalo phụ, đừng lấy số đang bán hàng, kẻo bị khóa. |
+| 38.2s | 42.6s | Kênh có sẵn | Muốn chắc hơn thì có Telegram, Slack, WhatsApp trong mục Nhắn tin. |
+| 43.1s | 48.0s | Kết | Kẹt chỗ nào, vô nhóm Zalo cộng đồng VNBot hỏi, có người chỉ liền. |
 
 Bản đọc liền (dán vào công cụ giọng đọc):
 
 ```text
 Khách Việt nhắn Zalo suốt ngày, mà bạn sale thì chỉ có hai tay.
 Đưa Zalo vô VNBot được không? Được, nhưng phải hiểu cho đúng.
-Bấm Kết nối ứng dụng, qua Các tiện ích mở rộng, tìm Zalo.
-Xem trước coi nó xin quyền gì. Ưng thì bấm Kết nối.
+Nhắn bot một câu: kết nối Zalo cá nhân qua cầu nối zca.
+Bot gửi mã QR. Mở Zalo trên điện thoại ra, quét một cái để đăng nhập.
 Khách nhắn tới, bot mở file tồn kho, soạn nháp. Mình bấm Gửi là khách nhận.
-Nói thẳng nghen: plugin này của cộng đồng, còn thử nghiệm, chưa phải kết nối Zalo OA.
-Xài tài khoản thử trước, đọc kỹ điều khoản Zalo, kẻo bị hạn chế.
+Nói thẳng nghen: cầu nối này của cộng đồng, còn thử nghiệm, chưa phải kết nối Zalo OA.
+Xài tài khoản Zalo phụ, đừng lấy số đang bán hàng, kẻo bị khóa.
 Muốn chắc hơn thì có Telegram, Slack, WhatsApp trong mục Nhắn tin.
 Kẹt chỗ nào, vô nhóm Zalo cộng đồng VNBot hỏi, có người chỉ liền.
 ```
